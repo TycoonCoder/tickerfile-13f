@@ -531,7 +531,9 @@ def _fund_entry(cik: str, row, period: str, prev: str | None, prev_funds: dict,
         "interpretation": copy_rules.fund_interpretation(facts),
         "positions": positions,
         "options": options,
-        "remaining": {"count": max(count - len(positions), 0),
+        # Share rows left out of `positions`: only a CUSIP that is not valid
+        # reaches this list. Option rows never count as positions here.
+        "remaining": {"count": max(len(now_rows) - len(positions), 0),
                       "value": max(stock_value - sum(p["value"] for p in positions), 0)},
         "exits": exits,
         "filings": filings,
