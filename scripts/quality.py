@@ -1,37 +1,145 @@
-"""Invariants and the quality report. Plan section 13.1.
+"""Check a built holdings tree before it is published. Plan sections 8.6 and 13.3.
 
-Status: skeleton. Phase 1 fills the bodies.
+Every file is validated against the schema in schema/. Then the cross-file
+invariants: the shards add up to the index, the counts in meta.json match the
+files, the copy rules hold, and source.json names the tree it describes.
 
-The job fails on any of these:
-
-1. A 13F-HR with no information table.
-2. A negative share count or value.
-3. A broken total identity:
-   reportedTotal = stockValue + optionValue + nonStockValue.
-4. A position lost from `positions + remaining`.
-5. A shard that will not write.
-6. A copy test that fails.
-
-Parse failures are quarantined and counted, never dropped silently.
+Exit code 1 on any failure, so CI can refuse to publish.
 """
 
 from __future__ import annotations
 
+import argparse
+import hashlib
+import json
+import re
+import sys
+from pathlib import Path
 
-class InvariantError(Exception):
-    """The output tree breaks a rule in plan section 13.1."""
+import jsonschema
+from jsonschema import RefResolver
+
+SCHEMA_DIR = Path(__file__).resolve().parent.parent / "schema"
+
+FILE_SCHEMAS = {
+    "meta.json": "meta.schema.json",
+    "source.json": "source.schema.json",
+    "securities.json": "securities.schema.json",
+    "stocks/index.json": "stocks-index.schema.json",
+    "stocks/holders-pages.json": "holders-pages.schema.json",
+    "funds/index.json": "funds-index.schema.json",
+    "funds/top.json": "funds-top.schema.json",
+    "filings/latest.json": "filings-latest.schema.json",
+}
+
+BANNED = (
+    "bought", "sold", "bullish", "bearish", "because", "due to", "driven by",
+    "signals", "suggests", "likely", "expect", "should", "will be",
+)
+BANNED_RE = re.compile(r"\b(" + "|".join(re.escape(word) for word in BANNED) + r")\b", re.I)
 
 
-def check_fund(fund: dict) -> None:
-    """Check one fund entry. Raises InvariantError."""
-    raise NotImplementedError("Phase 1")
+def load(path: Path):
+    return json.loads(path.read_text(encoding="utf-8"))
 
 
-def check_stock(stock: dict) -> None:
-    """Check one stock entry. Raises InvariantError."""
-    raise NotImplementedError("Phase 1")
+def check(tree: Path) -> list[str]:
+    problems: list[str] = []
+    schemas: dict[str, dict] = {}
+    defs = load(SCHEMA_DIR / "defs.schema.json")
+    store = {f"file://{SCHEMA_DIR}/defs.schema.json": defs, "defs.schema.json": defs,
+             f"file://{SCHEMA_DIR}/": defs}
+    resolver = RefResolver(base_uri=f"file://{SCHEMA_DIR}/", referrer=defs, store=store)
+
+    def schema_for(name: str) -> dict:
+        if name not in schemas:
+            schemas[name] = load(SCHEMA_DIR / name)
+        return schemas[name]
+
+    for relative, schema_name in FILE_SCHEMAS.items():
+        path = tree / relative
+        if not path.exists():
+            problems.append(f"missing {relative}")
+            continue
+        try:
+            jsonschema.validate(load(path), schema_for(schema_name), resolver=resolver)
+        except jsonschema.ValidationError as exc:
+            problems.append(f"{relative}: {exc.message} at {list(exc.path)[:4]}")
+
+    for pattern, schema_name in (("stocks/shard-*.json", "stock-shard.schema.json"),
+                                 ("funds/shard-*.json", "fund-shard.schema.json")):
+        files = sorted(tree.glob(pattern))
+        if len(files) > 512:
+            problems.append(f"{pattern}: {len(files)} files, at most 512")
+        for path in files:
+            try:
+                jsonschema.validate(load(path), schema_for(schema_name), resolver=resolver)
+            except jsonschema.ValidationError as exc:
+                problems.append(f"{path.name}: {exc.message} at {list(exc.path)[:4]}")
+
+    meta = load(tree / "meta.json")
+    index = load(tree / "stocks/index.json")["stocks"]
+    funds = load(tree / "funds/index.json")["funds"]
+    holders = load(tree / "stocks/holders-pages.json")["pages"]
+    securities = load(tree / "securities.json")["securities"]
+
+    if meta["counts"]["tickers"] != len(index):
+        problems.append(f"meta counts.tickers {meta['counts']['tickers']} != {len(index)} index rows")
+    if meta["counts"]["funds"] != len(funds):
+        problems.append(f"meta counts.funds {meta['counts']['funds']} != {len(funds)} fund rows")
+    if meta["counts"]["positions"] != sum(row["count"] for row in funds):
+        problems.append("meta counts.positions != sum of fund positions")
+    if len(index) != len({row["ticker"] for row in index}):
+        problems.append("duplicate ticker in stocks/index.json")
+
+    for ticker, entry in holders.items():
+        if entry["holders"] < 5:
+            problems.append(f"{ticker}: holders page kept for {entry['holders']} funds")
+        if len(entry["top"]) > 50:
+            problems.append(f"{ticker}: {len(entry['top'])} holders, max 50")
+
+    for ticker, entry in list(holders.items())[:2000]:
+        for line in entry["changed"]:
+            if BANNED_RE.search(line):
+                problems.append(f"{ticker}: banned word in {line!r}")
+        if len(entry["changed"]) > 6:
+            problems.append(f"{ticker}: {len(entry['changed'])} bullets")
+        if len(entry["interpretation"]) > 420:
+            problems.append(f"{ticker}: interpretation {len(entry['interpretation'])} characters")
+
+    for cusip, entry in securities.items():
+        if not re.fullmatch(r"[0-9A-Z]{8}[0-9]", cusip):
+            problems.append(f"bad CUSIP {cusip}")
+            break
+        if not re.fullmatch(r"[A-Z][A-Z0-9.\-]{0,9}", entry["ticker"]):
+            problems.append(f"{cusip}: bad ticker {entry['ticker']!r}")
+            break
+
+    source = load(tree / "source.json")
+    digest = hashlib.sha256()
+    for path in sorted(p for p in tree.rglob("*") if p.is_file() and p.name != "source.json"):
+        digest.update(str(path.relative_to(tree)).encode())
+        digest.update(path.read_bytes())
+    if digest.hexdigest() != source["sha256"]:
+        problems.append("source.json sha256 does not match the tree")
+
+    return problems
 
 
-def quality_report(tree: dict) -> dict:
-    """Return the counts that go into `meta.json` `quality`."""
-    raise NotImplementedError("Phase 1")
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Validate a holdings tree.")
+    parser.add_argument("tree", help="the output folder, e.g. out/holdings")
+    args = parser.parse_args(argv)
+
+    problems = check(Path(args.tree))
+    if problems:
+        print(f"{len(problems)} problem(s)")
+        for problem in problems[:40]:
+            print(f"  {problem}")
+        return 1
+    print("tree is valid")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

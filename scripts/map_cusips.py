@@ -1,29 +1,169 @@
-"""OpenFIGI keyless CUSIP mapping and the committed cache. Plan section 6.6.
+"""Map CUSIPs to tickers with OpenFIGI. Plan section 6.6.
 
-Status: skeleton. Phase 1 fills the bodies.
+This is the only network step that is not the SEC. It is resumable: every batch
+is written to the map file, and a second run skips what is already there.
 
-No API key and no account. `POST /v3/mapping` takes 10 jobs per request without
-a key, and the limit is 25 requests per minute, so 250 CUSIPs per minute.
+The matching rule is narrow on purpose. A CUSIP that matches nothing keeps no
+ticker, and the site shows the issuer name and the CUSIP instead. A guessed
+ticker is worse than no ticker: it puts a fund's position on the wrong page.
 
-Keep the first US-listed common-stock match: marketSector Equity, securityType
-Common Stock, a US exchange. Keep ETFs with a ticker and give them no company
-page. Store shareClassFIGI and compositeFIGI. Never guess a ticker from a name.
-The cache is `data/cusip-map.json`, committed, so a CUSIP is mapped once.
+Rate limit without a key: 25 requests a minute, 10 CUSIPs a request. The script
+paces itself and backs off on 429.
 """
 
 from __future__ import annotations
 
+import argparse
+import json
+import re
+import sqlite3
+import sys
+import time
+from pathlib import Path
+from urllib import error, request
 
-def load_map(path: str = "data/cusip-map.json") -> dict:
-    """Return the committed CUSIP map."""
-    raise NotImplementedError("Phase 1")
+API = "https://api.openfigi.com/v3/mapping"
+USER_AGENT = "TickerFile 13F hello@tickerfile.com"
+BATCH = 10
+SECONDS_BETWEEN = 2.5
+
+# US listing codes. UN is the composite listing, UA to UY are the exchanges.
+US_EXCHANGES = {"UN", "UA", "UB", "UC", "UD", "UF", "UG", "UJ", "UL", "UM",
+                "UO", "UP", "UQ", "UR", "US", "UT", "UV", "UW", "UY", "UZ"}
+
+# OpenFIGI security types that are a listed company or a listed fund share.
+GOOD_TYPES = {
+    "Common Stock", "ADR", "REIT", "ETD", "Equity", "Depositary Receipt",
+    "Open-End Fund", "Closed-End Fund", "ETF", "Mutual Fund", "Preference",
+    "Preferred Stock", "Unit", "Warrant", "Right", "Partnership Shares",
+    "Limited Partnership", "Income Deposit Security", "Structured Product",
+}
 
 
-def map_missing(cusips: list[str], slow: bool = False) -> dict:
-    """Map only the CUSIPs that are not in the cache. Returns the new rows."""
-    raise NotImplementedError("Phase 1")
+def load_map(path: Path) -> dict:
+    if path.exists():
+        return json.loads(path.read_text(encoding="utf-8"))
+    return {}
 
 
-def save_map(mapping: dict, path: str = "data/cusip-map.json") -> None:
-    """Write the cache, sorted by CUSIP, so the diff is stable."""
-    raise NotImplementedError("Phase 1")
+def save_map(path: Path, data: dict) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temp = path.with_suffix(".tmp")
+    temp.write_text(json.dumps(data, indent=0, sort_keys=True) + "\n", encoding="utf-8")
+    temp.replace(path)
+
+
+def pick(rows: list[dict]) -> dict | None:
+    """Choose one listing from the OpenFIGI answer for one CUSIP."""
+    best = None
+    for row in rows:
+        ticker = (row.get("ticker") or "").strip().upper()
+        if not re.fullmatch(r"[A-Z][A-Z0-9.\-]{0,9}", ticker):
+            continue
+        if row.get("marketSector") not in {"Equity", None}:
+            continue
+        if row.get("securityType") and row["securityType"] not in GOOD_TYPES:
+            continue
+        score = 0
+        if row.get("exchCode") in US_EXCHANGES:
+            score += 4
+        if row.get("securityType") == "Common Stock":
+            score += 2
+        if row.get("compositeFIGI") and row.get("shareClassFIGI"):
+            score += 1
+        if best is None or score > best[0]:
+            best = (score, row)
+    if best is None or best[0] < 4:
+        return None
+    row = best[1]
+    return {
+        "ticker": row["ticker"].strip().upper(),
+        "name": (row.get("name") or "").strip(),
+        "shareClassFigi": row.get("shareClassFIGI"),
+        "compositeFigi": row.get("compositeFIGI"),
+        "exchange": row.get("exchCode"),
+        "type": row.get("securityType"),
+    }
+
+
+def call(cusips: list[str]) -> list[dict]:
+    body = json.dumps([{"idType": "ID_CUSIP", "idValue": c} for c in cusips]).encode()
+    req = request.Request(API, data=body, method="POST", headers={
+        "Content-Type": "application/json", "User-Agent": USER_AGENT})
+    for attempt in range(6):
+        try:
+            with request.urlopen(req, timeout=60) as response:
+                return json.loads(response.read())
+        except error.HTTPError as exc:
+            if exc.code in {429, 500, 502, 503, 504}:
+                time.sleep(10 * (attempt + 1))
+                continue
+            raise
+        except error.URLError:
+            time.sleep(5 * (attempt + 1))
+    raise RuntimeError("OpenFIGI did not answer")
+
+
+def wanted(db_path: str, period: str) -> list[tuple[str, int]]:
+    """CUSIPs of share positions in a period, largest reported value first."""
+    conn = sqlite3.connect(db_path)
+    rows = conn.execute(
+        """
+        SELECT cusip, sum(value) AS value
+        FROM positions
+        WHERE period = ? AND put_call = '' AND share_type != 'PRN' AND cusip != ''
+        GROUP BY cusip ORDER BY value DESC
+        """,
+        (period,),
+    ).fetchall()
+    conn.close()
+    return [(cusip, value) for cusip, value in rows]
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Map CUSIPs to tickers with OpenFIGI.")
+    parser.add_argument("--db", required=True)
+    parser.add_argument("--period", required=True)
+    parser.add_argument("--map", default="cusip-map.json")
+    parser.add_argument("--limit", type=int, default=0, help="stop after this many CUSIPs")
+    parser.add_argument("--minutes", type=float, default=0, help="stop after this many minutes")
+    args = parser.parse_args(argv)
+
+    path = Path(args.map)
+    mapping = load_map(path)
+    pending = [(c, v) for c, v in wanted(args.db, args.period) if c not in mapping]
+    if args.limit:
+        pending = pending[: args.limit]
+    print(f"{len(mapping):,} mapped, {len(pending):,} to do", flush=True)
+    if not pending:
+        return 0
+
+    started = time.time()
+    done = 0
+    for start in range(0, len(pending), BATCH):
+        if args.minutes and (time.time() - started) / 60 >= args.minutes:
+            print("time budget reached", flush=True)
+            break
+        chunk = pending[start:start + BATCH]
+        answer = call([c for c, _ in chunk])
+        for (cusip, _value), item in zip(chunk, answer):
+            entry = pick(item.get("data") or [])
+            mapping[cusip] = entry
+        done += len(chunk)
+        if done % 100 == 0 or len(chunk) < BATCH:
+            save_map(path, mapping)
+            elapsed = (time.time() - started) / 60
+            rate = done / elapsed if elapsed else 0
+            print(f"  {done:,}/{len(pending):,}  {rate:.0f} a minute  "
+                  f"{sum(1 for c, _ in pending[:done] if mapping.get(c)):,} mapped",
+                  flush=True)
+        time.sleep(SECONDS_BETWEEN)
+
+    save_map(path, mapping)
+    mapped = sum(1 for c, _ in pending if mapping.get(c))
+    print(f"done: {mapped:,} of {len(pending):,} mapped, {len(mapping):,} in the file", flush=True)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

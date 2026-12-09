@@ -138,3 +138,23 @@ class Import(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+class NestedLayoutTest(unittest.TestCase):
+    """One SEC window stores its tables inside a folder. The reader must cope."""
+
+    def test_iter_rows_finds_a_table_in_a_folder(self):
+        import io
+        import zipfile
+        from scripts.bootstrap import iter_rows
+
+        buffer = io.BytesIO()
+        with zipfile.ZipFile(buffer, "w") as archive:
+            archive.writestr("01JUN2025-31AUG2025_form13f/SUBMISSION.tsv",
+                             "ACCESSION_NUMBER\tCIK\tPERIODOFREPORT\n"
+                             "0000000001-25-000001\t0000000001\t30-JUN-2025\n")
+        path = self.enterContext(__import__("tempfile").NamedTemporaryFile(suffix=".zip"))
+        path.write(buffer.getvalue())
+        path.flush()
+        rows = list(iter_rows(path.name, "SUBMISSION"))
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["CIK"], "0000000001")

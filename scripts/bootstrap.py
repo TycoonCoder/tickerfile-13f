@@ -94,7 +94,15 @@ def iter_rows(zip_path: str | Path, table: str):
     if table not in TABLES:
         raise ValueError(f"unknown table {table!r}")
     with zipfile.ZipFile(zip_path) as archive:
-        with archive.open(f"{table}.tsv") as raw:
+        # One window (01jun2025-31aug2025) nests the tables in a folder named
+        # after the window. Match the file name at any depth.
+        wanted = f"{table.lower()}.tsv"
+        member = next(
+            (name for name in archive.namelist()
+             if name.rsplit("/", 1)[-1].lower() == wanted), None)
+        if member is None:
+            raise KeyError(f"{table}.tsv is not in {zip_path}")
+        with archive.open(member) as raw:
             stream = io.TextIOWrapper(raw, encoding="utf-8", errors="replace", newline="")
             for row in csv.DictReader(stream, delimiter="\t"):
                 yield row

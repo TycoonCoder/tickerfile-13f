@@ -52,3 +52,5 @@ out where the plan shows only `[]`.
 ```bash
 python3 -m unittest scripts.tests.test_schema_examples -v
 ```
+
+- `fundSummary.top.ticker` accepts the literal `N/A`. It means the fund has no position with a confirmed CUSIP-to-ticker mapping. It is never a guessed ticker.
