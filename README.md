@@ -2,7 +2,7 @@
 
 Open pipeline that turns SEC Form 13F filings into static JSON for TickerFile.
 
-Status: Phase 0 (proof). The shard function, the output schema, the fixtures layout and the test workflow exist. The parser, the ZIP import and the rest of the pipeline follow. The spec is [docs/13F_HOLDINGS_PLAN.md](docs/13F_HOLDINGS_PLAN.md).
+Status: Phase 0 (proof). The output schema, the fixtures, the parser, the streaming ZIP import and the shard function exist and are tested. The pipeline stages that build the output tree are skeletons. The spec is [docs/13F_HOLDINGS_PLAN.md](docs/13F_HOLDINGS_PLAN.md). The Phase 0 numbers are in [docs/phase0-report.md](docs/phase0-report.md).
 
 ## Layout
 
