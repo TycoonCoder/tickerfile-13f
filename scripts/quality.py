@@ -26,7 +26,6 @@ FILE_SCHEMAS = {
     "source.json": "source.schema.json",
     "securities.json": "securities.schema.json",
     "stocks/index.json": "stocks-index.schema.json",
-    "stocks/holders-pages.json": "holders-pages.schema.json",
     "funds/index.json": "funds-index.schema.json",
     "funds/top.json": "funds-top.schema.json",
     "filings/latest.json": "filings-latest.schema.json",
@@ -67,6 +66,7 @@ def check(tree: Path) -> list[str]:
             problems.append(f"{relative}: {exc.message} at {list(exc.path)[:4]}")
 
     for pattern, schema_name in (("stocks/shard-*.json", "stock-shard.schema.json"),
+                                 ("stocks/pages-*.json", "holders-pages.schema.json"),
                                  ("funds/shard-*.json", "fund-shard.schema.json")):
         files = sorted(tree.glob(pattern))
         if len(files) > 512:
@@ -80,7 +80,13 @@ def check(tree: Path) -> list[str]:
     meta = load(tree / "meta.json")
     index = load(tree / "stocks/index.json")["stocks"]
     funds = load(tree / "funds/index.json")["funds"]
-    holders = load(tree / "stocks/holders-pages.json")["pages"]
+    if (tree / "stocks/holders-pages.json").exists():
+        problems.append("stocks/holders-pages.json is gone: the pages are split per shard")
+    holders: dict[str, dict] = {}
+    for path in sorted(tree.glob("stocks/pages-*.json")):
+        holders.update(load(path)["pages"])
+    if len(holders) > 500:
+        problems.append(f"{len(holders)} holders pages, max 500")
     securities = load(tree / "securities.json")["securities"]
 
     if meta["counts"]["tickers"] != len(index):

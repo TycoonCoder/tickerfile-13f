@@ -33,6 +33,10 @@ LATEST_FILINGS = 500
 HOLDERS_PAGES = 500
 
 CUSIP_RE = re.compile(r"^[0-9A-Z]{8}[0-9]$")
+# A real ticker: one to ten characters, a letter first. OpenFIGI answers with
+# placeholder codes such as 2655389D for a CUSIP it cannot name, and those are
+# not tickers.
+TICKER_RE = re.compile(r"^[A-Z][A-Z0-9.\-]{0,9}$")
 
 SHARES_BY_CUSIP = """
 SELECT cusip, cik, sum(shares) AS shares, sum(value) AS value
@@ -143,8 +147,12 @@ def build(conn, map_path: Path, out: Path, *, generated_at: str | None = None,
 
     mapping = {cusip.upper(): entry for cusip, entry
                in (json.loads(map_path.read_text(encoding="utf-8")) if map_path.exists() else {}).items()}
-    securities = {cusip: {**entry, "name": entry.get("name") or entry["ticker"]}
-                  for cusip, entry in mapping.items() if entry and entry.get("ticker")}
+    securities: dict[str, dict] = {}
+    for cusip, entry in mapping.items():
+        ticker = (entry or {}).get("ticker")
+        if not ticker or not TICKER_RE.fullmatch(ticker):
+            continue
+        securities[cusip] = {**entry, "name": entry.get("name") or ticker}
     cusip_ticker = {cusip: entry["ticker"] for cusip, entry in securities.items()}
 
     # One primary CUSIP per ticker: the one with the largest reported value.
@@ -210,12 +218,21 @@ def build(conn, map_path: Path, out: Path, *, generated_at: str | None = None,
             **entry, "top": entry["top"][:SHARD_TOP]}
 
     stocks_index.sort(key=lambda row: (-row["value"], row["ticker"]))
-    holders_pages: dict[str, dict] = {}
+    # The holders page renders on request, not at build. The Worker reads the
+    # page data from the asset store, so one small file per shard keeps the
+    # read at about 20 KB instead of one 7 MB file.
+    page_shards: dict[str, dict] = {}
     for row in stocks_index[:HOLDERS_PAGES]:
-        holders_pages[row["ticker"]] = full_entries[row["ticker"]]
+        ticker = row["ticker"]
+        name = f"stocks/pages-{fnv1a32(ticker) % SHARDS:03d}.json"
+        page_shards.setdefault(name, {})[ticker] = full_entries[ticker]
 
     _dump(out / "stocks/index.json", {"v": 3, "stocks": stocks_index})
-    _dump(out / "stocks/holders-pages.json", {"v": 3, "pages": holders_pages})
+    for name, pages in sorted(page_shards.items()):
+        _dump(out / name, {"v": 3, "pages": pages})
+    legacy_pages = out / "stocks/holders-pages.json"
+    if legacy_pages.exists():
+        legacy_pages.unlink()
     for name, payload in sorted(stock_shards.items()):
         _dump(out / name, {"v": 3, **payload})
 
@@ -317,7 +334,7 @@ def build(conn, map_path: Path, out: Path, *, generated_at: str | None = None,
     _dump(out / "source.json", {"v": 3, "repo": repo, "commit": source_commit,
                                 "generatedAt": generated_at, "sha256": digest})
     return {"period": period, "stocks": len(stocks_index), "funds": len(fund_index),
-            "holders_pages": len(holders_pages),
+            "holders_pages": sum(len(pages) for pages in page_shards.values()),
             "bytes": sum(f.stat().st_size for f in out.rglob("*") if f.is_file()),
             "unmapped": max(unmapped, 0), "digest": digest}
 

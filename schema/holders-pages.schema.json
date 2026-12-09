@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://tickerfile.com/13f/schema/holders-pages.schema.json",
-  "title": "stocks/holders-pages.json",
-  "description": "The full stock entry for every prerendered holders page. Plan sections 7.1, 7.5 and 9.3. The page imports this file at build time, so the shape is the same as a stock shard entry.",
+  "title": "stocks/pages-NNN.json",
+  "description": "The full stock entry for every holders page, in one file per shard. Plan sections 7.1, 7.5 and 9.3. The holders page renders on request and reads only the shard that holds its ticker, so the shape is the same as a stock shard entry.",
   "type": "object",
   "required": ["v", "pages"],
   "additionalProperties": false,
