@@ -26,7 +26,6 @@ HOLDER_TOP = 50
 SHARD_TOP = 10
 HOLDER_WEIGHT = 10
 MOVE_TOP = 5
-FUND_POSITIONS = 200
 FUND_OPTIONS = 20
 FUND_EXITS = 10
 LATEST_FILINGS = 500
@@ -236,8 +235,7 @@ def build(conn, map_path: Path, out: Path, *, generated_at: str | None = None,
     for name, payload in sorted(stock_shards.items()):
         _dump(out / name, {"v": 3, **payload})
 
-    # Funds
-    fund_shards: dict[str, dict] = {}
+    # Funds. One file per fund, so a fund page downloads only that fund.
     fund_index: list[dict] = []
     fund_top: list[dict] = []
     fund_history: dict[str, list[dict]] = {}
@@ -257,7 +255,7 @@ def build(conn, map_path: Path, out: Path, *, generated_at: str | None = None,
         entry = _fund_entry(cik, row, period, prev, prev_funds, fund_history.get(cik, []),
                             splits, streams[0], streams[1] if prev else [], streams[2],
                             filings_by_cik.get(cik, []), cusip_ticker)
-        fund_shards.setdefault(shard_name("funds", cik), {})[cik] = entry
+        _dump(out / f"funds/{cik}.json", {"v": 3, cik: entry})
         top = entry["positions"][0] if entry["positions"] else None
         fund_index.append({
             "cik": cik, "name": entry["name"], "period": entry["period"], "filed": entry["filed"],
@@ -281,8 +279,9 @@ def build(conn, map_path: Path, out: Path, *, generated_at: str | None = None,
         "counts": {"funds": len(fund_index), "positions": total_positions,
                    "reportedTotal": total_value, "tickers": len(stocks_index)},
     })
-    for name, payload in sorted(fund_shards.items()):
-        _dump(out / name, {"v": 3, **payload})
+    # Drop the old shard files: a fund used to live in funds/shard-NNN.json.
+    for stale in (out / "funds").glob("shard-*.json"):
+        stale.unlink()
 
     _dump(out / "securities.json", {"v": 3, "securities": securities})
 
@@ -462,8 +461,6 @@ def _fund_entry(cik: str, row, period: str, prev: str | None, prev_funds: dict,
         cusip = cusip.upper()
         if not CUSIP_RE.match(cusip):
             continue
-        if len(positions) >= FUND_POSITIONS:
-            break
         prior = prev_by_cusip.get(cusip)
         factor = splits.get(cusip)
         adjusted = False

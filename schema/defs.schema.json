@@ -617,9 +617,9 @@
           "maxLength": 420
         },
         "positions": {
-          "description": "Up to 200 share positions by value. Sorted by value, then shares, then CUSIP.",
+          "description": "Every reported share position with a valid CUSIP, by value. Sorted by value, then shares, then CUSIP.",
           "type": "array",
-          "maxItems": 200,
+          "maxItems": 20000,
           "items": {
             "$ref": "#/$defs/position"
           }
@@ -633,7 +633,7 @@
           }
         },
         "remaining": {
-          "description": "The share positions past the first 200. sum(positions.value) + remaining.value = stockValue.",
+          "description": "The share rows left out, which have an invalid CUSIP. sum(positions.value) + remaining.value = stockValue.",
           "type": "object",
           "required": [
             "count",

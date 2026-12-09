@@ -323,7 +323,7 @@ public/holdings/
   funds/
     index.json                 # one summary row per fund
     top.json                   # top 25 + counts, imported by /holdings at build
-    shard-000.json ... shard-511.json
+    <cik>.json                 # one file per fund, every share position
   filings/
     latest.json                # last 500 filings
     feed.xml                   # RSS 2.0
@@ -423,7 +423,9 @@ export type StockEntry = {
 };
 ```
 
-### 7.3 Fund shard
+### 7.3 Fund file
+
+`funds/<cik>.json` holds one fund, keyed by its CIK. It replaces the fund shard, so a fund page downloads only its own fund. The shard file stays readable as a fallback.
 
 ```json
 {
@@ -462,7 +464,7 @@ export type StockEntry = {
 }
 ```
 
-`count` is share positions. `positions` holds up to 200 by value; `remaining` covers the rest, so `sum(positions.value) + remaining.value = stockValue`. `options` holds up to 20; `optionCount` is the full count. `exits` holds up to 10. `reportedTotal = stockValue + optionValue + nonStockValue` within rounding. `top10` is the share of `reportedTotal` in the ten largest share positions.
+`count` is share positions. `positions` holds every reported share position by value; `remaining` counts the rows left out (a CUSIP that is not valid), so `sum(positions.value) + remaining.value = stockValue`. `options` holds up to 20; `optionCount` is the full count. `exits` holds up to 10. `reportedTotal = stockValue + optionValue + nonStockValue` within rounding. `top10` is the share of `reportedTotal` in the ten largest share positions.
 
 ### 7.4 Index files
 
@@ -568,15 +570,15 @@ export type StockEntry = {
 | Output | Rows | Raw size |
 |---|---|---|
 | Stock holders, top 50 for ~9,000 tickers | 450,000 | 40–50 MB |
-| Fund positions, top 200 for ~8,800 funds | 1,760,000 | 60–80 MB |
+| Fund positions, every position for ~8,800 funds | 2,450,000 | 370–400 MB |
 | Fund index | 8,800 | 2 MB |
 | Stock index | 9,000 | 1 MB |
 | Securities map | 40,000 | 5 MB |
 | Latest filings, meta, RSS, source | 600 | 1 MB |
 | Holders-pages data (500 tickers) | 500 | 5 MB |
-| **Total** | | **115–150 MB raw, 26–36 MB gzipped** |
+| **Total** | | **440–480 MB raw, 85–100 MB gzipped** |
 
-About 1,530 files, of which 500 are holders pages. Workers Free allows 20,000 files per version.
+About 9,900 files, of which 8,862 are fund files and 500 are holders pages. Workers Free allows 20,000 files per version.
 
 ---
 
@@ -762,7 +764,7 @@ If the site repo becomes public, all of it is free and we can move to 20-minute 
 
 ### 10.5 Git growth
 
-- Poll commits touch `filings/latest.json`, `feed.xml`, the changed fund shards, and `meta.json`: usually under 500 KB.
+- Poll commits touch `filings/latest.json`, `feed.xml`, the changed fund files, and `meta.json`: usually under 500 KB.
 - The daily rebuild changes most of the tree: ~30 MB compressed per day. The data repo commits each publish on its `data` branch, runs a monthly squash back to one commit, and tags a release once a quarter. The site repo commits only the files that changed.
 - The site repo records `source.json`, so every deployed tree maps to one public commit. Nothing deployed is uncommitted.
 
