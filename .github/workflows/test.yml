@@ -1,0 +1,44 @@
+# Tests only. No deploy, no secret, no network.
+#
+# The plan (section 12.3) keeps this workflow small on purpose: fixtures, the
+# copy golden files, the shard vectors, and a JSON Schema check of the output.
+# This repo is public, so the minutes are free.
+name: test
+
+on:
+  push:
+  pull_request:
+
+concurrency:
+  group: test-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    name: python
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: scripts/requirements.txt
+      - name: Install
+        run: pip install -r scripts/requirements.txt
+      - name: Test
+        run: python -m unittest discover -s scripts/tests -v
+
+  typescript:
+    name: typescript
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Shard vectors
+        run: node --test scripts/tests/shard.test.ts

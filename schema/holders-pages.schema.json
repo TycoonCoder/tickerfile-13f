@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tickerfile.com/13f/schema/holders-pages.schema.json",
+  "title": "stocks/holders-pages.json",
+  "description": "The full stock entry for every prerendered holders page. Plan sections 7.1, 7.5 and 9.3. The page imports this file at build time, so the shape is the same as a stock shard entry.",
+  "type": "object",
+  "required": ["v", "pages"],
+  "additionalProperties": false,
+  "properties": {
+    "v": { "const": 3 },
+    "pages": {
+      "description": "Keyed by ticker. Only tickers with a holders page are present.",
+      "type": "object",
+      "patternProperties": {
+        "^[A-Z][A-Z0-9.\\-]{0,9}$": { "$ref": "defs.schema.json#/$defs/stockEntry" }
+      },
+      "additionalProperties": false
+    }
+  }
+}

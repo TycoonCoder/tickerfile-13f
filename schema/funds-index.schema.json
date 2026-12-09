@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tickerfile.com/13f/schema/funds-index.schema.json",
+  "title": "funds/index.json",
+  "description": "One summary row per fund. Plan section 7.4.",
+  "type": "object",
+  "required": ["v", "funds"],
+  "additionalProperties": false,
+  "properties": {
+    "v": { "const": 3 },
+    "funds": {
+      "type": "array",
+      "items": { "$ref": "defs.schema.json#/$defs/fundSummary" }
+    }
+  }
+}

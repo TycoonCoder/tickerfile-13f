@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tickerfile.com/13f/schema/stocks-index.schema.json",
+  "title": "stocks/index.json",
+  "description": "One summary row per covered ticker. Plan section 7.4.",
+  "type": "object",
+  "required": ["v", "stocks"],
+  "additionalProperties": false,
+  "properties": {
+    "v": { "const": 3 },
+    "stocks": {
+      "type": "array",
+      "items": { "$ref": "defs.schema.json#/$defs/stockSummary" }
+    }
+  }
+}

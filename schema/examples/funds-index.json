@@ -1,0 +1,18 @@
+{
+  "v": 3,
+  "funds": [
+    {
+      "cik": "0001067983",
+      "name": "Berkshire Hathaway Inc.",
+      "period": "2026-09-30",
+      "filed": "2026-11-16",
+      "reportedTotal": 274200000000,
+      "count": 3162,
+      "top": { "ticker": "AAPL", "weight": 0.281 },
+      "new": 3,
+      "exited": 2,
+      "amended": false,
+      "optionCount": 22
+    }
+  ]
+}

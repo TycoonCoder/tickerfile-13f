@@ -1,0 +1,21 @@
+{
+  "v": 3,
+  "period": "2026-09-30",
+  "top": [
+    {
+      "cik": "0001067983",
+      "name": "Berkshire Hathaway Inc.",
+      "reportedTotal": 274200000000,
+      "count": 3162,
+      "top10": 0.87,
+      "new": 3,
+      "exited": 2
+    }
+  ],
+  "counts": {
+    "funds": 8810,
+    "positions": 3800000,
+    "reportedTotal": 61000000000000,
+    "tickers": 9120
+  }
+}

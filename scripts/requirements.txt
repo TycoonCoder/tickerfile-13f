@@ -1,0 +1,5 @@
+# Python dependencies for the pipeline.
+# Install with: pip install -r scripts/requirements.txt
+requests>=2.32,<3
+lxml>=5.2,<6
+jsonschema>=4.21,<5

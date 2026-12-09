@@ -1,0 +1,19 @@
+{
+  "v": 3,
+  "stocks": [
+    {
+      "ticker": "AAPL",
+      "name": "Apple Inc.",
+      "cusip": "037833100",
+      "holders": 4321,
+      "value": 928000000000
+    },
+    {
+      "ticker": "MSFT",
+      "name": "Microsoft Corp.",
+      "cusip": "594918104",
+      "holders": 4102,
+      "value": 861000000000
+    }
+  ]
+}

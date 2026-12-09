@@ -1,0 +1,68 @@
+{
+  "v": 3,
+  "AAPL": {
+    "period": "2026-09-30",
+    "periodStatus": "complete",
+    "deadline": "2026-11-16",
+    "filedThrough": "2026-11-16",
+    "holders": 4321,
+    "prevHolders": 4209,
+    "shares": 3610000000,
+    "value": 928000000000,
+    "own": null,
+    "top10Share": 0.284,
+    "top": [
+      {
+        "cik": "0001067983",
+        "name": "Berkshire Hathaway Inc.",
+        "shares": 300000000,
+        "value": 77100000000,
+        "weight": 0.281,
+        "prevShares": 302000000,
+        "status": "trimmed",
+        "splitAdjusted": false,
+        "filed": "2026-11-16"
+      }
+    ],
+    "topByWeight": [
+      {
+        "cik": "0001067983",
+        "name": "Berkshire Hathaway Inc.",
+        "shares": 300000000,
+        "value": 77100000000,
+        "weight": 0.281,
+        "prevShares": 302000000,
+        "status": "trimmed",
+        "splitAdjusted": false,
+        "filed": "2026-11-16"
+      }
+    ],
+    "added": [
+      {
+        "cik": "0000102909",
+        "name": "Vanguard Group Inc.",
+        "deltaShares": 12345678,
+        "weight": 0.062
+      }
+    ],
+    "trimmed": [
+      {
+        "cik": "0001067983",
+        "name": "Berkshire Hathaway Inc.",
+        "deltaShares": -2000000,
+        "weight": 0.281
+      }
+    ],
+    "changed": [
+      "4,321 funds reported 3.61 billion shares worth $928 billion at 30 September 2026.",
+      "112 more funds reported a position than in the prior quarter.",
+      "Funds that filed both quarters held 1.2% more shares.",
+      "The largest increase was Vanguard Group, with 12,345,678 more shares."
+    ],
+    "interpretation": "Reported ownership was close to unchanged. 112 more funds reported a position than in the prior quarter, and the funds that filed both quarters held 1.2% more shares. The largest single increase, 12,345,678 shares at Vanguard Group, was larger than the largest decrease.",
+    "history": [
+      { "period": "2026-06-30", "holders": 4209, "shares": 3567600000, "value": 902000000000 },
+      { "period": "2026-03-31", "holders": 4120, "shares": 3510000000, "value": 874000000000 }
+    ]
+  }
+}

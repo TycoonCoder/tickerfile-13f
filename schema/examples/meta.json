@@ -1,0 +1,38 @@
+{
+  "v": 3,
+  "generatedAt": "2026-12-09T04:12:00Z",
+  "lastEdgarCheck": "2026-12-09T04:05:00Z",
+  "latestPeriod": "2026-09-30",
+  "periodStatus": "complete",
+  "deadline": "2026-11-16",
+  "quarters": [
+    "2023-12-31",
+    "2024-03-31",
+    "2024-06-30",
+    "2024-09-30",
+    "2024-12-31",
+    "2025-03-31",
+    "2025-06-30",
+    "2025-09-30",
+    "2025-12-31",
+    "2026-03-31",
+    "2026-06-30",
+    "2026-09-30"
+  ],
+  "counts": { "filings": 11852, "funds": 8810, "positions": 3800000, "tickers": 9120 },
+  "quality": {
+    "unmappedCusips": 214,
+    "amendmentsApplied": 37,
+    "noPriorFilings": 412,
+    "combinationReports": 18,
+    "splitAdjustedPositions": 4,
+    "parseFailures": 0
+  },
+  "copyRules": 1,
+  "source": "SEC Form 13F",
+  "notes": [
+    "Values are as filed.",
+    "Options are shown apart from shares.",
+    "13F reports long US-listed positions only."
+  ]
+}

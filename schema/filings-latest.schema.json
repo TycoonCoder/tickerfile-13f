@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tickerfile.com/13f/schema/filings-latest.schema.json",
+  "title": "filings/latest.json",
+  "description": "The last 500 filings, newest first. Also the source for feed.xml. Plan sections 7.4 and 5.1.",
+  "type": "object",
+  "required": ["v", "filings"],
+  "additionalProperties": false,
+  "properties": {
+    "v": { "const": 3 },
+    "filings": {
+      "type": "array",
+      "maxItems": 500,
+      "items": {
+        "type": "object",
+        "required": ["accession", "cik", "name", "form", "period", "filed", "url"],
+        "additionalProperties": false,
+        "properties": {
+          "accession": { "type": "string", "pattern": "^[0-9]{10}-[0-9]{2}-[0-9]{6}$" },
+          "cik": { "$ref": "defs.schema.json#/$defs/cik" },
+          "name": { "type": "string", "minLength": 1 },
+          "form": { "type": "string", "enum": ["13F-HR", "13F-HR/A", "13F-NT", "13F-NT/A"] },
+          "period": { "$ref": "defs.schema.json#/$defs/calendarDate" },
+          "filed": { "$ref": "defs.schema.json#/$defs/calendarDate" },
+          "reportedTotal": {
+            "description": "Null on a 13F-NT notice, which has no information table.",
+            "type": ["integer", "null"],
+            "minimum": 0
+          },
+          "url": { "type": "string", "pattern": "^https://www\\.sec\\.gov/" }
+        }
+      }
+    }
+  }
+}

@@ -2,7 +2,27 @@
 
 Open pipeline that turns SEC Form 13F filings into static JSON for TickerFile.
 
-Status: planning. There is no pipeline code yet. The spec is [docs/13F_HOLDINGS_PLAN.md](docs/13F_HOLDINGS_PLAN.md).
+Status: Phase 0 (proof). The shard function, the output schema, the fixtures layout and the test workflow exist. The parser, the ZIP import and the rest of the pipeline follow. The spec is [docs/13F_HOLDINGS_PLAN.md](docs/13F_HOLDINGS_PLAN.md).
+
+## Layout
+
+```
+schema/*.json          JSON Schema for every output file
+schema/examples/       one specimen per schema, validated by a test
+fixtures/              hand-checked filings, golden output, malformed input
+docs/methodology.md    the rules the pipeline follows
+scripts/               the pipeline (see scripts/README.md for status)
+.github/workflows/     tests on push. Nothing else runs yet.
+```
+
+## Run the tests
+
+```bash
+python3 -m venv .venv
+.venv/bin/pip install -r scripts/requirements.txt
+.venv/bin/python -m unittest discover -s scripts/tests -v
+node --test scripts/tests/shard.test.ts
+```
 
 ## What it will do
 

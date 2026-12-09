@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tickerfile.com/13f/schema/meta.schema.json",
+  "title": "meta.json",
+  "description": "The health card for the whole tree. Plan sections 7.4, 6.8 and 13.3.",
+  "type": "object",
+  "required": [
+    "v",
+    "generatedAt",
+    "lastEdgarCheck",
+    "latestPeriod",
+    "periodStatus",
+    "deadline",
+    "quarters",
+    "counts",
+    "quality",
+    "copyRules",
+    "source",
+    "notes"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "v": { "const": 3 },
+    "generatedAt": { "$ref": "defs.schema.json#/$defs/timestamp" },
+    "lastEdgarCheck": { "$ref": "defs.schema.json#/$defs/timestamp" },
+    "latestPeriod": { "$ref": "defs.schema.json#/$defs/calendarDate" },
+    "periodStatus": {
+      "description": "open until the deadline plus 7 days. Plan section 6.8.",
+      "type": "string",
+      "enum": ["open", "complete"]
+    },
+    "deadline": { "$ref": "defs.schema.json#/$defs/calendarDate" },
+    "quarters": {
+      "description": "The periods in the tree, oldest first.",
+      "type": "array",
+      "maxItems": 12,
+      "items": { "$ref": "defs.schema.json#/$defs/calendarDate" }
+    },
+    "counts": {
+      "type": "object",
+      "required": ["filings", "funds", "positions", "tickers"],
+      "additionalProperties": false,
+      "properties": {
+        "filings": { "$ref": "defs.schema.json#/$defs/count" },
+        "funds": { "$ref": "defs.schema.json#/$defs/count" },
+        "positions": { "$ref": "defs.schema.json#/$defs/count" },
+        "tickers": { "$ref": "defs.schema.json#/$defs/count" }
+      }
+    },
+    "quality": {
+      "description": "The public quality report. Plan section 13.3.",
+      "type": "object",
+      "required": [
+        "unmappedCusips",
+        "amendmentsApplied",
+        "noPriorFilings",
+        "combinationReports",
+        "splitAdjustedPositions",
+        "parseFailures"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "unmappedCusips": { "$ref": "defs.schema.json#/$defs/count" },
+        "amendmentsApplied": { "$ref": "defs.schema.json#/$defs/count" },
+        "noPriorFilings": { "$ref": "defs.schema.json#/$defs/count" },
+        "combinationReports": { "$ref": "defs.schema.json#/$defs/count" },
+        "splitAdjustedPositions": { "$ref": "defs.schema.json#/$defs/count" },
+        "parseFailures": {
+          "description": "Filings that failed to parse and were quarantined. Never dropped silently.",
+          "allOf": [{ "$ref": "defs.schema.json#/$defs/count" }]
+        }
+      }
+    },
+    "copyRules": {
+      "description": "Version of the copy rule table in scripts/copy.py. Plan section 8.1.",
+      "type": "integer",
+      "minimum": 1
+    },
+    "source": { "type": "string", "minLength": 1 },
+    "notes": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    }
+  }
+}

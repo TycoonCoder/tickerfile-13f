@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tickerfile.com/13f/schema/source.schema.json",
+  "title": "source.json",
+  "description": "The data commit that the site deployed. Written into public/holdings/ at build time. Plan section 7.4.",
+  "type": "object",
+  "required": ["v", "repo", "commit", "generatedAt", "sha256"],
+  "additionalProperties": false,
+  "properties": {
+    "v": { "const": 3 },
+    "repo": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$"
+    },
+    "commit": {
+      "description": "The full or short SHA of the data commit. Lowercase hex.",
+      "type": "string",
+      "pattern": "^[0-9a-f]{7,40}$"
+    },
+    "generatedAt": { "$ref": "defs.schema.json#/$defs/timestamp" },
+    "sha256": {
+      "description": "SHA-256 of the tree content that this file describes.",
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  }
+}

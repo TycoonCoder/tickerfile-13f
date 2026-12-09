@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tickerfile.com/13f/schema/funds-top.schema.json",
+  "title": "funds/top.json",
+  "description": "The 25 largest funds and the tree-wide counts. Imported by /holdings at build time, like lib/supply-chain-data.ts imports the graph. Plan section 9.2.",
+  "type": "object",
+  "required": ["v", "period", "top", "counts"],
+  "additionalProperties": false,
+  "properties": {
+    "v": { "const": 3 },
+    "period": { "$ref": "defs.schema.json#/$defs/calendarDate" },
+    "top": {
+      "description": "Up to 25 funds by reportedTotal, largest first.",
+      "type": "array",
+      "maxItems": 25,
+      "items": {
+        "type": "object",
+        "required": ["cik", "name", "reportedTotal", "count", "top10"],
+        "additionalProperties": false,
+        "properties": {
+          "cik": { "$ref": "defs.schema.json#/$defs/cik" },
+          "name": { "type": "string", "minLength": 1 },
+          "reportedTotal": { "$ref": "defs.schema.json#/$defs/money" },
+          "count": { "$ref": "defs.schema.json#/$defs/count" },
+          "top10": { "$ref": "defs.schema.json#/$defs/ratio" },
+          "new": { "$ref": "defs.schema.json#/$defs/count" },
+          "exited": { "$ref": "defs.schema.json#/$defs/count" }
+        }
+      }
+    },
+    "counts": {
+      "type": "object",
+      "required": ["funds", "positions", "reportedTotal", "tickers"],
+      "additionalProperties": false,
+      "properties": {
+        "funds": { "$ref": "defs.schema.json#/$defs/count" },
+        "positions": { "$ref": "defs.schema.json#/$defs/count" },
+        "reportedTotal": { "$ref": "defs.schema.json#/$defs/money" },
+        "tickers": { "$ref": "defs.schema.json#/$defs/count" }
+      }
+    }
+  }
+}

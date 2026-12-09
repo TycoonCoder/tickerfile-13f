@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tickerfile.com/13f/schema/stock-shard.schema.json",
+  "title": "stocks/shard-NNN.json",
+  "description": "One of 512 stock shards. The shard number is fnv1a32(ticker) % 512. Plan sections 7.1 and 7.2.",
+  "type": "object",
+  "required": ["v"],
+  "properties": {
+    "v": { "const": 3 }
+  },
+  "patternProperties": {
+    "^[A-Z][A-Z0-9.\\-]{0,9}$": { "$ref": "defs.schema.json#/$defs/stockEntry" }
+  },
+  "additionalProperties": false
+}

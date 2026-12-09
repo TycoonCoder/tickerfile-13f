@@ -1,0 +1,40 @@
+{
+  "v": 3,
+  "pages": {
+    "AAPL": {
+      "period": "2026-09-30",
+      "periodStatus": "complete",
+      "deadline": "2026-11-16",
+      "filedThrough": "2026-11-16",
+      "holders": 4321,
+      "prevHolders": 4209,
+      "shares": 3610000000,
+      "value": 928000000000,
+      "own": null,
+      "top10Share": 0.284,
+      "top": [
+        {
+          "cik": "0001067983",
+          "name": "Berkshire Hathaway Inc.",
+          "shares": 300000000,
+          "value": 77100000000,
+          "weight": 0.281,
+          "prevShares": 302000000,
+          "status": "trimmed",
+          "splitAdjusted": false,
+          "filed": "2026-11-16"
+        }
+      ],
+      "topByWeight": [],
+      "added": [],
+      "trimmed": [],
+      "changed": [
+        "4,321 funds reported 3.61 billion shares worth $928 billion at 30 September 2026."
+      ],
+      "interpretation": "Reported ownership was close to unchanged.",
+      "history": [
+        { "period": "2026-06-30", "holders": 4209, "shares": 3567600000, "value": 902000000000 }
+      ]
+    }
+  }
+}

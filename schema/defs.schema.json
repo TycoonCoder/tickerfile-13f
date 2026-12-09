@@ -1,0 +1,459 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tickerfile.com/13f/schema/defs.schema.json",
+  "title": "Shared definitions for the tickerfile-13f output files",
+  "description": "Shapes used by more than one output file. Field names and semantics come from docs/13F_HOLDINGS_PLAN.md section 7. Where the plan fixes a field but not its type, the type is set here. See schema/README.md.",
+  "$defs": {
+    "calendarDate": {
+      "description": "A calendar date, YYYY-MM-DD.",
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "timestamp": {
+      "description": "An ISO 8601 timestamp in UTC, with a trailing Z.",
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"
+    },
+    "count": {
+      "description": "A non-negative whole number of rows, funds or positions.",
+      "type": "integer",
+      "minimum": 0
+    },
+    "money": {
+      "description": "US dollars, as filed. Integer. 13F values are whole dollars for periods from 2023-01-03.",
+      "type": "integer",
+      "minimum": 0
+    },
+    "ratio": {
+      "description": "A fraction of a whole: 0.284 is 28.4%.",
+      "type": "number",
+      "minimum": 0
+    },
+    "ticker": {
+      "description": "An uppercase US ticker. Dots and hyphens are allowed, as in BRK.B.",
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9.\\-]{0,9}$"
+    },
+    "cusip": {
+      "description": "A 9-character CUSIP. The first 8 characters are not validated.",
+      "type": "string",
+      "pattern": "^[0-9A-Z]{8}[0-9]$"
+    },
+    "cik": {
+      "description": "A 10-digit SEC CIK, zero padded.",
+      "type": "string",
+      "pattern": "^[0-9]{10}$"
+    },
+    "nullableTicker": {
+      "description": "A ticker, or null when the CUSIP has no committed mapping. Never guessed from a name.",
+      "type": ["string", "null"],
+      "pattern": "^[A-Z][A-Z0-9.\\-]{0,9}$"
+    },
+    "status": {
+      "description": "Position status. See plan section 6.7: status comes from the share count, never from a dollar change.",
+      "type": "string",
+      "enum": ["new", "added", "trimmed", "held", "no_prior", "exited"]
+    },
+    "holderRow": {
+      "description": "One fund in a stock's holder list. Plan section 7.2.",
+      "type": "object",
+      "required": [
+        "cik",
+        "name",
+        "shares",
+        "value",
+        "weight",
+        "prevShares",
+        "status",
+        "splitAdjusted",
+        "filed"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "cik": { "$ref": "#/$defs/cik" },
+        "name": { "type": "string", "minLength": 1 },
+        "shares": { "$ref": "#/$defs/count" },
+        "value": { "$ref": "#/$defs/money" },
+        "weight": { "$ref": "#/$defs/ratio" },
+        "prevShares": {
+          "description": "Shares in the prior period, after a split adjustment. Null when there is no prior filing.",
+          "type": ["integer", "null"],
+          "minimum": 0
+        },
+        "status": { "$ref": "#/$defs/status" },
+        "splitAdjusted": {
+          "description": "True when prevShares was adjusted for a split.",
+          "type": "boolean"
+        },
+        "filed": { "$ref": "#/$defs/calendarDate" }
+      }
+    },
+    "shareMove": {
+      "description": "One entry in the added or trimmed list. Plan section 7.2.",
+      "type": "object",
+      "required": ["cik", "name", "deltaShares", "weight"],
+      "additionalProperties": false,
+      "properties": {
+        "cik": { "$ref": "#/$defs/cik" },
+        "name": { "type": "string", "minLength": 1 },
+        "deltaShares": { "type": "integer" },
+        "weight": { "$ref": "#/$defs/ratio" }
+      }
+    },
+    "stockHistory": {
+      "description": "One quarter of a stock's history. Newest first. Plan section 7.2.",
+      "type": "object",
+      "required": ["period", "holders", "shares", "value"],
+      "additionalProperties": false,
+      "properties": {
+        "period": { "$ref": "#/$defs/calendarDate" },
+        "holders": { "$ref": "#/$defs/count" },
+        "shares": { "$ref": "#/$defs/count" },
+        "value": { "$ref": "#/$defs/money" }
+      }
+    },
+    "stockEntry": {
+      "description": "One ticker in a stock shard, or in holders-pages.json. Plan sections 7.1 and 7.2.",
+      "type": "object",
+      "required": [
+        "period",
+        "periodStatus",
+        "deadline",
+        "filedThrough",
+        "holders",
+        "prevHolders",
+        "shares",
+        "value",
+        "own",
+        "top10Share",
+        "top",
+        "topByWeight",
+        "added",
+        "trimmed",
+        "changed",
+        "interpretation",
+        "history"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "period": { "$ref": "#/$defs/calendarDate" },
+        "periodStatus": { "type": "string", "enum": ["open", "complete"] },
+        "deadline": { "$ref": "#/$defs/calendarDate" },
+        "filedThrough": { "$ref": "#/$defs/calendarDate" },
+        "holders": { "$ref": "#/$defs/count" },
+        "prevHolders": { "$ref": "#/$defs/count" },
+        "shares": { "$ref": "#/$defs/count" },
+        "value": {
+          "description": "stockValue for the stock: share positions only. Options never enter it.",
+          "allOf": [{ "$ref": "#/$defs/money" }]
+        },
+        "own": {
+          "description": "Share of shares outstanding. Null until v1.5.",
+          "type": ["number", "null"],
+          "minimum": 0
+        },
+        "top10Share": { "$ref": "#/$defs/ratio" },
+        "top": {
+          "description": "Up to 50 holders by reported value.",
+          "type": "array",
+          "maxItems": 50,
+          "items": { "$ref": "#/$defs/holderRow" }
+        },
+        "topByWeight": {
+          "description": "Up to 10 holders by portfolio weight.",
+          "type": "array",
+          "maxItems": 10,
+          "items": { "$ref": "#/$defs/holderRow" }
+        },
+        "added": {
+          "description": "Top 5 by positive share change.",
+          "type": "array",
+          "maxItems": 5,
+          "items": { "$ref": "#/$defs/shareMove" }
+        },
+        "trimmed": {
+          "description": "Top 5 by negative share change.",
+          "type": "array",
+          "maxItems": 5,
+          "items": { "$ref": "#/$defs/shareMove" }
+        },
+        "changed": {
+          "description": "What-changed bullets from the fixed rules. Plan section 8.3.",
+          "type": "array",
+          "maxItems": 6,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "interpretation": {
+          "description": "Interpretation paragraph from the fixed shapes. Plan section 8.4.",
+          "type": "string",
+          "maxLength": 420
+        },
+        "history": {
+          "description": "Up to 12 quarters, newest first.",
+          "type": "array",
+          "maxItems": 12,
+          "items": { "$ref": "#/$defs/stockHistory" }
+        }
+      }
+    },
+    "position": {
+      "description": "One share position in a fund shard. Plan section 7.3.",
+      "type": "object",
+      "required": [
+        "cusip",
+        "ticker",
+        "issuer",
+        "shares",
+        "value",
+        "weight",
+        "status",
+        "splitAdjusted"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "cusip": { "$ref": "#/$defs/cusip" },
+        "ticker": { "$ref": "#/$defs/nullableTicker" },
+        "issuer": { "type": "string", "minLength": 1 },
+        "shares": { "$ref": "#/$defs/count" },
+        "value": { "$ref": "#/$defs/money" },
+        "weight": { "$ref": "#/$defs/ratio" },
+        "status": { "$ref": "#/$defs/status" },
+        "splitAdjusted": { "type": "boolean" }
+      }
+    },
+    "optionRow": {
+      "description": "One put or call position, kept apart from shares. Plan section 6.7.",
+      "type": "object",
+      "required": ["cusip", "ticker", "issuer", "putCall", "shares", "value", "weight"],
+      "additionalProperties": false,
+      "properties": {
+        "cusip": { "$ref": "#/$defs/cusip" },
+        "ticker": { "$ref": "#/$defs/nullableTicker" },
+        "issuer": { "type": "string", "minLength": 1 },
+        "putCall": { "type": "string", "enum": ["Put", "Call"] },
+        "shares": {
+          "description": "Shares underlying the option, as filed in the SH column.",
+          "type": ["integer", "null"],
+          "minimum": 0
+        },
+        "value": { "$ref": "#/$defs/money" },
+        "weight": { "$ref": "#/$defs/ratio" }
+      }
+    },
+    "exitRow": {
+      "description": "A position that was held in the prior period and is absent now. Plan section 7.3.",
+      "type": "object",
+      "required": ["cusip", "ticker", "issuer", "prevShares", "prevValue"],
+      "additionalProperties": false,
+      "properties": {
+        "cusip": { "$ref": "#/$defs/cusip" },
+        "ticker": { "$ref": "#/$defs/nullableTicker" },
+        "issuer": { "type": "string", "minLength": 1 },
+        "prevShares": { "$ref": "#/$defs/count" },
+        "prevValue": { "$ref": "#/$defs/money" }
+      }
+    },
+    "filingRecord": {
+      "description": "One filing in a fund's filing history. Plan sections 5.1 and 7.3.",
+      "type": "object",
+      "required": ["accession", "form", "filed", "period", "url"],
+      "additionalProperties": false,
+      "properties": {
+        "accession": { "type": "string", "pattern": "^[0-9]{10}-[0-9]{2}-[0-9]{6}$" },
+        "form": { "type": "string", "enum": ["13F-HR", "13F-HR/A", "13F-NT", "13F-NT/A"] },
+        "filed": { "$ref": "#/$defs/calendarDate" },
+        "period": { "$ref": "#/$defs/calendarDate" },
+        "amendmentType": {
+          "description": "RESTATEMENT or NEW HOLDINGS. Null for a base filing and for a notice.",
+          "type": ["string", "null"],
+          "enum": ["RESTATEMENT", "NEW HOLDINGS", null]
+        },
+        "url": { "type": "string", "pattern": "^https://www\\.sec\\.gov/" }
+      }
+    },
+    "fundHistory": {
+      "description": "One quarter of a fund's history. Newest first. Plan section 7.3.",
+      "type": "object",
+      "required": ["period", "reportedTotal", "stockValue", "count"],
+      "additionalProperties": false,
+      "properties": {
+        "period": { "$ref": "#/$defs/calendarDate" },
+        "reportedTotal": { "$ref": "#/$defs/money" },
+        "stockValue": { "$ref": "#/$defs/money" },
+        "count": { "$ref": "#/$defs/count" },
+        "top": {
+          "description": "Up to 5 [ticker, weight] pairs.",
+          "type": "array",
+          "maxItems": 5,
+          "items": {
+            "type": "array",
+            "prefixItems": [{ "$ref": "#/$defs/ticker" }, { "$ref": "#/$defs/ratio" }],
+            "items": false,
+            "minItems": 2,
+            "maxItems": 2
+          }
+        }
+      }
+    },
+    "fundEntry": {
+      "description": "One fund in a fund shard. Plan section 7.3.",
+      "type": "object",
+      "required": [
+        "name",
+        "period",
+        "filed",
+        "reportedTotal",
+        "stockValue",
+        "optionValue",
+        "nonStockValue",
+        "count",
+        "optionCount",
+        "prevCount",
+        "top10",
+        "new",
+        "exited",
+        "amended",
+        "combination",
+        "changed",
+        "interpretation",
+        "positions",
+        "options",
+        "remaining",
+        "exits",
+        "filings",
+        "history"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "period": { "$ref": "#/$defs/calendarDate" },
+        "filed": { "$ref": "#/$defs/calendarDate" },
+        "reportedTotal": {
+          "description": "Every information-table value: shares, options and bonds.",
+          "allOf": [{ "$ref": "#/$defs/money" }]
+        },
+        "stockValue": {
+          "description": "Share positions only.",
+          "allOf": [{ "$ref": "#/$defs/money" }]
+        },
+        "optionValue": {
+          "description": "Put and call notional.",
+          "allOf": [{ "$ref": "#/$defs/money" }]
+        },
+        "nonStockValue": {
+          "description": "reportedTotal minus stockValue minus optionValue: bonds and preferred.",
+          "allOf": [{ "$ref": "#/$defs/money" }]
+        },
+        "count": { "$ref": "#/$defs/count" },
+        "optionCount": { "$ref": "#/$defs/count" },
+        "prevCount": { "$ref": "#/$defs/count" },
+        "top10": {
+          "description": "Share of reportedTotal in the ten largest share positions.",
+          "allOf": [{ "$ref": "#/$defs/ratio" }]
+        },
+        "new": { "$ref": "#/$defs/count" },
+        "exited": { "$ref": "#/$defs/count" },
+        "amended": { "type": "boolean" },
+        "combination": { "type": "boolean" },
+        "changed": {
+          "type": "array",
+          "maxItems": 6,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "interpretation": { "type": "string", "maxLength": 420 },
+        "positions": {
+          "description": "Up to 200 share positions by value. Sorted by value, then shares, then CUSIP.",
+          "type": "array",
+          "maxItems": 200,
+          "items": { "$ref": "#/$defs/position" }
+        },
+        "options": {
+          "description": "Up to 20 put and call positions by value.",
+          "type": "array",
+          "maxItems": 20,
+          "items": { "$ref": "#/$defs/optionRow" }
+        },
+        "remaining": {
+          "description": "The share positions past the first 200. sum(positions.value) + remaining.value = stockValue.",
+          "type": "object",
+          "required": ["count", "value"],
+          "additionalProperties": false,
+          "properties": {
+            "count": { "$ref": "#/$defs/count" },
+            "value": { "$ref": "#/$defs/money" }
+          }
+        },
+        "exits": {
+          "description": "Up to 10 exits, largest first.",
+          "type": "array",
+          "maxItems": 10,
+          "items": { "$ref": "#/$defs/exitRow" }
+        },
+        "filings": {
+          "description": "The filing history for this period, newest first.",
+          "type": "array",
+          "items": { "$ref": "#/$defs/filingRecord" }
+        },
+        "history": {
+          "description": "Up to 12 quarters, newest first. The current period is the first entry.",
+          "type": "array",
+          "maxItems": 12,
+          "items": { "$ref": "#/$defs/fundHistory" }
+        }
+      }
+    },
+    "fundSummary": {
+      "description": "One row of funds/index.json. Plan section 7.4.",
+      "type": "object",
+      "required": [
+        "cik",
+        "name",
+        "period",
+        "filed",
+        "reportedTotal",
+        "count",
+        "top",
+        "new",
+        "exited",
+        "amended",
+        "optionCount"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "cik": { "$ref": "#/$defs/cik" },
+        "name": { "type": "string", "minLength": 1 },
+        "period": { "$ref": "#/$defs/calendarDate" },
+        "filed": { "$ref": "#/$defs/calendarDate" },
+        "reportedTotal": { "$ref": "#/$defs/money" },
+        "count": { "$ref": "#/$defs/count" },
+        "top": {
+          "description": "The fund's largest share position.",
+          "type": "object",
+          "required": ["ticker", "weight"],
+          "additionalProperties": false,
+          "properties": {
+            "ticker": { "$ref": "#/$defs/ticker" },
+            "weight": { "$ref": "#/$defs/ratio" }
+          }
+        },
+        "new": { "$ref": "#/$defs/count" },
+        "exited": { "$ref": "#/$defs/count" },
+        "amended": { "type": "boolean" },
+        "optionCount": { "$ref": "#/$defs/count" }
+      }
+    },
+    "stockSummary": {
+      "description": "One row of stocks/index.json. Plan section 7.4.",
+      "type": "object",
+      "required": ["ticker", "name", "cusip", "holders", "value"],
+      "additionalProperties": false,
+      "properties": {
+        "ticker": { "$ref": "#/$defs/ticker" },
+        "name": { "type": "string", "minLength": 1 },
+        "cusip": { "$ref": "#/$defs/cusip" },
+        "holders": { "$ref": "#/$defs/count" },
+        "value": { "$ref": "#/$defs/money" }
+      }
+    }
+  }
+}

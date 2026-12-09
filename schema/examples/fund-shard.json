@@ -1,0 +1,78 @@
+{
+  "v": 3,
+  "0001067983": {
+    "name": "Berkshire Hathaway Inc.",
+    "period": "2026-09-30",
+    "filed": "2026-11-16",
+    "reportedTotal": 274200000000,
+    "stockValue": 270000000000,
+    "optionValue": 4200000000,
+    "nonStockValue": 0,
+    "count": 3162,
+    "optionCount": 22,
+    "prevCount": 3155,
+    "top10": 0.87,
+    "new": 3,
+    "exited": 2,
+    "amended": false,
+    "combination": false,
+    "changed": [
+      "3,162 share positions worth $274.2 billion at 30 September 2026, 2 more than the prior quarter.",
+      "3 new positions. The largest was $412 million in a new holding.",
+      "2 positions exited. The largest was $180 million."
+    ],
+    "interpretation": "The portfolio was almost unchanged. 3 new positions and 2 exits changed the position count by 2. The 10 largest positions are 87.0% of reported value.",
+    "positions": [
+      {
+        "cusip": "037833100",
+        "ticker": "AAPL",
+        "issuer": "APPLE INC",
+        "shares": 300000000,
+        "value": 77100000000,
+        "weight": 0.281,
+        "status": "trimmed",
+        "splitAdjusted": false
+      }
+    ],
+    "options": [
+      {
+        "cusip": "037833100",
+        "ticker": "AAPL",
+        "issuer": "APPLE INC",
+        "putCall": "Put",
+        "shares": 1000000,
+        "value": 4200000000,
+        "weight": 0.0153
+      }
+    ],
+    "remaining": { "count": 2962, "value": 18000000000 },
+    "exits": [
+      {
+        "cusip": "060505104",
+        "ticker": "BAC",
+        "issuer": "BANK OF AMERICA CORP",
+        "prevShares": 10000000,
+        "prevValue": 420000000
+      }
+    ],
+    "filings": [
+      {
+        "accession": "0001193125-26-463399",
+        "form": "13F-HR",
+        "filed": "2026-11-16",
+        "period": "2026-09-30",
+        "amendmentType": null,
+        "url": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526463399/0001193125-26-463399-index.htm"
+      }
+    ],
+    "history": [
+      {
+        "period": "2026-06-30",
+        "reportedTotal": 270000000000,
+        "stockValue": 266000000000,
+        "count": 3160,
+        "top": [["AAPL", 0.22], ["AXP", 0.15]]
+      }
+    ]
+  }
+}

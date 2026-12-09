@@ -1,0 +1,21 @@
+{
+  "v": 3,
+  "securities": {
+    "037833100": {
+      "ticker": "AAPL",
+      "name": "Apple Inc.",
+      "shareClassFigi": "BBG000B9Y5X2",
+      "compositeFigi": "BBG000B9XRY4",
+      "exchange": "UN",
+      "type": "Common Stock"
+    },
+    "594918104": {
+      "ticker": "MSFT",
+      "name": "Microsoft Corp.",
+      "shareClassFigi": "BBG000BPH459",
+      "compositeFigi": "BBG000BPHFS9",
+      "exchange": "UN",
+      "type": "Common Stock"
+    }
+  }
+}

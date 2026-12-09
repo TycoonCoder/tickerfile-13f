@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tickerfile.com/13f/schema/fund-shard.schema.json",
+  "title": "funds/shard-NNN.json",
+  "description": "One of 512 fund shards. The shard number is fnv1a32(cik) % 512. Plan sections 7.1 and 7.3.",
+  "type": "object",
+  "required": ["v"],
+  "properties": {
+    "v": { "const": 3 }
+  },
+  "patternProperties": {
+    "^[0-9]{10}$": { "$ref": "defs.schema.json#/$defs/fundEntry" }
+  },
+  "additionalProperties": false
+}

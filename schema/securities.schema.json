@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tickerfile.com/13f/schema/securities.schema.json",
+  "title": "securities.json",
+  "description": "CUSIP to ticker, name and FIGI. Built from data/cusip-map.json and data/overrides.json. Plan sections 6.6 and 7.1.",
+  "type": "object",
+  "required": ["v", "securities"],
+  "additionalProperties": false,
+  "properties": {
+    "v": { "const": 3 },
+    "securities": {
+      "description": "Keyed by the 9-character CUSIP.",
+      "type": "object",
+      "patternProperties": {
+        "^[0-9A-Z]{8}[0-9]$": {
+          "description": "One mapped CUSIP. An unmapped CUSIP is absent from this file, not present with a null ticker.",
+          "type": "object",
+          "required": ["ticker", "name"],
+          "additionalProperties": false,
+          "properties": {
+            "ticker": { "$ref": "defs.schema.json#/$defs/ticker" },
+            "name": { "type": "string", "minLength": 1 },
+            "shareClassFigi": {
+              "description": "OpenFIGI shareClassFIGI. Null when OpenFIGI did not return one.",
+              "type": ["string", "null"]
+            },
+            "compositeFigi": {
+              "description": "OpenFIGI compositeFIGI. Null when OpenFIGI did not return one.",
+              "type": ["string", "null"]
+            },
+            "exchange": {
+              "description": "The US exchange code from OpenFIGI, for example UN or UW.",
+              "type": ["string", "null"]
+            },
+            "type": {
+              "description": "The OpenFIGI security type, for example Common Stock or ETF.",
+              "type": ["string", "null"]
+            }
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}
