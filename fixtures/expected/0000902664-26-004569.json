@@ -1,0 +1,193 @@
+{
+  "filing": {
+    "accession": "0000902664-26-004569",
+    "cik": "0001801172",
+    "name": "11 Capital Partners LP",
+    "form": "13F-HR",
+    "period": "2026-09-30",
+    "filed": "2026-11-16",
+    "isAmendment": false,
+    "amendmentType": null,
+    "reportType": "13F HOLDINGS REPORT",
+    "otherManagers": [],
+    "signatureDate": "2026-11-16"
+  },
+  "positions": [
+    {
+      "cusip": "023135106",
+      "issuer": "AMAZON COM INC",
+      "title": "COM",
+      "value": 29622689,
+      "shares": 118895,
+      "shareType": "SH",
+      "putCall": null,
+      "discretion": "SOLE",
+      "otherManager": null
+    },
+    {
+      "cusip": "032095101",
+      "issuer": "AMPHENOL CORP",
+      "title": "CL A",
+      "value": 13294784,
+      "shares": 157708,
+      "shareType": "SH",
+      "putCall": null,
+      "discretion": "SOLE",
+      "otherManager": null
+    },
+    {
+      "cusip": "N07059210",
+      "issuer": "ASML HLDG N V",
+      "title": "N Y REGISTRY SHS",
+      "value": 26310883,
+      "shares": 14523,
+      "shareType": "SH",
+      "putCall": null,
+      "discretion": "SOLE",
+      "otherManager": null
+    },
+    {
+      "cusip": "369604301",
+      "issuer": "GE AEROSPACE",
+      "title": "COM NEW",
+      "value": 16888331,
+      "shares": 54079,
+      "shareType": "SH",
+      "putCall": null,
+      "discretion": "SOLE",
+      "otherManager": null
+    },
+    {
+      "cusip": "36828A101",
+      "issuer": "GE VERNOVA INC",
+      "title": "COM",
+      "value": 16023360,
+      "shares": 16858,
+      "shareType": "SH",
+      "putCall": null,
+      "discretion": "SOLE",
+      "otherManager": null
+    },
+    {
+      "cusip": "512807306",
+      "issuer": "LAM RESEARCH CORP",
+      "title": "COM NEW",
+      "value": 19672821,
+      "shares": 59885,
+      "shareType": "SH",
+      "putCall": null,
+      "discretion": "SOLE",
+      "otherManager": null
+    },
+    {
+      "cusip": "531229755",
+      "issuer": "LIBERTY MEDIA CORP DEL",
+      "title": "COM SER C",
+      "value": 20861610,
+      "shares": 225775,
+      "shareType": "SH",
+      "putCall": null,
+      "discretion": "SOLE",
+      "otherManager": null
+    },
+    {
+      "cusip": "G54950103",
+      "issuer": "LINDE PLC",
+      "title": "SHS",
+      "value": 18060433,
+      "shares": 38050,
+      "shareType": "SH",
+      "putCall": null,
+      "discretion": "SOLE",
+      "otherManager": null
+    },
+    {
+      "cusip": "30303M102",
+      "issuer": "META PLATFORMS INC",
+      "title": "CL A",
+      "value": 25112983,
+      "shares": 34630,
+      "shareType": "SH",
+      "putCall": null,
+      "discretion": "SOLE",
+      "otherManager": null
+    },
+    {
+      "cusip": "594918104",
+      "issuer": "MICROSOFT CORP",
+      "title": "COM",
+      "value": 25254170,
+      "shares": 49238,
+      "shareType": "SH",
+      "putCall": null,
+      "discretion": "SOLE",
+      "otherManager": null
+    },
+    {
+      "cusip": "615369105",
+      "issuer": "MOODYS CORP",
+      "title": "COM",
+      "value": 12740163,
+      "shares": 28054,
+      "shareType": "SH",
+      "putCall": null,
+      "discretion": "SOLE",
+      "otherManager": null
+    },
+    {
+      "cusip": "74762E102",
+      "issuer": "QUANTA SVCS INC",
+      "title": "COM",
+      "value": 19333126,
+      "shares": 30090,
+      "shareType": "SH",
+      "putCall": null,
+      "discretion": "SOLE",
+      "otherManager": null
+    },
+    {
+      "cusip": "75524B104",
+      "issuer": "RBC BEARINGS INC",
+      "title": "COM",
+      "value": 24959004,
+      "shares": 49995,
+      "shareType": "SH",
+      "putCall": null,
+      "discretion": "SOLE",
+      "otherManager": null
+    },
+    {
+      "cusip": "874039100",
+      "issuer": "TAIWAN SEMICONDUCTOR MANUFAC",
+      "title": "SPONSORED ADS",
+      "value": 30410082,
+      "shares": 66661,
+      "shareType": "SH",
+      "putCall": null,
+      "discretion": "SOLE",
+      "otherManager": null
+    },
+    {
+      "cusip": "92826C839",
+      "issuer": "VISA INC",
+      "title": "COM CL A",
+      "value": 18557239,
+      "shares": 51644,
+      "shareType": "SH",
+      "putCall": null,
+      "discretion": "SOLE",
+      "otherManager": null
+    },
+    {
+      "cusip": "929160109",
+      "issuer": "VULCAN MATLS CO",
+      "title": "COM",
+      "value": 8341883,
+      "shares": 34100,
+      "shareType": "SH",
+      "putCall": null,
+      "discretion": "SOLE",
+      "otherManager": null
+    }
+  ]
+}

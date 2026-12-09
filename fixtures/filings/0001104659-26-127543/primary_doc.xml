@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<edgarSubmission xsi:schemaLocation="http://www.sec.gov/edgar/thirteenffiler eis_13F_Filer.xsd" xmlns="http://www.sec.gov/edgar/thirteenffiler" xmlns:ns1="http://www.sec.gov/edgar/common" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <schemaVersion>X0202</schemaVersion>
+  <headerData>
+    <submissionType>13F-NT</submissionType>
+    <filerInfo>
+      <liveTestFlag>LIVE</liveTestFlag>
+      <flags>
+        <confirmingCopyFlag>false</confirmingCopyFlag>
+        <overrideInternetFlag>false</overrideInternetFlag>
+      </flags>
+      <filer>
+        <credentials>
+          <cik>0001584306</cik>
+          <ccc>XXXXXXXX</ccc>
+        </credentials>
+      </filer>
+      <periodOfReport>09-30-2026</periodOfReport>
+    </filerInfo>
+  </headerData>
+  <formData>
+    <coverPage>
+      <reportCalendarOrQuarter>09-30-2026</reportCalendarOrQuarter>
+      <isAmendment>false</isAmendment>
+      <filingManager>
+        <name>1922 Investments Holdings Partners LP</name>
+        <address>
+          <ns1:street1>3737 BUFFALO SPEEDWAY</ns1:street1>
+          <ns1:street2>SUITE 300</ns1:street2>
+          <ns1:city>HOUSTON</ns1:city>
+          <ns1:stateOrCountry>TX</ns1:stateOrCountry>
+          <ns1:zipCode>77098</ns1:zipCode>
+        </address>
+      </filingManager>
+      <reportType>13F NOTICE</reportType>
+      <form13FFileNumber>028-15594</form13FFileNumber>
+      <otherManagersInfo>
+        <otherManager>
+          <cik>0001584289</cik>
+          <form13FFileNumber>028-15598</form13FFileNumber>
+          <name>1922 Investment Co LLC</name>
+        </otherManager>
+      </otherManagersInfo>
+      <provideInfoForInstruction>N</provideInfoForInstruction>
+    </coverPage>
+    <signatureBlock>
+      <name>Lori A. Dawson, Director of the General Partner</name>
+      <title>1922 Investments GP LLC, its General Partner</title>
+      <phone>713-624-5500</phone>
+      <signature>/s/ Lori A. Dawson</signature>
+      <city>Houston</city>
+      <stateOrCountry>TX</stateOrCountry>
+      <signatureDate>11-16-2026</signatureDate>
+    </signatureBlock>
+    <summaryPage>
+      <otherIncludedManagersCount/>
+      <tableEntryTotal/>
+      <tableValueTotal/>
+    </summaryPage>
+  </formData>
+</edgarSubmission>

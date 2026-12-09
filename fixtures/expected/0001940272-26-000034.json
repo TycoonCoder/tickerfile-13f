@@ -1,0 +1,83 @@
+{
+  "filing": {
+    "accession": "0001940272-26-000034",
+    "cik": "0001940272",
+    "name": "ADAR1 Capital Management, LLC",
+    "form": "13F-HR/A",
+    "period": "2026-09-30",
+    "filed": "2026-11-16",
+    "isAmendment": true,
+    "amendmentType": "NEW HOLDINGS",
+    "reportType": "13F HOLDINGS REPORT",
+    "otherManagers": [],
+    "signatureDate": "2026-11-16"
+  },
+  "positions": [
+    {
+      "cusip": "97717Y527",
+      "issuer": "WISDOMTREE TR",
+      "title": "FLOATNG RAT TREA",
+      "value": 503900,
+      "shares": 10000,
+      "shareType": "SH",
+      "putCall": null,
+      "discretion": "SOLE",
+      "otherManager": null
+    },
+    {
+      "cusip": "98262P200",
+      "issuer": "WW INTL INC",
+      "title": "COM NEW",
+      "value": 310746,
+      "shares": 20100,
+      "shareType": "SH",
+      "putCall": null,
+      "discretion": "SOLE",
+      "otherManager": null
+    },
+    {
+      "cusip": "98401F105",
+      "issuer": "XENCOR INC",
+      "title": "COM",
+      "value": 10823485,
+      "shares": 433807,
+      "shareType": "SH",
+      "putCall": null,
+      "discretion": "SOLE",
+      "otherManager": null
+    },
+    {
+      "cusip": "98420N105",
+      "issuer": "XENON PHARMACEUTICALS INC",
+      "title": "COM",
+      "value": 43215859,
+      "shares": 1162029,
+      "shareType": "SH",
+      "putCall": null,
+      "discretion": "SOLE",
+      "otherManager": null
+    },
+    {
+      "cusip": "98887Q104",
+      "issuer": "ZAI LAB LTD",
+      "title": "ADR",
+      "value": 89065128,
+      "shares": 3381364,
+      "shareType": "SH",
+      "putCall": null,
+      "discretion": "SOLE",
+      "otherManager": null
+    },
+    {
+      "cusip": "98943L107",
+      "issuer": "ZENTALIS PHARMACEUTICALS INC",
+      "title": "COM",
+      "value": 10422214,
+      "shares": 3762532,
+      "shareType": "SH",
+      "putCall": null,
+      "discretion": "SOLE",
+      "otherManager": null
+    }
+  ]
+}

@@ -1,0 +1,237 @@
+{
+  "filing": {
+    "accession": "0001540531-26-000007",
+    "cik": "0001540531",
+    "name": "12 West Capital Management LP",
+    "form": "13F-HR",
+    "period": "2026-09-30",
+    "filed": "2026-11-16",
+    "isAmendment": false,
+    "amendmentType": null,
+    "reportType": "13F HOLDINGS REPORT",
+    "otherManagers": [],
+    "signatureDate": "2026-11-16"
+  },
+  "positions": [
+    {
+      "cusip": "00108J109",
+      "issuer": "ACM RESH INC",
+      "title": "COM CL A",
+      "value": 18207000,
+      "shares": 225000,
+      "shareType": "SH",
+      "putCall": null,
+      "discretion": "SOLE",
+      "otherManager": null
+    },
+    {
+      "cusip": "00827B106",
+      "issuer": "AFFIRM HLDGS INC",
+      "title": "COM CL A",
+      "value": 31845800,
+      "shares": 460000,
+      "shareType": "SH",
+      "putCall": null,
+      "discretion": "SOLE",
+      "otherManager": null
+    },
+    {
+      "cusip": "G0896C103",
+      "issuer": "BBB FOODS INC",
+      "title": "CL A COM",
+      "value": 90423413,
+      "shares": 1717770,
+      "shareType": "SH",
+      "putCall": null,
+      "discretion": "SOLE",
+      "otherManager": null
+    },
+    {
+      "cusip": "10316T104",
+      "issuer": "BOX INC",
+      "title": "CL A",
+      "value": 3348000,
+      "shares": 100000,
+      "shareType": "SH",
+      "putCall": null,
+      "discretion": "SOLE",
+      "otherManager": null
+    },
+    {
+      "cusip": "18915M107",
+      "issuer": "CLOUDFLARE INC",
+      "title": "CL A COM",
+      "value": 31949760,
+      "shares": 92000,
+      "shareType": "SH",
+      "putCall": null,
+      "discretion": "SOLE",
+      "otherManager": null
+    },
+    {
+      "cusip": "G2R11M108",
+      "issuer": "DPC HOLDINGS PLC",
+      "title": "ORDINARY SHARES",
+      "value": 16904000,
+      "shares": 400000,
+      "shareType": "SH",
+      "putCall": null,
+      "discretion": "SOLE",
+      "otherManager": null
+    },
+    {
+      "cusip": "29355A107",
+      "issuer": "ENPHASE ENERGY INC",
+      "title": "COM",
+      "value": 3299000,
+      "shares": 100000,
+      "shareType": "SH",
+      "putCall": null,
+      "discretion": "SOLE",
+      "otherManager": null
+    },
+    {
+      "cusip": "36165L108",
+      "issuer": "GDS HLDGS LTD",
+      "title": "SPONSORED ADS",
+      "value": 75142191,
+      "shares": 2406090,
+      "shareType": "SH",
+      "putCall": null,
+      "discretion": "SOLE",
+      "otherManager": null
+    },
+    {
+      "cusip": "419870100",
+      "issuer": "HAWAIIAN ELEC INDS INC MTN B",
+      "title": "COM",
+      "value": 8046000,
+      "shares": 900000,
+      "shareType": "SH",
+      "putCall": null,
+      "discretion": "SOLE",
+      "otherManager": null
+    },
+    {
+      "cusip": "42238D107",
+      "issuer": "HEARTFLOW INC",
+      "title": "COM",
+      "value": 27350063,
+      "shares": 549750,
+      "shareType": "SH",
+      "putCall": null,
+      "discretion": "SOLE",
+      "otherManager": null
+    },
+    {
+      "cusip": "501270102",
+      "issuer": "KURA SUSHI USA INC",
+      "title": "CL A COM",
+      "value": 7141750,
+      "shares": 175000,
+      "shareType": "SH",
+      "putCall": null,
+      "discretion": "SOLE",
+      "otherManager": null
+    },
+    {
+      "cusip": "56600D107",
+      "issuer": "MARAVAI LIFESCIENCES HLDGS I",
+      "title": "COM CL A",
+      "value": 29108529,
+      "shares": 3800069,
+      "shareType": "SH",
+      "putCall": null,
+      "discretion": "SOLE",
+      "otherManager": null
+    },
+    {
+      "cusip": "682189105",
+      "issuer": "ON SEMICONDUCTOR CORP",
+      "title": "COM",
+      "value": 3843500,
+      "shares": 50000,
+      "shareType": "SH",
+      "putCall": null,
+      "discretion": "SOLE",
+      "otherManager": null
+    },
+    {
+      "cusip": "68237F108",
+      "issuer": "ONCE UPON A FARM PBC",
+      "title": "COM",
+      "value": 5748750,
+      "shares": 365000,
+      "shareType": "SH",
+      "putCall": null,
+      "discretion": "SOLE",
+      "otherManager": null
+    },
+    {
+      "cusip": "75867H106",
+      "issuer": "REFORMATION INC",
+      "title": "COM",
+      "value": 3311000,
+      "shares": 275000,
+      "shareType": "SH",
+      "putCall": null,
+      "discretion": "SOLE",
+      "otherManager": null
+    },
+    {
+      "cusip": "759916109",
+      "issuer": "REPLIGEN CORP",
+      "title": "COM",
+      "value": 50501128,
+      "shares": 262712,
+      "shareType": "SH",
+      "putCall": null,
+      "discretion": "SOLE",
+      "otherManager": null
+    },
+    {
+      "cusip": "771049103",
+      "issuer": "ROBLOX CORP",
+      "title": "CL A",
+      "value": 40251500,
+      "shares": 950000,
+      "shareType": "SH",
+      "putCall": null,
+      "discretion": "SOLE",
+      "otherManager": null
+    },
+    {
+      "cusip": "819047101",
+      "issuer": "SHAKE SHACK INC",
+      "title": "CL A",
+      "value": 39196773,
+      "shares": 667975,
+      "shareType": "SH",
+      "putCall": null,
+      "discretion": "SOLE",
+      "otherManager": null
+    },
+    {
+      "cusip": "82509L107",
+      "issuer": "SHOPIFY INC",
+      "title": "CL A SUB VTG SHS",
+      "value": 7711600,
+      "shares": 52000,
+      "shareType": "SH",
+      "putCall": null,
+      "discretion": "SOLE",
+      "otherManager": null
+    },
+    {
+      "cusip": "888787108",
+      "issuer": "TOAST INC",
+      "title": "CL A",
+      "value": 36174882,
+      "shares": 1247840,
+      "shareType": "SH",
+      "putCall": null,
+      "discretion": "SOLE",
+      "otherManager": null
+    }
+  ]
+}

@@ -41,6 +41,11 @@ FORM_RE = re.compile(r"^13F-(HR|NT)(/A)?$")
 
 _WHITESPACE = re.compile(r"\s+")
 
+# The 13F cover page schema uses MM-DD-YYYY. The output uses ISO 8601, so every
+# date is converted here and a caller never sees the filing's format.
+_ISO_DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+_US_DATE = re.compile(r"^(\d{2})-(\d{2})-(\d{4})$")
+
 
 def _root(xml: bytes) -> etree._Element:
     if not xml or not xml.strip():
@@ -85,6 +90,21 @@ def _deep_text(node: etree._Element, *names: str) -> str | None:
 
 def _deep_nodes(node: etree._Element, name: str) -> list[etree._Element]:
     return node.xpath(f".//*[local-name()='{name}']")
+
+
+def _date(text: str | None, field: str, *, required: bool = True) -> str | None:
+    """Return a YYYY-MM-DD date from the cover page's MM-DD-YYYY, or from ISO."""
+    if text is None:
+        if required:
+            raise ParseError(f"missing {field}")
+        return None
+    if _ISO_DATE.match(text):
+        return text
+    match = _US_DATE.match(text)
+    if match:
+        month, day, year = match.groups()
+        return f"{year}-{month}-{day}"
+    raise ParseError(f"{field} is not a date: {text!r}")
 
 
 def _integer(text: str | None, field: str, *, required: bool = True) -> int | None:
@@ -179,11 +199,10 @@ def parse_cover_page(xml: bytes) -> dict:
     if not name:
         raise ParseError("missing filer name")
 
-    period = _deep_text(root, "periodOfReport") or _deep_text(
-        root, "reportCalendarOrQuarter"
+    period = _date(
+        _deep_text(root, "periodOfReport") or _deep_text(root, "reportCalendarOrQuarter"),
+        "periodOfReport",
     )
-    if period is None:
-        raise ParseError("missing periodOfReport")
 
     is_amendment = (_deep_text(root, "isAmendment") or "").upper() in {"Y", "YES", "TRUE"}
     amendment_type = _deep_text(root, "amendmentType")
@@ -223,7 +242,9 @@ def parse_cover_page(xml: bytes) -> dict:
         "combination": combination,
         "notice": notice,
         "otherManagers": other_managers,
-        "signatureDate": _deep_text(root, "signatureDate"),
+        "signatureDate": _date(
+            _deep_text(root, "signatureDate"), "signatureDate", required=False
+        ),
     }
 
 

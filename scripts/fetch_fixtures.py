@@ -23,6 +23,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import sys
 import time
@@ -42,9 +43,13 @@ from scripts.parse import (  # noqa: E402
     parse_information_table,
 )
 
-REPO = "TycoonCoder/tickerfile-13f"
-CONTACT = "174642966+TycoonCoder@users.noreply.github.com"
-USER_AGENT = f"tickerfile-13f/0.1 (https://github.com/{REPO}; {CONTACT})"
+# The SEC fair-access gate refuses any User-Agent that contains a github.com
+# address. It accepts a project name with a contact address at the project's
+# own domain. The address is overridable so a runner can set it without a code
+# change, but the default must stay a real, monitored mailbox.
+PROJECT = "TickerFile 13F"
+CONTACT = os.environ.get("SEC_CONTACT", "hello@tickerfile.com")
+USER_AGENT = f"{PROJECT} {CONTACT}"
 
 FIXTURES = ROOT / "fixtures" / "filings"
 SUMMARY = ROOT / "fixtures" / "fetch-summary.json"
@@ -54,14 +59,20 @@ SUMMARY = ROOT / "fixtures" / "fetch-summary.json"
 MIN_INTERVAL = 0.25
 _last_request = 0.0
 
+# The getcurrent feed is Atom. An entry looks like:
+#
+#   <title>13F-HR - ALPHA ... LLC (0002167672) (Filer)</title>
+#   <category scheme="https://www.sec.gov/" label="form type" term="13F-HR"/>
+#   <id>urn:tag:sec.gov,2008:accession-number=0002167672-26-000010</id>
+#   <updated>2026-12-08T16:40:13-05:00</updated>
+#
+# The form type has a hyphen, so the title is split on " - ", not on "-".
 ATOM_ENTRY_RE = re.compile(r"<entry>(.*?)</entry>", re.S)
-ATOM_FIELD_RE = {
-    "form": re.compile(r"<form-name>([^<]+)</form-name>"),
-    "cik": re.compile(r"<cik>(\d+)</cik>"),
-    "name": re.compile(r"<company-name>([^<]+)</company-name>"),
-    "filed": re.compile(r"<filing-date>([^<]+)</filing-date>"),
-    "accession": re.compile(r"<accession-number>([^<]+)</accession-number>"),
-}
+ATOM_TITLE_RE = re.compile(r"<title>(.*?)</title>", re.S)
+ATOM_TERM_RE = re.compile(r'term="([^"]+)"')
+ATOM_ACCESSION_RE = re.compile(r"accession-number=(\d{10}-\d{2}-\d{6})")
+ATOM_UPDATED_RE = re.compile(r"<updated>([^<]+)</updated>")
+ATOM_CIK_RE = re.compile(r"\((\d{10})\)")
 
 IDX_ROW_RE = re.compile(
     r"^(13F-(?:HR|NT)(?:/A)?)\s+(.+?)\s+(\d+)\s+(\d{8})\s+(\S+)\s*$"
@@ -97,8 +108,10 @@ def get(url: str, *, tries: int = 4, allow_404: bool = False) -> tuple[bytes, in
                 return response.read(), response.status
         except error.HTTPError as exc:
             body = exc.read() or b""
-            if exc.code == 404 and allow_404:
-                return body, 404
+            # EDGAR answers 403, not 404, for a daily index it has not published.
+            # The User-Agent is already proven by the first request.
+            if exc.code in {403, 404} and allow_404:
+                return body, exc.code
             if exc.code in {429, 500, 502, 503, 504} and attempt + 1 < tries:
                 time.sleep(2 ** attempt * 2)
                 continue
@@ -128,24 +141,59 @@ def recent_filings() -> list[dict]:
     text = body.decode("utf-8", "replace")
     filings = []
     for chunk in ATOM_ENTRY_RE.findall(text):
-        row = {}
-        for key, pattern in ATOM_FIELD_RE.items():
-            match = pattern.search(chunk)
-            if match:
-                row[key] = match.group(1).strip()
-        if {"form", "cik", "accession"} <= set(row):
-            filings.append(row)
+        entry = parse_atom_entry(chunk)
+        if entry is not None:
+            filings.append(entry)
     return filings
 
 
-def last_business_days(count: int) -> list[date]:
-    day = date.today()
-    days: list[date] = []
-    while len(days) < count:
-        if day.weekday() < 5:
-            days.append(day)
-        day -= timedelta(days=1)
-    return days
+def parse_atom_entry(chunk: str) -> dict | None:
+    """One getcurrent Atom entry, or None when it is not a 13F filing."""
+    title = ATOM_TITLE_RE.search(chunk)
+    accession = ATOM_ACCESSION_RE.search(chunk)
+    updated = ATOM_UPDATED_RE.search(chunk)
+    if title is None or accession is None or updated is None:
+        return None
+
+    title_text = " ".join(title.group(1).split())
+    if " - " not in title_text:
+        return None
+    title_form, rest = title_text.split(" - ", 1)
+
+    term = ATOM_TERM_RE.search(chunk)
+    form = (term.group(1) if term else title_form).strip().replace(" ", "")
+    if not form.startswith("13F-"):
+        return None
+
+    cik = ATOM_CIK_RE.search(rest)
+    if cik is None:
+        return None
+
+    # "ALPHA ... LLC (0002167672) (Filer)" -> "ALPHA ... LLC"
+    name = ATOM_CIK_RE.split(rest, maxsplit=1)[0].strip(" -")
+
+    return {
+        "form": form,
+        "cik": cik.group(1),
+        "name": name,
+        "filed": updated.group(1)[:10],
+        "accession": accession.group(1),
+    }
+
+
+def latest_quarter_end(today: date) -> date:
+    """The most recent 13F period end on or before today."""
+    ends = [date(today.year, month, day) for month, day in ((3, 31), (6, 30), (9, 30), (12, 31))]
+    earlier = [day for day in ends if day < today]
+    return earlier[-1] if earlier else date(today.year - 1, 12, 31)
+
+
+def filing_deadline(period_end: date) -> date:
+    """The 13F deadline: 45 days after the period, moved off a weekend."""
+    day = period_end + timedelta(days=45)
+    while day.weekday() >= 5:
+        day += timedelta(days=1)
+    return day
 
 
 def daily_index(day: date) -> list[dict]:
@@ -156,7 +204,7 @@ def daily_index(day: date) -> list[dict]:
         f"/QTR{quarter}/form.{day.strftime('%Y%m%d')}.idx"
     )
     body, status = get(url, allow_404=True)
-    if status != 200:
+    if status != 200 or not body:
         return []
     rows = []
     for line in body.decode("latin-1").splitlines():
@@ -379,7 +427,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--limit", type=int, default=20)
     parser.add_argument("--dry-run", action="store_true")
-    parser.add_argument("--days", type=int, default=3, help="daily indexes to read")
+    parser.add_argument("--days", type=int, default=4, help="daily indexes to read")
     args = parser.parse_args(argv)
 
     def log(message: str) -> None:
@@ -390,20 +438,46 @@ def main(argv: list[str] | None = None) -> int:
     candidates: list[dict] = []
     seen: set[str] = set()
 
-    def add(rows: list[dict]) -> None:
+    def add(rows: list[dict], day_size: int = 0) -> None:
         for row in rows:
             if row["accession"] in seen:
                 continue
             seen.add(row["accession"])
+            row["daySize"] = day_size
             candidates.append(row)
 
     try:
         add(recent_filings())
         log(f"getcurrent: {len(candidates)} filings")
-        for day in last_business_days(args.days):
+
+        # The last few days: amendments have no deadline, so they keep coming.
+        day = date.today()
+        usable = 0
+        checked = 0
+        while usable < args.days and checked < 12:
+            if day.weekday() >= 5:
+                day -= timedelta(days=1)
+                continue
             rows = daily_index(day)
-            log(f"daily index {day}: {len(rows)} filings")
-            add(rows)
+            checked += 1
+            if rows:
+                usable += 1
+                log(f"daily index {day}: {len(rows)} filings")
+                add(rows, day_size=len(rows))
+            day -= timedelta(days=1)
+
+        # The deadline window holds the peak of the season and the big funds.
+        period = latest_quarter_end(date.today())
+        deadline = filing_deadline(period)
+        log(f"period {period}, deadline {deadline}")
+        for offset in (2, 1, 0):
+            day = deadline - timedelta(days=offset)
+            if day.weekday() >= 5:
+                continue
+            rows = daily_index(day)
+            if rows:
+                log(f"deadline window {day}: {len(rows)} filings")
+                add(rows, day_size=len(rows))
     except FetchFailed as exc:
         log(f"FETCH FAILED: {exc}")
         SUMMARY.write_text(
@@ -418,13 +492,31 @@ def main(argv: list[str] | None = None) -> int:
 
     # Amendments and notices are rare in any single day, so the pool is ordered
     # with them first.
+    # A big filing day holds the big funds, and the big funds are where bonds,
+    # options and split CUSIPs appear. Order by day size before date.
     priority = {"13F-HR/A": 0, "13F-NT/A": 1, "13F-NT": 2, "13F-HR": 3}
-    candidates.sort(key=lambda row: (priority.get(row["form"], 9), row["filed"]))
+    candidates.sort(
+        key=lambda row: (
+            priority.get(row["form"], 9),
+            -row.get("daySize", 0),
+            row["filed"],
+        )
+    )
 
     log(f"pool: {len(candidates)} filings, fetching up to {args.limit * 4}")
 
+    # Amendments and notices first: they are the cases the tests need, and they
+    # are rare in any single day. Then plain 13F-HR filings, which give the
+    # realistic tables.
+    special = [row for row in candidates if row["form"] in {"13F-NT", "13F-NT/A"}][:6]
+    special += [row for row in candidates if row["form"] == "13F-HR/A"][:8]
+    normal = sorted(
+        (row for row in candidates if row["form"] == "13F-HR"),
+        key=lambda row: (-row.get("daySize", 0), row["filed"]),
+    )[:80]
+
     fetched: list[dict] = []
-    for candidate in candidates[: args.limit * 4]:
+    for candidate in special + normal:
         try:
             filing = fetch_filing(candidate)
         except FetchFailed as exc:
@@ -436,7 +528,7 @@ def main(argv: list[str] | None = None) -> int:
             log(f"  quarantine {candidate['accession']}: {filing['error']}")
             continue
         fetched.append(filing)
-        if len(fetched) >= args.limit * 3:
+        if len(fetched) >= args.limit * 2:
             break
 
     chosen = select(fetched, args.limit, log)

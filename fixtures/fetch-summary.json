@@ -1,0 +1,256 @@
+{
+  "ok": true,
+  "userAgent": "TickerFile 13F hello@tickerfile.com",
+  "generatedAt": "2026-12-09T04:49:38Z",
+  "candidates": 2480,
+  "read": 40,
+  "chosen": 20,
+  "missingCases": [],
+  "filings": [
+    {
+      "accession": "0001467532-26-000007",
+      "cik": "0001467532",
+      "name": "Invesco Investments (Bermuda) Ltd.",
+      "form": "13F-NT",
+      "period": "2026-09-30",
+      "filed": "2026-11-12",
+      "cases": [
+        "notice"
+      ],
+      "positions": 0
+    },
+    {
+      "accession": "0001940272-26-000034",
+      "cik": "0001940272",
+      "name": "ADAR1 Capital Management, LLC",
+      "form": "13F-HR/A",
+      "period": "2026-09-30",
+      "filed": "2026-11-16",
+      "cases": [
+        "new-holdings"
+      ],
+      "positions": 6
+    },
+    {
+      "accession": "0002057637-26-000006",
+      "cik": "0002057637",
+      "name": "AMERIFLEX GROUP, INC.",
+      "form": "13F-HR/A",
+      "period": "2026-09-30",
+      "filed": "2026-11-16",
+      "cases": [
+        "restatement",
+        "split-cusip"
+      ],
+      "positions": 1386
+    },
+    {
+      "accession": "0001193125-26-463479",
+      "cik": "0001393818",
+      "name": "Blackstone Inc.",
+      "form": "13F-HR/A",
+      "period": "2026-06-30",
+      "filed": "2026-11-16",
+      "cases": [
+        "new-holdings",
+        "option",
+        "split-cusip"
+      ],
+      "positions": 5
+    },
+    {
+      "accession": "0001404574-26-000027",
+      "cik": "0001404574",
+      "name": "683 Capital Management, LLC",
+      "form": "13F-HR",
+      "period": "2026-09-30",
+      "filed": "2026-11-16",
+      "cases": [
+        "option",
+        "bond",
+        "split-cusip"
+      ],
+      "positions": 151
+    },
+    {
+      "accession": "0001214659-26-014210",
+      "cik": "0000107136",
+      "name": "&PARTNERS",
+      "form": "13F-HR",
+      "period": "2026-09-30",
+      "filed": "2026-11-16",
+      "cases": [
+        "normal"
+      ],
+      "positions": 2656
+    },
+    {
+      "accession": "0001376474-26-000734",
+      "cik": "0002133991",
+      "name": "1015 Capital Partners, LLC",
+      "form": "13F-HR",
+      "period": "2026-09-30",
+      "filed": "2026-11-16",
+      "cases": [
+        "normal"
+      ],
+      "positions": 97
+    },
+    {
+      "accession": "0001540531-26-000007",
+      "cik": "0001540531",
+      "name": "12 West Capital Management LP",
+      "form": "13F-HR",
+      "period": "2026-09-30",
+      "filed": "2026-11-16",
+      "cases": [
+        "normal"
+      ],
+      "positions": 20
+    },
+    {
+      "accession": "0001172661-26-005361",
+      "cik": "0001436866",
+      "name": "1607 Capital Partners, LLC",
+      "form": "13F-HR",
+      "period": "2026-09-30",
+      "filed": "2026-11-16",
+      "cases": [
+        "normal"
+      ],
+      "positions": 149
+    },
+    {
+      "accession": "0000919574-26-008093",
+      "cik": "0001805589",
+      "name": "59 North Capital Management, LP",
+      "form": "13F-HR",
+      "period": "2026-09-30",
+      "filed": "2026-11-16",
+      "cases": [
+        "normal"
+      ],
+      "positions": 20
+    },
+    {
+      "accession": "0002085853-26-001393",
+      "cik": "0002039313",
+      "name": "5T Wealth, LLC",
+      "form": "13F-HR",
+      "period": "2026-09-30",
+      "filed": "2026-11-16",
+      "cases": [
+        "normal"
+      ],
+      "positions": 145
+    },
+    {
+      "accession": "0001420506-26-002728",
+      "cik": "0002024264",
+      "name": "ABOUND FINANCIAL, LLC",
+      "form": "13F-HR",
+      "period": "2026-09-30",
+      "filed": "2026-11-16",
+      "cases": [
+        "normal"
+      ],
+      "positions": 294
+    },
+    {
+      "accession": "0000919574-26-007847",
+      "cik": "0001844084",
+      "name": "140 Summer Partners Master Fund LP",
+      "form": "13F-NT",
+      "period": "2026-09-30",
+      "filed": "2026-11-16",
+      "cases": [
+        "notice"
+      ],
+      "positions": 0
+    },
+    {
+      "accession": "0001104659-26-127551",
+      "cik": "0001584304",
+      "name": "1922 Investments GP LLC",
+      "form": "13F-NT",
+      "period": "2026-09-30",
+      "filed": "2026-11-16",
+      "cases": [
+        "notice"
+      ],
+      "positions": 0
+    },
+    {
+      "accession": "0001104659-26-127543",
+      "cik": "0001584306",
+      "name": "1922 Investments Holdings Partners LP",
+      "form": "13F-NT",
+      "period": "2026-09-30",
+      "filed": "2026-11-16",
+      "cases": [
+        "notice"
+      ],
+      "positions": 0
+    },
+    {
+      "accession": "0001104659-26-127559",
+      "cik": "0002162741",
+      "name": "1922 Mirror Trust",
+      "form": "13F-NT",
+      "period": "2026-09-30",
+      "filed": "2026-11-16",
+      "cases": [
+        "notice"
+      ],
+      "positions": 0
+    },
+    {
+      "accession": "0000902664-26-004555",
+      "cik": "0002111176",
+      "name": "53 House SA",
+      "form": "13F-NT",
+      "period": "2026-09-30",
+      "filed": "2026-11-16",
+      "cases": [
+        "notice"
+      ],
+      "positions": 0
+    },
+    {
+      "accession": "0001951757-26-001981",
+      "cik": "0001923052",
+      "name": "CAPSTONE WEALTH MANAGEMENT GROUP, LLC",
+      "form": "13F-HR/A",
+      "period": "2026-09-30",
+      "filed": "2026-11-16",
+      "cases": [
+        "restatement"
+      ],
+      "positions": 97
+    },
+    {
+      "accession": "0001193125-26-463763",
+      "cik": "0000858877",
+      "name": "Cisco Systems, Inc.",
+      "form": "13F-HR/A",
+      "period": "2025-09-30",
+      "filed": "2026-11-16",
+      "cases": [
+        "new-holdings"
+      ],
+      "positions": 1
+    },
+    {
+      "accession": "0000902664-26-004569",
+      "cik": "0001801172",
+      "name": "11 Capital Partners LP",
+      "form": "13F-HR",
+      "period": "2026-09-30",
+      "filed": "2026-11-16",
+      "cases": [
+        "normal"
+      ],
+      "positions": 16
+    }
+  ]
+}

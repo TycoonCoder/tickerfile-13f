@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<edgarSubmission xsi:schemaLocation="http://www.sec.gov/edgar/thirteenffiler eis_13F_Filer.xsd" xmlns:ns1="http://www.sec.gov/edgar/common" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.sec.gov/edgar/thirteenffiler">
+  <schemaVersion>X0202</schemaVersion>
+  <headerData>
+    <submissionType>13F-HR/A</submissionType>
+    <filerInfo>
+      <liveTestFlag>LIVE</liveTestFlag>
+      <flags/>
+      <filer>
+        <credentials>
+          <cik>0001393818</cik>
+          <ccc>XXXXXXXX</ccc>
+        </credentials>
+      </filer>
+      <periodOfReport>06-30-2026</periodOfReport>
+    </filerInfo>
+  </headerData>
+  <formData>
+    <coverPage>
+      <reportCalendarOrQuarter>06-30-2026</reportCalendarOrQuarter>
+      <isAmendment>true</isAmendment>
+      <amendmentNo>3</amendmentNo>
+      <amendmentInfo>
+        <amendmentType>NEW HOLDINGS</amendmentType>
+        <confDeniedExpired>true</confDeniedExpired>
+        <dateDeniedExpired>11-16-2026</dateDeniedExpired>
+        <dateReported>08-14-2026</dateReported>
+        <reasonForNonConfidentiality>Confidential Treatment Expired</reasonForNonConfidentiality>
+      </amendmentInfo>
+      <filingManager>
+        <name>Blackstone Inc.</name>
+        <address>
+          <ns1:street1>345 PARK AVENUE</ns1:street1>
+          <ns1:city>NEW YORK</ns1:city>
+          <ns1:stateOrCountry>NY</ns1:stateOrCountry>
+          <ns1:zipCode>10154</ns1:zipCode>
+        </address>
+      </filingManager>
+      <reportType>13F HOLDINGS REPORT</reportType>
+      <form13FFileNumber>028-13114</form13FFileNumber>
+      <secFileNumber>028-13114</secFileNumber>
+      <provideInfoForInstruction>Y</provideInfoForInstruction>
+      <additionalInformation>The following information corresponds to the securities indicated in the attached Information Table: (A) Options reported in this Form 13F may include more than one series of call or put options, as applicable, with respect to such issuer. (B) The information contained in this Form 13F relating to the investment discretion by certain other reporting managers may reflect information relating to certain of their affiliates.</additionalInformation>
+    </coverPage>
+    <signatureBlock>
+      <name>Victoria Portnoy</name>
+      <title>Managing Director - Assistant Secretary</title>
+      <phone>212-583-5000</phone>
+      <signature>/s/ Victoria Portnoy</signature>
+      <city>New York</city>
+      <stateOrCountry>NY</stateOrCountry>
+      <signatureDate>11-16-2026</signatureDate>
+    </signatureBlock>
+    <summaryPage>
+      <otherIncludedManagersCount>1</otherIncludedManagersCount>
+      <tableEntryTotal>5</tableEntryTotal>
+      <tableValueTotal>197225000</tableValueTotal>
+      <isConfidentialOmitted>false</isConfidentialOmitted>
+      <otherManagers2Info>
+        <otherManager2>
+          <sequenceNumber>1</sequenceNumber>
+          <otherManager>
+            <form13FFileNumber>28-19316</form13FFileNumber>
+            <crdNumber>000158784</crdNumber>
+            <name>Blackstone Alternative Solutions L.L.C.</name>
+          </otherManager>
+        </otherManager2>
+      </otherManagers2Info>
+    </summaryPage>
+  </formData>
+</edgarSubmission>

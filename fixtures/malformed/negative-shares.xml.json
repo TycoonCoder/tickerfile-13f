@@ -1,0 +1,4 @@
+{
+  "why": "Row 037833100 reports -5 shares. Real filings do contain negative rows, so the parser must refuse the value, not store it.",
+  "expect": "ParseError: negative"
+}

@@ -1,0 +1,2323 @@
+<?xml version="1.0" ?>
+<informationTable xsi:schemaLocation="http://www.sec.gov/edgar/document/thirteenf/informationtable eis_13FDocument.xsd" xmlns="http://www.sec.gov/edgar/document/thirteenf/informationtable" xmlns:n1="http://www.sec.gov/edgar/document/thirteenf/informationtable" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <infoTable>
+    <nameOfIssuer>ADVANCED MICRO DEVICES INC</nameOfIssuer>
+    <titleOfClass>COM</titleOfClass>
+    <cusip>007903107</cusip>
+    <value>233692</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>382</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>382</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>AGNICO EAGLE MINES LTD</nameOfIssuer>
+    <titleOfClass>COM</titleOfClass>
+    <cusip>008474108</cusip>
+    <value>294691</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>1608</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>1608</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>ALPHABET INC</nameOfIssuer>
+    <titleOfClass>CAP STK CL A</titleOfClass>
+    <cusip>02079K305</cusip>
+    <value>1562456</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>4539</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>4539</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>ALPHABET INC</nameOfIssuer>
+    <titleOfClass>CAP STK CL C</titleOfClass>
+    <cusip>02079K107</cusip>
+    <value>440918</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>1294</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>1294</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>AMAZON COM INC</nameOfIssuer>
+    <titleOfClass>COM</titleOfClass>
+    <cusip>023135106</cusip>
+    <value>1084301</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>4352</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>4352</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>APPLE INC</nameOfIssuer>
+    <titleOfClass>COM</titleOfClass>
+    <cusip>037833100</cusip>
+    <value>3043137</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>9138</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>9138</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>ARISTA NETWORKS INC</nameOfIssuer>
+    <titleOfClass>COM SHS</titleOfClass>
+    <cusip>040413205</cusip>
+    <value>1670863</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>8207</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>8207</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>BANK OF AMER CORP</nameOfIssuer>
+    <titleOfClass>COM</titleOfClass>
+    <cusip>060505104</cusip>
+    <value>250978</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>4611</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>4611</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>BLACKROCK ETF TRUST</nameOfIssuer>
+    <titleOfClass>ISHARES MAN FUTU</titleOfClass>
+    <cusip>09290C731</cusip>
+    <value>1773834</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>61177</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>61177</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>BLACKROCK ETF TRUST</nameOfIssuer>
+    <titleOfClass>ISHARES US EQUIT</titleOfClass>
+    <cusip>09290C103</cusip>
+    <value>6213448</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>89713</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>89713</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>BLACKROCK ETF TRUST</nameOfIssuer>
+    <titleOfClass>ISHA LA CORE ETF</titleOfClass>
+    <cusip>09290C855</cusip>
+    <value>1685158</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>34419</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>34419</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>BLACKROCK ETF TRUST</nameOfIssuer>
+    <titleOfClass>ISHARES DEFENSE</titleOfClass>
+    <cusip>09290C699</cusip>
+    <value>508873</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>16296</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>16296</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>BLACKROCK ETF TRUST</nameOfIssuer>
+    <titleOfClass>DYNAMIC SHORT</titleOfClass>
+    <cusip>09290C822</cusip>
+    <value>224280</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>2250</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>2250</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>BLACKROCK ETF TRUST</nameOfIssuer>
+    <titleOfClass>ISHA IN CTRY ETF</titleOfClass>
+    <cusip>09290C764</cusip>
+    <value>4816369</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>132499</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>132499</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>BLACKROCK ETF TRUST</nameOfIssuer>
+    <titleOfClass>ISHA SYST AL ETF</titleOfClass>
+    <cusip>09290C665</cusip>
+    <value>5133168</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>171907</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>171907</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>BLACKROCK ETF TRUST</nameOfIssuer>
+    <titleOfClass>ISHA US THEM ETF</titleOfClass>
+    <cusip>09290C806</cusip>
+    <value>1592296</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>36205</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>36205</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>BLACKROCK ETF TRUST II</nameOfIssuer>
+    <titleOfClass>ISHA FLEX IN ETF</titleOfClass>
+    <cusip>092528603</cusip>
+    <value>1313699</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>25863</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>25863</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>BLACKROCK ETF TRUST II</nameOfIssuer>
+    <titleOfClass>ISHAR BACKE ETF</titleOfClass>
+    <cusip>092528793</cusip>
+    <value>206921</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>4411</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>4411</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>BLACKROCK ETF TRUST II</nameOfIssuer>
+    <titleOfClass>ISHARES AAA CLO</titleOfClass>
+    <cusip>092528504</cusip>
+    <value>641051</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>12356</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>12356</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>BLACKROCK INC</nameOfIssuer>
+    <titleOfClass>COM</titleOfClass>
+    <cusip>09290D101</cusip>
+    <value>883273</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>833</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>833</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>BNY MELLON ETF TRUST II</nameOfIssuer>
+    <titleOfClass>DYNAMIC VALUE</titleOfClass>
+    <cusip>05613H100</cusip>
+    <value>1538142</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>45641</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>45641</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>BNY MELLON ETF TRUST II</nameOfIssuer>
+    <titleOfClass>CORE PLUS ETF</titleOfClass>
+    <cusip>05613H407</cusip>
+    <value>282439</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>11877</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>11877</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>BROADCOM INC</nameOfIssuer>
+    <titleOfClass>COM</titleOfClass>
+    <cusip>11135F101</cusip>
+    <value>400006</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>1139</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>1139</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>CAPITAL GROUP GROWTH ETF</nameOfIssuer>
+    <titleOfClass>SHS CREAT UNIT</titleOfClass>
+    <cusip>14020G101</cusip>
+    <value>7130013</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>150328</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>150328</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>CAPITAL GROUP INTL FOCUS EQT</nameOfIssuer>
+    <titleOfClass>SHS CREAT UNIT</titleOfClass>
+    <cusip>14019W109</cusip>
+    <value>2526643</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>73687</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>73687</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>CAPITAL GRP FIXED INCM ETF T</nameOfIssuer>
+    <titleOfClass>US MULTI-SECTOR</titleOfClass>
+    <cusip>14020Y300</cusip>
+    <value>2648296</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>100963</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>100963</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>CAPITAL GRP FIXED INCM ETF T</nameOfIssuer>
+    <titleOfClass>CORE PLUS INCM</titleOfClass>
+    <cusip>14020Y102</cusip>
+    <value>1391015</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>65707</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>65707</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>CHEVRON CORPORATION</nameOfIssuer>
+    <titleOfClass>COM</titleOfClass>
+    <cusip>166764100</cusip>
+    <value>867075</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>4246</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>4246</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>CITIGROUP INC</nameOfIssuer>
+    <titleOfClass>COM NEW</titleOfClass>
+    <cusip>172967424</cusip>
+    <value>274886</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>2123</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>2123</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>DBX ETF TR</nameOfIssuer>
+    <titleOfClass>XTRACK MSCI EAFE</titleOfClass>
+    <cusip>233051630</cusip>
+    <value>1235570</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>38195</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>38195</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>EATON CORP PLC</nameOfIssuer>
+    <titleOfClass>SHS</titleOfClass>
+    <cusip>G29183103</cusip>
+    <value>459610</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>1068</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>1068</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>ELI LILLY &amp; CO</nameOfIssuer>
+    <titleOfClass>COM</titleOfClass>
+    <cusip>532457108</cusip>
+    <value>291583</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>252</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>252</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>FORTINET INC</nameOfIssuer>
+    <titleOfClass>COM</titleOfClass>
+    <cusip>34959E109</cusip>
+    <value>206647</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>1156</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>1156</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>GENELUX CORPORATION</nameOfIssuer>
+    <titleOfClass>COM</titleOfClass>
+    <cusip>36870H103</cusip>
+    <value>46807</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>18501</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>18501</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>GLOBAL X FDS</nameOfIssuer>
+    <titleOfClass>ARTIFICIAL ETF</titleOfClass>
+    <cusip>37954Y632</cusip>
+    <value>4803008</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>73710</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>73710</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>GLOBAL X FDS</nameOfIssuer>
+    <titleOfClass>US INFR DEV ETF</titleOfClass>
+    <cusip>37954Y673</cusip>
+    <value>975211</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>18575</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>18575</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>GLOBAL X FDS</nameOfIssuer>
+    <titleOfClass>ADAPTIVE RISK MA</titleOfClass>
+    <cusip>37966B760</cusip>
+    <value>1428132</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>58961</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>58961</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>GLOBAL X FDS</nameOfIssuer>
+    <titleOfClass>1 3 MO T BI ET</titleOfClass>
+    <cusip>37960A438</cusip>
+    <value>274871</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>2739</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>2739</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>GLOBAL X FDS</nameOfIssuer>
+    <titleOfClass>DEFENSE TECH ETF</titleOfClass>
+    <cusip>37960A529</cusip>
+    <value>940226</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>15648</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>15648</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>GLOBAL X FDS</nameOfIssuer>
+    <titleOfClass>TREAS ENHAN ETF</titleOfClass>
+    <cusip>37960A321</cusip>
+    <value>2953222</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>147404</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>147404</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>HARBOR ETF TRUST</nameOfIssuer>
+    <titleOfClass>COMM ALL WEA ETF</titleOfClass>
+    <cusip>41151J505</cusip>
+    <value>548964</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>15569</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>15569</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>HARBOR ETF TRUST</nameOfIssuer>
+    <titleOfClass>LONG SHO EQU ETF</titleOfClass>
+    <cusip>41151J828</cusip>
+    <value>391008</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>11565</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>11565</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>INVESCO EXCHANGE TRADED FD T</nameOfIssuer>
+    <titleOfClass>S&amp;P500 QUALITY</titleOfClass>
+    <cusip>46137V241</cusip>
+    <value>1323406</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>15739</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>15739</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>INVESCO QQQ TR</nameOfIssuer>
+    <titleOfClass>UNIT SER 1</titleOfClass>
+    <cusip>46090E103</cusip>
+    <value>1410820</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>1906</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>1906</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>ISHARES GOLD TR</nameOfIssuer>
+    <titleOfClass>ISHARES NEW</titleOfClass>
+    <cusip>464285204</cusip>
+    <value>2122610</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>27178</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>27178</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>ISHARES INC</nameOfIssuer>
+    <titleOfClass>MSCI EMRG CHN</titleOfClass>
+    <cusip>46434G764</cusip>
+    <value>489155</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>4937</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>4937</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>ISHARES INC</nameOfIssuer>
+    <titleOfClass>EMNG MKTS EQT</titleOfClass>
+    <cusip>46434G889</cusip>
+    <value>1965442</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>27473</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>27473</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>ISHARES INC</nameOfIssuer>
+    <titleOfClass>CORE MSCI EMKT</titleOfClass>
+    <cusip>46434G103</cusip>
+    <value>3503511</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>43167</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>43167</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>ISHARES TR</nameOfIssuer>
+    <titleOfClass>S&amp;P 500 VAL ETF</titleOfClass>
+    <cusip>464287408</cusip>
+    <value>5395600</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>23635</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>23635</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>ISHARES TR</nameOfIssuer>
+    <titleOfClass>CORE S&amp;P TTL STK</titleOfClass>
+    <cusip>464287150</cusip>
+    <value>926678</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>5573</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>5573</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>ISHARES TR</nameOfIssuer>
+    <titleOfClass>U.S. TECH ETF</titleOfClass>
+    <cusip>464287721</cusip>
+    <value>371977</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>1404</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>1404</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>ISHARES TR</nameOfIssuer>
+    <titleOfClass>1-10 YEAR U.S. A</titleOfClass>
+    <cusip>464288596</cusip>
+    <value>240053</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>2413</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>2413</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>ISHARES TR</nameOfIssuer>
+    <titleOfClass>CR 5 10 YR ETF</titleOfClass>
+    <cusip>46435G417</cusip>
+    <value>770288</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>18633</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>18633</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>ISHARES TR</nameOfIssuer>
+    <titleOfClass>ESG AWR MSCI USA</titleOfClass>
+    <cusip>46435G425</cusip>
+    <value>369295</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>2214</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>2214</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>ISHARES TR</nameOfIssuer>
+    <titleOfClass>TRUST ISHARE 0-1</titleOfClass>
+    <cusip>464288679</cusip>
+    <value>241379</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>2188</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>2188</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>ISHARES TR</nameOfIssuer>
+    <titleOfClass>MORNINGSTAR GRWT</titleOfClass>
+    <cusip>464287119</cusip>
+    <value>225635</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>1929</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>1929</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>ISHARES TR</nameOfIssuer>
+    <titleOfClass>ULTRA SHORT DUR</titleOfClass>
+    <cusip>46434V878</cusip>
+    <value>386718</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>7673</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>7673</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>ISHARES TR</nameOfIssuer>
+    <titleOfClass>MSCI INTL VLU FT</titleOfClass>
+    <cusip>46435G409</cusip>
+    <value>281486</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>6563</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>6563</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>ISHARES TR</nameOfIssuer>
+    <titleOfClass>CORE HIGH DV ETF</titleOfClass>
+    <cusip>46429B663</cusip>
+    <value>1033426</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>36960</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>36960</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>ISHARES TR</nameOfIssuer>
+    <titleOfClass>US TREAS BD ETF</titleOfClass>
+    <cusip>46429B267</cusip>
+    <value>3264128</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>149251</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>149251</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>ISHARES TR</nameOfIssuer>
+    <titleOfClass>EAFE GRWTH ETF</titleOfClass>
+    <cusip>464288885</cusip>
+    <value>1393698</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>11630</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>11630</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>ISHARES TR</nameOfIssuer>
+    <titleOfClass>MSCI USA VALUE</titleOfClass>
+    <cusip>46432F388</cusip>
+    <value>276804</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>1398</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>1398</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>ISHARES TR</nameOfIssuer>
+    <titleOfClass>MSCI USA MMENTM</titleOfClass>
+    <cusip>46432F396</cusip>
+    <value>2764764</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>8713</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>8713</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>ISHARES TR</nameOfIssuer>
+    <titleOfClass>TRS FLT RT BD</titleOfClass>
+    <cusip>46434V860</cusip>
+    <value>454981</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>8980</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>8980</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>ISHARES TR</nameOfIssuer>
+    <titleOfClass>CORE UNIVRSL USD</titleOfClass>
+    <cusip>46434V613</cusip>
+    <value>14503082</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>328945</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>328945</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>ISHARES TR</nameOfIssuer>
+    <titleOfClass>HDG MSCI EAFE</titleOfClass>
+    <cusip>46434V803</cusip>
+    <value>993583</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>21417</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>21417</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>ISHARES TR</nameOfIssuer>
+    <titleOfClass>IBOXX HI YD ETF</titleOfClass>
+    <cusip>464288513</cusip>
+    <value>509046</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>6593</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>6593</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>ISHARES TR</nameOfIssuer>
+    <titleOfClass>MSCI USA MIN ETF</titleOfClass>
+    <cusip>46429B697</cusip>
+    <value>1212964</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>12448</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>12448</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>ISHARES TR</nameOfIssuer>
+    <titleOfClass>0-5 YR TIPS ETF</titleOfClass>
+    <cusip>46429B747</cusip>
+    <value>256245</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>2570</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>2570</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>ISHARES TR</nameOfIssuer>
+    <titleOfClass>CORE US AGGBD ET</titleOfClass>
+    <cusip>464287226</cusip>
+    <value>3031838</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>32069</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>32069</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>ISHARES TR</nameOfIssuer>
+    <titleOfClass>S&amp;P 100 ETF</titleOfClass>
+    <cusip>464287101</cusip>
+    <value>2333335</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>6107</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>6107</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>ISHARES TR</nameOfIssuer>
+    <titleOfClass>RUS 1000 ETF</titleOfClass>
+    <cusip>464287622</cusip>
+    <value>1044488</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>2510</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>2510</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>ISHARES TR</nameOfIssuer>
+    <titleOfClass>GNMA BOND ETF</titleOfClass>
+    <cusip>46429B333</cusip>
+    <value>1174679</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>28062</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>28062</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>ISHARES TR</nameOfIssuer>
+    <titleOfClass>7-10 YR TRSY BD</titleOfClass>
+    <cusip>464287440</cusip>
+    <value>566298</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>6341</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>6341</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>ISHARES TR</nameOfIssuer>
+    <titleOfClass>EAFE VALUE ETF</titleOfClass>
+    <cusip>464288877</cusip>
+    <value>3330983</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>42090</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>42090</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>ISHARES TR</nameOfIssuer>
+    <titleOfClass>FLTG RATE NT ETF</titleOfClass>
+    <cusip>46429B655</cusip>
+    <value>413126</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>8093</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>8093</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>ISHARES TR</nameOfIssuer>
+    <titleOfClass>NATIONAL MUN ETF</titleOfClass>
+    <cusip>464288414</cusip>
+    <value>416229</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>4117</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>4117</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>ISHARES TR</nameOfIssuer>
+    <titleOfClass>MBS ETF</titleOfClass>
+    <cusip>464288588</cusip>
+    <value>408889</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>4564</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>4564</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>ISHARES TR</nameOfIssuer>
+    <titleOfClass>10-20 YR TRS ETF</titleOfClass>
+    <cusip>464288653</cusip>
+    <value>1040451</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>11289</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>11289</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>ISHARES TR</nameOfIssuer>
+    <titleOfClass>MSCI USA QLT FCT</titleOfClass>
+    <cusip>46432F339</cusip>
+    <value>9501282</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>42752</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>42752</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>ISHARES TR</nameOfIssuer>
+    <titleOfClass>CORE S&amp;P500 ETF</titleOfClass>
+    <cusip>464287200</cusip>
+    <value>10597504</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>13836</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>13836</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>ISHARES TR</nameOfIssuer>
+    <titleOfClass>EUROPE ETF</titleOfClass>
+    <cusip>464287861</cusip>
+    <value>795444</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>11183</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>11183</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>ISHARES TR</nameOfIssuer>
+    <titleOfClass>S&amp;P 500 GRWT ETF</titleOfClass>
+    <cusip>464287309</cusip>
+    <value>3464393</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>24353</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>24353</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>ISHARES TR</nameOfIssuer>
+    <titleOfClass>EXPND TEC SC ETF</titleOfClass>
+    <cusip>464287549</cusip>
+    <value>665173</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>3935</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>3935</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>ISHARES TR</nameOfIssuer>
+    <titleOfClass>GLOBAL EQUITY</titleOfClass>
+    <cusip>46434V316</cusip>
+    <value>2277895</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>37558</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>37558</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>ISHARES TR</nameOfIssuer>
+    <titleOfClass>MSCI EMG MKT ETF</titleOfClass>
+    <cusip>464287234</cusip>
+    <value>296482</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>4439</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>4439</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>J P MORGAN EXCHANGE TRADED F</nameOfIssuer>
+    <titleOfClass>US VALUE FACTR</titleOfClass>
+    <cusip>46641Q753</cusip>
+    <value>1561173</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>26954</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>26954</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>J P MORGAN EXCHANGE TRADED F</nameOfIssuer>
+    <titleOfClass>ACTIVE GROWTH</titleOfClass>
+    <cusip>46654Q609</cusip>
+    <value>2745687</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>28429</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>28429</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>J P MORGAN EXCHANGE TRADED F</nameOfIssuer>
+    <titleOfClass>MUNICIPAL ETF</titleOfClass>
+    <cusip>46641Q647</cusip>
+    <value>2053885</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>43167</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>43167</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>J P MORGAN EXCHANGE TRADED F</nameOfIssuer>
+    <titleOfClass>SUST MUNI IN ETF</titleOfClass>
+    <cusip>46654Q815</cusip>
+    <value>1861568</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>39440</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>39440</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>J P MORGAN EXCHANGE TRADED F</nameOfIssuer>
+    <titleOfClass>FLEXIBLE INCOME</titleOfClass>
+    <cusip>46654Q641</cusip>
+    <value>2523380</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>47607</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>47607</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>J P MORGAN EXCHANGE TRADED F</nameOfIssuer>
+    <titleOfClass>GLOBAL SEL EQUIT</titleOfClass>
+    <cusip>46654Q740</cusip>
+    <value>836144</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>11533</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>11533</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>J P MORGAN EXCHANGE TRADED F</nameOfIssuer>
+    <titleOfClass>BET USD HIG ETF</titleOfClass>
+    <cusip>46641Q878</cusip>
+    <value>1433128</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>32299</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>32299</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>J P MORGAN EXCHANGE TRADED F</nameOfIssuer>
+    <titleOfClass>USD EMRNG MKT</titleOfClass>
+    <cusip>46641Q746</cusip>
+    <value>672006</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>17654</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>17654</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>J P MORGAN EXCHANGE TRADED F</nameOfIssuer>
+    <titleOfClass>EQUITY FOCUS ETF</titleOfClass>
+    <cusip>46654Q781</cusip>
+    <value>837183</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>10301</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>10301</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>J P MORGAN EXCHANGE TRADED F</nameOfIssuer>
+    <titleOfClass>ACTI DE MARK ETF</titleOfClass>
+    <cusip>46654Q690</cusip>
+    <value>649077</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>8228</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>8228</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>J P MORGAN EXCHANGE TRADED F</nameOfIssuer>
+    <titleOfClass>ACTIVEBLDRS EMER</titleOfClass>
+    <cusip>46641Q266</cusip>
+    <value>3153599</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>50956</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>50956</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>J P MORGAN EXCHANGE TRADED F</nameOfIssuer>
+    <titleOfClass>US QUALTY FCTR</titleOfClass>
+    <cusip>46641Q761</cusip>
+    <value>637411</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>8637</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>8637</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>J P MORGAN EXCHANGE TRADED F</nameOfIssuer>
+    <titleOfClass>HIGH YIELD MUNI</titleOfClass>
+    <cusip>46654Q799</cusip>
+    <value>227378</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>4844</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>4844</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>J P MORGAN EXCHANGE TRADED F</nameOfIssuer>
+    <titleOfClass>BETABULDRS JAPAN</titleOfClass>
+    <cusip>46641Q217</cusip>
+    <value>432239</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>5506</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>5506</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>J P MORGAN EXCHANGE TRADED F</nameOfIssuer>
+    <titleOfClass>US MOMENTUM</titleOfClass>
+    <cusip>46641Q779</cusip>
+    <value>6073381</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>72866</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>72866</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>J P MORGAN EXCHANGE TRADED F</nameOfIssuer>
+    <titleOfClass>BETABUILDRS US</titleOfClass>
+    <cusip>46641Q399</cusip>
+    <value>18195475</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>132253</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>132253</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>J P MORGAN EXCHANGE TRADED F</nameOfIssuer>
+    <titleOfClass>BETABUILDERS I</titleOfClass>
+    <cusip>46641Q373</cusip>
+    <value>4091239</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>52465</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>52465</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>J P MORGAN EXCHANGE TRADED F</nameOfIssuer>
+    <titleOfClass>ACTIVE VALUE ETF</titleOfClass>
+    <cusip>46641Q167</cusip>
+    <value>4700978</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>58970</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>58970</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>J P MORGAN EXCHANGE TRADED F</nameOfIssuer>
+    <titleOfClass>DIV RTN INT EQ</titleOfClass>
+    <cusip>46641Q209</cusip>
+    <value>1810069</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>24525</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>24525</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>J P MORGAN EXCHANGE TRADED F</nameOfIssuer>
+    <titleOfClass>DIV RTN EM EQT</titleOfClass>
+    <cusip>46641Q308</cusip>
+    <value>562087</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>8879</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>8879</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>J P MORGAN EXCHANGE TRADED F</nameOfIssuer>
+    <titleOfClass>ACTIVE BOND ETF</titleOfClass>
+    <cusip>46654Q716</cusip>
+    <value>2826835</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>55298</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>55298</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>J P MORGAN EXCHANGE TRADED F</nameOfIssuer>
+    <titleOfClass>NASDAQ EQT PREM</titleOfClass>
+    <cusip>46654Q203</cusip>
+    <value>461368</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>7530</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>7530</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>J P MORGAN EXCHANGE TRADED F</nameOfIssuer>
+    <titleOfClass>INTRNL RES EQT</titleOfClass>
+    <cusip>46641Q134</cusip>
+    <value>2679513</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>32613</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>32613</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>J P MORGAN EXCHANGE TRADED F</nameOfIssuer>
+    <titleOfClass>INCOME ETF</titleOfClass>
+    <cusip>46641Q159</cusip>
+    <value>1726995</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>38471</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>38471</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>J P MORGAN EXCHANGE TRADED F</nameOfIssuer>
+    <titleOfClass>ULTRA SHRT ETF</titleOfClass>
+    <cusip>46641Q837</cusip>
+    <value>3427873</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>68054</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>68054</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>J P MORGAN EXCHANGE TRADED F</nameOfIssuer>
+    <titleOfClass>CORE PLUS BD ETF</titleOfClass>
+    <cusip>46641Q670</cusip>
+    <value>7054395</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>157535</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>157535</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>J P MORGAN EXCHANGE TRADED F</nameOfIssuer>
+    <titleOfClass>EQUITY PREMIUM</titleOfClass>
+    <cusip>46641Q332</cusip>
+    <value>2735116</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>48651</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>48651</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>JOHNSON &amp; JOHNSON</nameOfIssuer>
+    <titleOfClass>COM</titleOfClass>
+    <cusip>478160104</cusip>
+    <value>417495</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>1577</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>1577</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>JPMORGAN CHASE &amp; CO</nameOfIssuer>
+    <titleOfClass>COM</titleOfClass>
+    <cusip>46625H100</cusip>
+    <value>213144</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>644</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>644</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>META PLATFORMS INC</nameOfIssuer>
+    <titleOfClass>CL A</titleOfClass>
+    <cusip>30303M102</cusip>
+    <value>999930</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>1378</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>1378</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>MICRON TECHNOLOGY INC</nameOfIssuer>
+    <titleOfClass>COM</titleOfClass>
+    <cusip>595112103</cusip>
+    <value>218348</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>205</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>205</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>MICROSOFT CORP</nameOfIssuer>
+    <titleOfClass>COM</titleOfClass>
+    <cusip>594918104</cusip>
+    <value>830586</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>1619</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>1619</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>NVIDIA CORPORATION</nameOfIssuer>
+    <titleOfClass>COM</titleOfClass>
+    <cusip>67066G104</cusip>
+    <value>2892973</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>12666</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>12666</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>PACER FDS TR</nameOfIssuer>
+    <titleOfClass>DEVELOPED MRKT</titleOfClass>
+    <cusip>69374H873</cusip>
+    <value>748863</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>17804</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>17804</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>PACER FDS TR</nameOfIssuer>
+    <titleOfClass>METAURUS CAP 400</titleOfClass>
+    <cusip>69374H436</cusip>
+    <value>217477</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>4749</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>4749</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>PACER FDS TR</nameOfIssuer>
+    <titleOfClass>US CASH COWS 100</titleOfClass>
+    <cusip>69374H881</cusip>
+    <value>885745</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>13268</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>13268</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>PHILLIPS 66</nameOfIssuer>
+    <titleOfClass>COM</titleOfClass>
+    <cusip>718546104</cusip>
+    <value>1168325</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>4576</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>4576</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>RALPH LAUREN CORP</nameOfIssuer>
+    <titleOfClass>CL A</titleOfClass>
+    <cusip>751212101</cusip>
+    <value>354356</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>998</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>998</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>RBB FUND TRUST</nameOfIssuer>
+    <titleOfClass>M D SASS CONCEN</titleOfClass>
+    <cusip>75526L613</cusip>
+    <value>580365</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>24823</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>24823</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>SCHWAB STRATEGIC TR</nameOfIssuer>
+    <titleOfClass>FUNDAMENTAL INTL</titleOfClass>
+    <cusip>808524755</cusip>
+    <value>239778</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>4461</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>4461</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>SCHWAB STRATEGIC TR</nameOfIssuer>
+    <titleOfClass>US AGGREGATE B</titleOfClass>
+    <cusip>808524839</cusip>
+    <value>4056455</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>183550</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>183550</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>SCHWAB STRATEGIC TR</nameOfIssuer>
+    <titleOfClass>US BRD MKT ETF</titleOfClass>
+    <cusip>808524102</cusip>
+    <value>302713</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>10328</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>10328</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>SELECT SECTOR SPDR TR</nameOfIssuer>
+    <titleOfClass>ST STR TECHN ETF</titleOfClass>
+    <cusip>81369Y803</cusip>
+    <value>344738</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>1761</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>1761</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>SELECT SECTOR SPDR TR</nameOfIssuer>
+    <titleOfClass>ST STR SVC ETF</titleOfClass>
+    <cusip>81369Y852</cusip>
+    <value>246940</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>2225</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>2225</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>SELECT SECTOR SPDR TR</nameOfIssuer>
+    <titleOfClass>ST STR ENERG ETF</titleOfClass>
+    <cusip>81369Y506</cusip>
+    <value>411877</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>6697</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>6697</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>STATE STR SPDR S&amp;P 500 ETF T</nameOfIssuer>
+    <titleOfClass>TR UNIT</titleOfClass>
+    <cusip>78462F103</cusip>
+    <value>530028</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>695</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>695</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>VANECK ETF TRUST</nameOfIssuer>
+    <titleOfClass>RARE EAR STR ETF</titleOfClass>
+    <cusip>92189H805</cusip>
+    <value>363455</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>5656</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>5656</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>VANGUARD BD INDEX FDS</nameOfIssuer>
+    <titleOfClass>TOTAL BND MRKT</titleOfClass>
+    <cusip>921937835</cusip>
+    <value>1829018</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>26073</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>26073</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>VANGUARD CHARLOTTE FDS</nameOfIssuer>
+    <titleOfClass>TOTAL INT BD ETF</titleOfClass>
+    <cusip>92203J407</cusip>
+    <value>2168891</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>46276</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>46276</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>VANGUARD INTL EQUITY INDEX F</nameOfIssuer>
+    <titleOfClass>FTSE EMR MKT ETF</titleOfClass>
+    <cusip>922042858</cusip>
+    <value>573302</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>9666</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>9666</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>VANGUARD MUN BD FDS</nameOfIssuer>
+    <titleOfClass>TAX EXEMPT BD</titleOfClass>
+    <cusip>922907746</cusip>
+    <value>1179880</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>24913</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>24913</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>VANGUARD SCOTTSDALE FDS</nameOfIssuer>
+    <titleOfClass>TOTAL WLD BD ETF</titleOfClass>
+    <cusip>92206C565</cusip>
+    <value>338431</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>5139</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>5139</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>VANGUARD WHITEHALL FDS</nameOfIssuer>
+    <titleOfClass>INTL HIGH ETF</titleOfClass>
+    <cusip>921946794</cusip>
+    <value>4816178</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>47623</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>47623</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>VANGUARD WHITEHALL FDS</nameOfIssuer>
+    <titleOfClass>EM MK GOV BD ETF</titleOfClass>
+    <cusip>921946885</cusip>
+    <value>339223</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>5373</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>5373</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>VANGUARD WHITEHALL FDS</nameOfIssuer>
+    <titleOfClass>HIGH DIV YLD</titleOfClass>
+    <cusip>921946406</cusip>
+    <value>1684554</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>10854</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>10854</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>WALMART INC</nameOfIssuer>
+    <titleOfClass>COM</titleOfClass>
+    <cusip>931142103</cusip>
+    <value>1172698</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>11283</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>11283</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>WELLS FARGO &amp; CO</nameOfIssuer>
+    <titleOfClass>COM</titleOfClass>
+    <cusip>949746101</cusip>
+    <value>1857881</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>23209</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>23209</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>WISDOMTREE TR</nameOfIssuer>
+    <titleOfClass>US HGH YLD CORP</titleOfClass>
+    <cusip>97717X172</cusip>
+    <value>343579</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>7768</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>7768</None>
+    </votingAuthority>
+  </infoTable>
+  <infoTable>
+    <nameOfIssuer>WISDOMTREE TR</nameOfIssuer>
+    <titleOfClass>GLOB EX US QU FD</titleOfClass>
+    <cusip>97717W844</cusip>
+    <value>1053056</value>
+    <shrsOrPrnAmt>
+      <sshPrnamt>23585</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <investmentDiscretion>SOLE</investmentDiscretion>
+    <votingAuthority>
+      <Sole>0</Sole>
+      <Shared>0</Shared>
+      <None>23585</None>
+    </votingAuthority>
+  </infoTable>
+</informationTable>

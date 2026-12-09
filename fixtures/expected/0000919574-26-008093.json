@@ -1,0 +1,237 @@
+{
+  "filing": {
+    "accession": "0000919574-26-008093",
+    "cik": "0001805589",
+    "name": "59 North Capital Management, LP",
+    "form": "13F-HR",
+    "period": "2026-09-30",
+    "filed": "2026-11-16",
+    "isAmendment": false,
+    "amendmentType": null,
+    "reportType": "13F HOLDINGS REPORT",
+    "otherManagers": [],
+    "signatureDate": "2026-11-16"
+  },
+  "positions": [
+    {
+      "cusip": "N00985106",
+      "issuer": "AERCAP HOLDINGS NV",
+      "title": "SHS",
+      "value": 396650099,
+      "shares": 2763727,
+      "shareType": "SH",
+      "putCall": null,
+      "discretion": "SOLE",
+      "otherManager": null
+    },
+    {
+      "cusip": "14040H105",
+      "issuer": "CAPITAL ONE FINL CORP",
+      "title": "COM",
+      "value": 360071882,
+      "shares": 1864981,
+      "shareType": "SH",
+      "putCall": null,
+      "discretion": "SOLE",
+      "otherManager": null
+    },
+    {
+      "cusip": "G2004J103",
+      "issuer": "CARNIVAL CORP LTD",
+      "title": "COMMON SHARES",
+      "value": 353712345,
+      "shares": 14413706,
+      "shareType": "SH",
+      "putCall": null,
+      "discretion": "SOLE",
+      "otherManager": null
+    },
+    {
+      "cusip": "166764100",
+      "issuer": "CHEVRON CORPORATION",
+      "title": "COM",
+      "value": 252693538,
+      "shares": 1237420,
+      "shareType": "SH",
+      "putCall": null,
+      "discretion": "SOLE",
+      "otherManager": null
+    },
+    {
+      "cusip": "254687106",
+      "issuer": "DISNEY WALT CO",
+      "title": "COM",
+      "value": 641118169,
+      "shares": 6111708,
+      "shareType": "SH",
+      "putCall": null,
+      "discretion": "SOLE",
+      "otherManager": null
+    },
+    {
+      "cusip": "23345M107",
+      "issuer": "DT MIDSTREAM INC",
+      "title": "COMMON STOCK",
+      "value": 424506897,
+      "shares": 3553251,
+      "shareType": "SH",
+      "putCall": null,
+      "discretion": "SOLE",
+      "otherManager": null
+    },
+    {
+      "cusip": "278768106",
+      "issuer": "ECHOSTAR CORP",
+      "title": "CL A",
+      "value": 182198357,
+      "shares": 2037785,
+      "shareType": "SH",
+      "putCall": null,
+      "discretion": "SOLE",
+      "otherManager": null
+    },
+    {
+      "cusip": "31488V107",
+      "issuer": "FERGUSON ENTERPRISES INC",
+      "title": "COMMON STOCK NEW",
+      "value": 342991970,
+      "shares": 1540706,
+      "shareType": "SH",
+      "putCall": null,
+      "discretion": "SOLE",
+      "otherManager": null
+    },
+    {
+      "cusip": "34354P105",
+      "issuer": "FLOWSERVE CORP",
+      "title": "COM",
+      "value": 272388818,
+      "shares": 3725230,
+      "shareType": "SH",
+      "putCall": null,
+      "discretion": "SOLE",
+      "otherManager": null
+    },
+    {
+      "cusip": "372460105",
+      "issuer": "GENUINE PARTS CO",
+      "title": "COM",
+      "value": 293570962,
+      "shares": 2334746,
+      "shareType": "SH",
+      "putCall": null,
+      "discretion": "SOLE",
+      "otherManager": null
+    },
+    {
+      "cusip": "49427F108",
+      "issuer": "KILROY REALTY CORP",
+      "title": "COM",
+      "value": 111549552,
+      "shares": 3352857,
+      "shareType": "SH",
+      "putCall": null,
+      "discretion": "SOLE",
+      "otherManager": null
+    },
+    {
+      "cusip": "49456B101",
+      "issuer": "KINDER MORGAN INC DEL",
+      "title": "COM",
+      "value": 247799805,
+      "shares": 8218899,
+      "shareType": "SH",
+      "putCall": null,
+      "discretion": "SOLE",
+      "otherManager": null
+    },
+    {
+      "cusip": "540424108",
+      "issuer": "LOEWS CORP",
+      "title": "COM",
+      "value": 171757170,
+      "shares": 1644711,
+      "shareType": "SH",
+      "putCall": null,
+      "discretion": "SOLE",
+      "otherManager": null
+    },
+    {
+      "cusip": "546347105",
+      "issuer": "LOUISIANA PAC CORP",
+      "title": "COM",
+      "value": 308702500,
+      "shares": 4782378,
+      "shareType": "SH",
+      "putCall": null,
+      "discretion": "SOLE",
+      "otherManager": null
+    },
+    {
+      "cusip": "636180101",
+      "issuer": "NATIONAL FUEL GAS CO",
+      "title": "COM",
+      "value": 30198652,
+      "shares": 398084,
+      "shareType": "SH",
+      "putCall": null,
+      "discretion": "SOLE",
+      "otherManager": null
+    },
+    {
+      "cusip": "65249B208",
+      "issuer": "NEWS CORP NEW",
+      "title": "CL B",
+      "value": 7118571,
+      "shares": 224419,
+      "shareType": "SH",
+      "putCall": null,
+      "discretion": "SOLE",
+      "otherManager": null
+    },
+    {
+      "cusip": "65249B109",
+      "issuer": "NEWS CORP NEW",
+      "title": "CL A",
+      "value": 175176786,
+      "shares": 6114373,
+      "shareType": "SH",
+      "putCall": null,
+      "discretion": "SOLE",
+      "otherManager": null
+    },
+    {
+      "cusip": "82982L103",
+      "issuer": "SITEONE LANDSCAPE SUPPLY INC",
+      "title": "COM",
+      "value": 168128501,
+      "shares": 1861682,
+      "shareType": "SH",
+      "putCall": null,
+      "discretion": "SOLE",
+      "otherManager": null
+    },
+    {
+      "cusip": "866966104",
+      "issuer": "SUNBELT RENTALS HOLDINGS INC",
+      "title": "SHS",
+      "value": 338273760,
+      "shares": 4620595,
+      "shareType": "SH",
+      "putCall": null,
+      "discretion": "SOLE",
+      "otherManager": null
+    },
+    {
+      "cusip": "929160109",
+      "issuer": "VULCAN MATLS CO",
+      "title": "COM",
+      "value": 327673568,
+      "shares": 1339466,
+      "shareType": "SH",
+      "putCall": null,
+      "discretion": "SOLE",
+      "otherManager": null
+    }
+  ]
+}

@@ -1,0 +1,1846 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+            <ns1:informationTable xmlns:ns1="http://www.sec.gov/edgar/document/thirteenf/informationtable">
+
+                <ns1:infoTable>
+                    <ns1:nameOfIssuer>ABBVIE INC</ns1:nameOfIssuer>
+                    <ns1:titleOfClass>COM</ns1:titleOfClass>
+                    <ns1:cusip>00287Y109</ns1:cusip>
+                    <ns1:value>670045</ns1:value>
+                    <ns1:shrsOrPrnAmt>
+                        <ns1:sshPrnamt>2561</ns1:sshPrnamt>
+                        <ns1:sshPrnamtType>SH</ns1:sshPrnamtType>
+                    </ns1:shrsOrPrnAmt>
+
+                    <ns1:investmentDiscretion>SOLE</ns1:investmentDiscretion>
+
+                    <ns1:votingAuthority>
+                        <ns1:Sole>0</ns1:Sole>
+                        <ns1:Shared>0</ns1:Shared>
+                        <ns1:None>2561</ns1:None>
+                    </ns1:votingAuthority>
+                </ns1:infoTable>
+
+                <ns1:infoTable>
+                    <ns1:nameOfIssuer>ALPHABET INC</ns1:nameOfIssuer>
+                    <ns1:titleOfClass>CAP STK CL C</ns1:titleOfClass>
+                    <ns1:cusip>02079K107</ns1:cusip>
+                    <ns1:value>419628</ns1:value>
+                    <ns1:shrsOrPrnAmt>
+                        <ns1:sshPrnamt>1232</ns1:sshPrnamt>
+                        <ns1:sshPrnamtType>SH</ns1:sshPrnamtType>
+                    </ns1:shrsOrPrnAmt>
+
+                    <ns1:investmentDiscretion>SOLE</ns1:investmentDiscretion>
+
+                    <ns1:votingAuthority>
+                        <ns1:Sole>0</ns1:Sole>
+                        <ns1:Shared>0</ns1:Shared>
+                        <ns1:None>1232</ns1:None>
+                    </ns1:votingAuthority>
+                </ns1:infoTable>
+
+                <ns1:infoTable>
+                    <ns1:nameOfIssuer>ALPHABET INC</ns1:nameOfIssuer>
+                    <ns1:titleOfClass>CAP STK CL A</ns1:titleOfClass>
+                    <ns1:cusip>02079K305</ns1:cusip>
+                    <ns1:value>3341024</ns1:value>
+                    <ns1:shrsOrPrnAmt>
+                        <ns1:sshPrnamt>9710</ns1:sshPrnamt>
+                        <ns1:sshPrnamtType>SH</ns1:sshPrnamtType>
+                    </ns1:shrsOrPrnAmt>
+
+                    <ns1:investmentDiscretion>SOLE</ns1:investmentDiscretion>
+
+                    <ns1:votingAuthority>
+                        <ns1:Sole>0</ns1:Sole>
+                        <ns1:Shared>0</ns1:Shared>
+                        <ns1:None>9710</ns1:None>
+                    </ns1:votingAuthority>
+                </ns1:infoTable>
+
+                <ns1:infoTable>
+                    <ns1:nameOfIssuer>AMAZON COM INC</ns1:nameOfIssuer>
+                    <ns1:titleOfClass>COM</ns1:titleOfClass>
+                    <ns1:cusip>023135106</ns1:cusip>
+                    <ns1:value>3775382</ns1:value>
+                    <ns1:shrsOrPrnAmt>
+                        <ns1:sshPrnamt>15153</ns1:sshPrnamt>
+                        <ns1:sshPrnamtType>SH</ns1:sshPrnamtType>
+                    </ns1:shrsOrPrnAmt>
+
+                    <ns1:investmentDiscretion>SOLE</ns1:investmentDiscretion>
+
+                    <ns1:votingAuthority>
+                        <ns1:Sole>0</ns1:Sole>
+                        <ns1:Shared>0</ns1:Shared>
+                        <ns1:None>15153</ns1:None>
+                    </ns1:votingAuthority>
+                </ns1:infoTable>
+
+                <ns1:infoTable>
+                    <ns1:nameOfIssuer>AMGEN INC</ns1:nameOfIssuer>
+                    <ns1:titleOfClass>COM</ns1:titleOfClass>
+                    <ns1:cusip>031162100</ns1:cusip>
+                    <ns1:value>272219</ns1:value>
+                    <ns1:shrsOrPrnAmt>
+                        <ns1:sshPrnamt>646</ns1:sshPrnamt>
+                        <ns1:sshPrnamtType>SH</ns1:sshPrnamtType>
+                    </ns1:shrsOrPrnAmt>
+
+                    <ns1:investmentDiscretion>SOLE</ns1:investmentDiscretion>
+
+                    <ns1:votingAuthority>
+                        <ns1:Sole>0</ns1:Sole>
+                        <ns1:Shared>0</ns1:Shared>
+                        <ns1:None>646</ns1:None>
+                    </ns1:votingAuthority>
+                </ns1:infoTable>
+
+                <ns1:infoTable>
+                    <ns1:nameOfIssuer>APPLE INC</ns1:nameOfIssuer>
+                    <ns1:titleOfClass>COM</ns1:titleOfClass>
+                    <ns1:cusip>037833100</ns1:cusip>
+                    <ns1:value>5041263</ns1:value>
+                    <ns1:shrsOrPrnAmt>
+                        <ns1:sshPrnamt>15138</ns1:sshPrnamt>
+                        <ns1:sshPrnamtType>SH</ns1:sshPrnamtType>
+                    </ns1:shrsOrPrnAmt>
+
+                    <ns1:investmentDiscretion>SOLE</ns1:investmentDiscretion>
+
+                    <ns1:votingAuthority>
+                        <ns1:Sole>0</ns1:Sole>
+                        <ns1:Shared>0</ns1:Shared>
+                        <ns1:None>15138</ns1:None>
+                    </ns1:votingAuthority>
+                </ns1:infoTable>
+
+                <ns1:infoTable>
+                    <ns1:nameOfIssuer>APPLIED MATLS INC</ns1:nameOfIssuer>
+                    <ns1:titleOfClass>COM</ns1:titleOfClass>
+                    <ns1:cusip>038222105</ns1:cusip>
+                    <ns1:value>1131341</ns1:value>
+                    <ns1:shrsOrPrnAmt>
+                        <ns1:sshPrnamt>2212</ns1:sshPrnamt>
+                        <ns1:sshPrnamtType>SH</ns1:sshPrnamtType>
+                    </ns1:shrsOrPrnAmt>
+
+                    <ns1:investmentDiscretion>SOLE</ns1:investmentDiscretion>
+
+                    <ns1:votingAuthority>
+                        <ns1:Sole>0</ns1:Sole>
+                        <ns1:Shared>0</ns1:Shared>
+                        <ns1:None>2212</ns1:None>
+                    </ns1:votingAuthority>
+                </ns1:infoTable>
+
+                <ns1:infoTable>
+                    <ns1:nameOfIssuer>ASML HLDG NV</ns1:nameOfIssuer>
+                    <ns1:titleOfClass>N Y REGISTRY SHS</ns1:titleOfClass>
+                    <ns1:cusip>N07059210</ns1:cusip>
+                    <ns1:value>1080488</ns1:value>
+                    <ns1:shrsOrPrnAmt>
+                        <ns1:sshPrnamt>596</ns1:sshPrnamt>
+                        <ns1:sshPrnamtType>SH</ns1:sshPrnamtType>
+                    </ns1:shrsOrPrnAmt>
+
+                    <ns1:investmentDiscretion>SOLE</ns1:investmentDiscretion>
+
+                    <ns1:votingAuthority>
+                        <ns1:Sole>0</ns1:Sole>
+                        <ns1:Shared>0</ns1:Shared>
+                        <ns1:None>596</ns1:None>
+                    </ns1:votingAuthority>
+                </ns1:infoTable>
+
+                <ns1:infoTable>
+                    <ns1:nameOfIssuer>BROADCOM INC</ns1:nameOfIssuer>
+                    <ns1:titleOfClass>COM</ns1:titleOfClass>
+                    <ns1:cusip>11135F101</ns1:cusip>
+                    <ns1:value>14949223</ns1:value>
+                    <ns1:shrsOrPrnAmt>
+                        <ns1:sshPrnamt>42568</ns1:sshPrnamt>
+                        <ns1:sshPrnamtType>SH</ns1:sshPrnamtType>
+                    </ns1:shrsOrPrnAmt>
+
+                    <ns1:investmentDiscretion>SOLE</ns1:investmentDiscretion>
+
+                    <ns1:votingAuthority>
+                        <ns1:Sole>0</ns1:Sole>
+                        <ns1:Shared>0</ns1:Shared>
+                        <ns1:None>42568</ns1:None>
+                    </ns1:votingAuthority>
+                </ns1:infoTable>
+
+                <ns1:infoTable>
+                    <ns1:nameOfIssuer>CATERPILLAR INC</ns1:nameOfIssuer>
+                    <ns1:titleOfClass>COM</ns1:titleOfClass>
+                    <ns1:cusip>149123101</ns1:cusip>
+                    <ns1:value>277705</ns1:value>
+                    <ns1:shrsOrPrnAmt>
+                        <ns1:sshPrnamt>342</ns1:sshPrnamt>
+                        <ns1:sshPrnamtType>SH</ns1:sshPrnamtType>
+                    </ns1:shrsOrPrnAmt>
+
+                    <ns1:investmentDiscretion>SOLE</ns1:investmentDiscretion>
+
+                    <ns1:votingAuthority>
+                        <ns1:Sole>0</ns1:Sole>
+                        <ns1:Shared>0</ns1:Shared>
+                        <ns1:None>342</ns1:None>
+                    </ns1:votingAuthority>
+                </ns1:infoTable>
+
+                <ns1:infoTable>
+                    <ns1:nameOfIssuer>CHEVRON CORPORATION</ns1:nameOfIssuer>
+                    <ns1:titleOfClass>COM</ns1:titleOfClass>
+                    <ns1:cusip>166764100</ns1:cusip>
+                    <ns1:value>1054015</ns1:value>
+                    <ns1:shrsOrPrnAmt>
+                        <ns1:sshPrnamt>5161</ns1:sshPrnamt>
+                        <ns1:sshPrnamtType>SH</ns1:sshPrnamtType>
+                    </ns1:shrsOrPrnAmt>
+
+                    <ns1:investmentDiscretion>SOLE</ns1:investmentDiscretion>
+
+                    <ns1:votingAuthority>
+                        <ns1:Sole>0</ns1:Sole>
+                        <ns1:Shared>0</ns1:Shared>
+                        <ns1:None>5161</ns1:None>
+                    </ns1:votingAuthority>
+                </ns1:infoTable>
+
+                <ns1:infoTable>
+                    <ns1:nameOfIssuer>CISCO SYS INC</ns1:nameOfIssuer>
+                    <ns1:titleOfClass>COM</ns1:titleOfClass>
+                    <ns1:cusip>17275R102</ns1:cusip>
+                    <ns1:value>421916</ns1:value>
+                    <ns1:shrsOrPrnAmt>
+                        <ns1:sshPrnamt>3920</ns1:sshPrnamt>
+                        <ns1:sshPrnamtType>SH</ns1:sshPrnamtType>
+                    </ns1:shrsOrPrnAmt>
+
+                    <ns1:investmentDiscretion>SOLE</ns1:investmentDiscretion>
+
+                    <ns1:votingAuthority>
+                        <ns1:Sole>0</ns1:Sole>
+                        <ns1:Shared>0</ns1:Shared>
+                        <ns1:None>3920</ns1:None>
+                    </ns1:votingAuthority>
+                </ns1:infoTable>
+
+                <ns1:infoTable>
+                    <ns1:nameOfIssuer>COLGATE PALMOLIVE CO</ns1:nameOfIssuer>
+                    <ns1:titleOfClass>COM</ns1:titleOfClass>
+                    <ns1:cusip>194162103</ns1:cusip>
+                    <ns1:value>419732</ns1:value>
+                    <ns1:shrsOrPrnAmt>
+                        <ns1:sshPrnamt>4920</ns1:sshPrnamt>
+                        <ns1:sshPrnamtType>SH</ns1:sshPrnamtType>
+                    </ns1:shrsOrPrnAmt>
+
+                    <ns1:investmentDiscretion>SOLE</ns1:investmentDiscretion>
+
+                    <ns1:votingAuthority>
+                        <ns1:Sole>0</ns1:Sole>
+                        <ns1:Shared>0</ns1:Shared>
+                        <ns1:None>4920</ns1:None>
+                    </ns1:votingAuthority>
+                </ns1:infoTable>
+
+                <ns1:infoTable>
+                    <ns1:nameOfIssuer>COMCAST CORP NEW</ns1:nameOfIssuer>
+                    <ns1:titleOfClass>CL A</ns1:titleOfClass>
+                    <ns1:cusip>20030N101</ns1:cusip>
+                    <ns1:value>207640</ns1:value>
+                    <ns1:shrsOrPrnAmt>
+                        <ns1:sshPrnamt>9542</ns1:sshPrnamt>
+                        <ns1:sshPrnamtType>SH</ns1:sshPrnamtType>
+                    </ns1:shrsOrPrnAmt>
+
+                    <ns1:investmentDiscretion>SOLE</ns1:investmentDiscretion>
+
+                    <ns1:votingAuthority>
+                        <ns1:Sole>0</ns1:Sole>
+                        <ns1:Shared>0</ns1:Shared>
+                        <ns1:None>9542</ns1:None>
+                    </ns1:votingAuthority>
+                </ns1:infoTable>
+
+                <ns1:infoTable>
+                    <ns1:nameOfIssuer>CORNING INC</ns1:nameOfIssuer>
+                    <ns1:titleOfClass>COM</ns1:titleOfClass>
+                    <ns1:cusip>219350105</ns1:cusip>
+                    <ns1:value>214712</ns1:value>
+                    <ns1:shrsOrPrnAmt>
+                        <ns1:sshPrnamt>1396</ns1:sshPrnamt>
+                        <ns1:sshPrnamtType>SH</ns1:sshPrnamtType>
+                    </ns1:shrsOrPrnAmt>
+
+                    <ns1:investmentDiscretion>SOLE</ns1:investmentDiscretion>
+
+                    <ns1:votingAuthority>
+                        <ns1:Sole>0</ns1:Sole>
+                        <ns1:Shared>0</ns1:Shared>
+                        <ns1:None>1396</ns1:None>
+                    </ns1:votingAuthority>
+                </ns1:infoTable>
+
+                <ns1:infoTable>
+                    <ns1:nameOfIssuer>COSTCO WHOLESALE CORPORATION</ns1:nameOfIssuer>
+                    <ns1:titleOfClass>COM</ns1:titleOfClass>
+                    <ns1:cusip>22160K105</ns1:cusip>
+                    <ns1:value>651110</ns1:value>
+                    <ns1:shrsOrPrnAmt>
+                        <ns1:sshPrnamt>715</ns1:sshPrnamt>
+                        <ns1:sshPrnamtType>SH</ns1:sshPrnamtType>
+                    </ns1:shrsOrPrnAmt>
+
+                    <ns1:investmentDiscretion>SOLE</ns1:investmentDiscretion>
+
+                    <ns1:votingAuthority>
+                        <ns1:Sole>0</ns1:Sole>
+                        <ns1:Shared>0</ns1:Shared>
+                        <ns1:None>715</ns1:None>
+                    </ns1:votingAuthority>
+                </ns1:infoTable>
+
+                <ns1:infoTable>
+                    <ns1:nameOfIssuer>ELI LILLY &amp; CO</ns1:nameOfIssuer>
+                    <ns1:titleOfClass>COM</ns1:titleOfClass>
+                    <ns1:cusip>532457108</ns1:cusip>
+                    <ns1:value>906858</ns1:value>
+                    <ns1:shrsOrPrnAmt>
+                        <ns1:sshPrnamt>784</ns1:sshPrnamt>
+                        <ns1:sshPrnamtType>SH</ns1:sshPrnamtType>
+                    </ns1:shrsOrPrnAmt>
+
+                    <ns1:investmentDiscretion>SOLE</ns1:investmentDiscretion>
+
+                    <ns1:votingAuthority>
+                        <ns1:Sole>0</ns1:Sole>
+                        <ns1:Shared>0</ns1:Shared>
+                        <ns1:None>784</ns1:None>
+                    </ns1:votingAuthority>
+                </ns1:infoTable>
+
+                <ns1:infoTable>
+                    <ns1:nameOfIssuer>EXXONMOBIL HOLDINGS CORP</ns1:nameOfIssuer>
+                    <ns1:titleOfClass>COM SHS</ns1:titleOfClass>
+                    <ns1:cusip>30233Q108</ns1:cusip>
+                    <ns1:value>1103574</ns1:value>
+                    <ns1:shrsOrPrnAmt>
+                        <ns1:sshPrnamt>6781</ns1:sshPrnamt>
+                        <ns1:sshPrnamtType>SH</ns1:sshPrnamtType>
+                    </ns1:shrsOrPrnAmt>
+
+                    <ns1:investmentDiscretion>SOLE</ns1:investmentDiscretion>
+
+                    <ns1:votingAuthority>
+                        <ns1:Sole>0</ns1:Sole>
+                        <ns1:Shared>0</ns1:Shared>
+                        <ns1:None>6781</ns1:None>
+                    </ns1:votingAuthority>
+                </ns1:infoTable>
+
+                <ns1:infoTable>
+                    <ns1:nameOfIssuer>GOLDMAN SACHS PHYSICAL GOLD</ns1:nameOfIssuer>
+                    <ns1:titleOfClass>UNIT</ns1:titleOfClass>
+                    <ns1:cusip>38150K103</ns1:cusip>
+                    <ns1:value>3440392</ns1:value>
+                    <ns1:shrsOrPrnAmt>
+                        <ns1:sshPrnamt>83994</ns1:sshPrnamt>
+                        <ns1:sshPrnamtType>SH</ns1:sshPrnamtType>
+                    </ns1:shrsOrPrnAmt>
+
+                    <ns1:investmentDiscretion>SOLE</ns1:investmentDiscretion>
+
+                    <ns1:votingAuthority>
+                        <ns1:Sole>0</ns1:Sole>
+                        <ns1:Shared>0</ns1:Shared>
+                        <ns1:None>83994</ns1:None>
+                    </ns1:votingAuthority>
+                </ns1:infoTable>
+
+                <ns1:infoTable>
+                    <ns1:nameOfIssuer>HOME DEPOT INC</ns1:nameOfIssuer>
+                    <ns1:titleOfClass>COM</ns1:titleOfClass>
+                    <ns1:cusip>437076102</ns1:cusip>
+                    <ns1:value>358019</ns1:value>
+                    <ns1:shrsOrPrnAmt>
+                        <ns1:sshPrnamt>1258</ns1:sshPrnamt>
+                        <ns1:sshPrnamtType>SH</ns1:sshPrnamtType>
+                    </ns1:shrsOrPrnAmt>
+
+                    <ns1:investmentDiscretion>SOLE</ns1:investmentDiscretion>
+
+                    <ns1:votingAuthority>
+                        <ns1:Sole>0</ns1:Sole>
+                        <ns1:Shared>0</ns1:Shared>
+                        <ns1:None>1258</ns1:None>
+                    </ns1:votingAuthority>
+                </ns1:infoTable>
+
+                <ns1:infoTable>
+                    <ns1:nameOfIssuer>INTUITIVE SURGICAL INC</ns1:nameOfIssuer>
+                    <ns1:titleOfClass>COM NEW</ns1:titleOfClass>
+                    <ns1:cusip>46120E602</ns1:cusip>
+                    <ns1:value>477791</ns1:value>
+                    <ns1:shrsOrPrnAmt>
+                        <ns1:sshPrnamt>1175</ns1:sshPrnamt>
+                        <ns1:sshPrnamtType>SH</ns1:sshPrnamtType>
+                    </ns1:shrsOrPrnAmt>
+
+                    <ns1:investmentDiscretion>SOLE</ns1:investmentDiscretion>
+
+                    <ns1:votingAuthority>
+                        <ns1:Sole>0</ns1:Sole>
+                        <ns1:Shared>0</ns1:Shared>
+                        <ns1:None>1175</ns1:None>
+                    </ns1:votingAuthority>
+                </ns1:infoTable>
+
+                <ns1:infoTable>
+                    <ns1:nameOfIssuer>INVESCO EXCHANGE TRADED FD T</ns1:nameOfIssuer>
+                    <ns1:titleOfClass>LARGE CAP VALUE</ns1:titleOfClass>
+                    <ns1:cusip>46137V738</ns1:cusip>
+                    <ns1:value>4247855</ns1:value>
+                    <ns1:shrsOrPrnAmt>
+                        <ns1:sshPrnamt>55673</ns1:sshPrnamt>
+                        <ns1:sshPrnamtType>SH</ns1:sshPrnamtType>
+                    </ns1:shrsOrPrnAmt>
+
+                    <ns1:investmentDiscretion>SOLE</ns1:investmentDiscretion>
+
+                    <ns1:votingAuthority>
+                        <ns1:Sole>0</ns1:Sole>
+                        <ns1:Shared>0</ns1:Shared>
+                        <ns1:None>55673</ns1:None>
+                    </ns1:votingAuthority>
+                </ns1:infoTable>
+
+                <ns1:infoTable>
+                    <ns1:nameOfIssuer>INVESCO EXCH TRADED FD TR II</ns1:nameOfIssuer>
+                    <ns1:titleOfClass>NASDAQ 100 ETF</ns1:titleOfClass>
+                    <ns1:cusip>46138G649</ns1:cusip>
+                    <ns1:value>19315957</ns1:value>
+                    <ns1:shrsOrPrnAmt>
+                        <ns1:sshPrnamt>63406</ns1:sshPrnamt>
+                        <ns1:sshPrnamtType>SH</ns1:sshPrnamtType>
+                    </ns1:shrsOrPrnAmt>
+
+                    <ns1:investmentDiscretion>SOLE</ns1:investmentDiscretion>
+
+                    <ns1:votingAuthority>
+                        <ns1:Sole>0</ns1:Sole>
+                        <ns1:Shared>0</ns1:Shared>
+                        <ns1:None>63406</ns1:None>
+                    </ns1:votingAuthority>
+                </ns1:infoTable>
+
+                <ns1:infoTable>
+                    <ns1:nameOfIssuer>INVESCO QQQ TR</ns1:nameOfIssuer>
+                    <ns1:titleOfClass>UNIT SER 1</ns1:titleOfClass>
+                    <ns1:cusip>46090E103</ns1:cusip>
+                    <ns1:value>9580217</ns1:value>
+                    <ns1:shrsOrPrnAmt>
+                        <ns1:sshPrnamt>12950</ns1:sshPrnamt>
+                        <ns1:sshPrnamtType>SH</ns1:sshPrnamtType>
+                    </ns1:shrsOrPrnAmt>
+
+                    <ns1:investmentDiscretion>SOLE</ns1:investmentDiscretion>
+
+                    <ns1:votingAuthority>
+                        <ns1:Sole>0</ns1:Sole>
+                        <ns1:Shared>0</ns1:Shared>
+                        <ns1:None>12950</ns1:None>
+                    </ns1:votingAuthority>
+                </ns1:infoTable>
+
+                <ns1:infoTable>
+                    <ns1:nameOfIssuer>INVESCO EXCHANGE TRADED FD T</ns1:nameOfIssuer>
+                    <ns1:titleOfClass>S&amp;P500 QUALITY</ns1:titleOfClass>
+                    <ns1:cusip>46137V241</ns1:cusip>
+                    <ns1:value>4833945</ns1:value>
+                    <ns1:shrsOrPrnAmt>
+                        <ns1:sshPrnamt>57492</ns1:sshPrnamt>
+                        <ns1:sshPrnamtType>SH</ns1:sshPrnamtType>
+                    </ns1:shrsOrPrnAmt>
+
+                    <ns1:investmentDiscretion>SOLE</ns1:investmentDiscretion>
+
+                    <ns1:votingAuthority>
+                        <ns1:Sole>0</ns1:Sole>
+                        <ns1:Shared>0</ns1:Shared>
+                        <ns1:None>57492</ns1:None>
+                    </ns1:votingAuthority>
+                </ns1:infoTable>
+
+                <ns1:infoTable>
+                    <ns1:nameOfIssuer>INVESCO EXCHANGE TRADED FD T</ns1:nameOfIssuer>
+                    <ns1:titleOfClass>S&amp;P500 EQL WGT</ns1:titleOfClass>
+                    <ns1:cusip>46137V357</ns1:cusip>
+                    <ns1:value>259439</ns1:value>
+                    <ns1:shrsOrPrnAmt>
+                        <ns1:sshPrnamt>1247</ns1:sshPrnamt>
+                        <ns1:sshPrnamtType>SH</ns1:sshPrnamtType>
+                    </ns1:shrsOrPrnAmt>
+
+                    <ns1:investmentDiscretion>SOLE</ns1:investmentDiscretion>
+
+                    <ns1:votingAuthority>
+                        <ns1:Sole>0</ns1:Sole>
+                        <ns1:Shared>0</ns1:Shared>
+                        <ns1:None>1247</ns1:None>
+                    </ns1:votingAuthority>
+                </ns1:infoTable>
+
+                <ns1:infoTable>
+                    <ns1:nameOfIssuer>INVESCO EXCHANGE TRADED FD T</ns1:nameOfIssuer>
+                    <ns1:titleOfClass>S&amp;P 500 VLU MOMN</ns1:titleOfClass>
+                    <ns1:cusip>46137V423</ns1:cusip>
+                    <ns1:value>13229704</ns1:value>
+                    <ns1:shrsOrPrnAmt>
+                        <ns1:sshPrnamt>182529</ns1:sshPrnamt>
+                        <ns1:sshPrnamtType>SH</ns1:sshPrnamtType>
+                    </ns1:shrsOrPrnAmt>
+
+                    <ns1:investmentDiscretion>SOLE</ns1:investmentDiscretion>
+
+                    <ns1:votingAuthority>
+                        <ns1:Sole>0</ns1:Sole>
+                        <ns1:Shared>0</ns1:Shared>
+                        <ns1:None>182529</ns1:None>
+                    </ns1:votingAuthority>
+                </ns1:infoTable>
+
+                <ns1:infoTable>
+                    <ns1:nameOfIssuer>INVESCO EXCHANGE TRADED FD T</ns1:nameOfIssuer>
+                    <ns1:titleOfClass>S&amp;P MDCP MOMNTUM</ns1:titleOfClass>
+                    <ns1:cusip>46137V464</ns1:cusip>
+                    <ns1:value>5203244</ns1:value>
+                    <ns1:shrsOrPrnAmt>
+                        <ns1:sshPrnamt>35457</ns1:sshPrnamt>
+                        <ns1:sshPrnamtType>SH</ns1:sshPrnamtType>
+                    </ns1:shrsOrPrnAmt>
+
+                    <ns1:investmentDiscretion>SOLE</ns1:investmentDiscretion>
+
+                    <ns1:votingAuthority>
+                        <ns1:Sole>0</ns1:Sole>
+                        <ns1:Shared>0</ns1:Shared>
+                        <ns1:None>35457</ns1:None>
+                    </ns1:votingAuthority>
+                </ns1:infoTable>
+
+                <ns1:infoTable>
+                    <ns1:nameOfIssuer>INVESCO EXCHANGE TRADED FD T</ns1:nameOfIssuer>
+                    <ns1:titleOfClass>S&amp;P SMLCP MOMENT</ns1:titleOfClass>
+                    <ns1:cusip>46137V498</ns1:cusip>
+                    <ns1:value>4042558</ns1:value>
+                    <ns1:shrsOrPrnAmt>
+                        <ns1:sshPrnamt>49554</ns1:sshPrnamt>
+                        <ns1:sshPrnamtType>SH</ns1:sshPrnamtType>
+                    </ns1:shrsOrPrnAmt>
+
+                    <ns1:investmentDiscretion>SOLE</ns1:investmentDiscretion>
+
+                    <ns1:votingAuthority>
+                        <ns1:Sole>0</ns1:Sole>
+                        <ns1:Shared>0</ns1:Shared>
+                        <ns1:None>49554</ns1:None>
+                    </ns1:votingAuthority>
+                </ns1:infoTable>
+
+                <ns1:infoTable>
+                    <ns1:nameOfIssuer>INVESCO EXCH TRADED FD TR II</ns1:nameOfIssuer>
+                    <ns1:titleOfClass>S&amp;P INTL MOMNT</ns1:titleOfClass>
+                    <ns1:cusip>46138E222</ns1:cusip>
+                    <ns1:value>1132899</ns1:value>
+                    <ns1:shrsOrPrnAmt>
+                        <ns1:sshPrnamt>18560</ns1:sshPrnamt>
+                        <ns1:sshPrnamtType>SH</ns1:sshPrnamtType>
+                    </ns1:shrsOrPrnAmt>
+
+                    <ns1:investmentDiscretion>SOLE</ns1:investmentDiscretion>
+
+                    <ns1:votingAuthority>
+                        <ns1:Sole>0</ns1:Sole>
+                        <ns1:Shared>0</ns1:Shared>
+                        <ns1:None>18560</ns1:None>
+                    </ns1:votingAuthority>
+                </ns1:infoTable>
+
+                <ns1:infoTable>
+                    <ns1:nameOfIssuer>INVESCO EXCH TRADED FD TR II</ns1:nameOfIssuer>
+                    <ns1:titleOfClass>S&amp;P 500 MOMNTM</ns1:titleOfClass>
+                    <ns1:cusip>46138E339</ns1:cusip>
+                    <ns1:value>3251050</ns1:value>
+                    <ns1:shrsOrPrnAmt>
+                        <ns1:sshPrnamt>21448</ns1:sshPrnamt>
+                        <ns1:sshPrnamtType>SH</ns1:sshPrnamtType>
+                    </ns1:shrsOrPrnAmt>
+
+                    <ns1:investmentDiscretion>SOLE</ns1:investmentDiscretion>
+
+                    <ns1:votingAuthority>
+                        <ns1:Sole>0</ns1:Sole>
+                        <ns1:Shared>0</ns1:Shared>
+                        <ns1:None>21448</ns1:None>
+                    </ns1:votingAuthority>
+                </ns1:infoTable>
+
+                <ns1:infoTable>
+                    <ns1:nameOfIssuer>INVESCO ACTIVELY MANAGED EXC</ns1:nameOfIssuer>
+                    <ns1:titleOfClass>ULTRA SHRT DUR</ns1:titleOfClass>
+                    <ns1:cusip>46090A887</ns1:cusip>
+                    <ns1:value>8368595</ns1:value>
+                    <ns1:shrsOrPrnAmt>
+                        <ns1:sshPrnamt>167607</ns1:sshPrnamt>
+                        <ns1:sshPrnamtType>SH</ns1:sshPrnamtType>
+                    </ns1:shrsOrPrnAmt>
+
+                    <ns1:investmentDiscretion>SOLE</ns1:investmentDiscretion>
+
+                    <ns1:votingAuthority>
+                        <ns1:Sole>0</ns1:Sole>
+                        <ns1:Shared>0</ns1:Shared>
+                        <ns1:None>167607</ns1:None>
+                    </ns1:votingAuthority>
+                </ns1:infoTable>
+
+                <ns1:infoTable>
+                    <ns1:nameOfIssuer>ISHARES TR</ns1:nameOfIssuer>
+                    <ns1:titleOfClass>TRUST ISHARE 0-1</ns1:titleOfClass>
+                    <ns1:cusip>464288679</ns1:cusip>
+                    <ns1:value>18591932</ns1:value>
+                    <ns1:shrsOrPrnAmt>
+                        <ns1:sshPrnamt>168528</ns1:sshPrnamt>
+                        <ns1:sshPrnamtType>SH</ns1:sshPrnamtType>
+                    </ns1:shrsOrPrnAmt>
+
+                    <ns1:investmentDiscretion>SOLE</ns1:investmentDiscretion>
+
+                    <ns1:votingAuthority>
+                        <ns1:Sole>0</ns1:Sole>
+                        <ns1:Shared>0</ns1:Shared>
+                        <ns1:None>168528</ns1:None>
+                    </ns1:votingAuthority>
+                </ns1:infoTable>
+
+                <ns1:infoTable>
+                    <ns1:nameOfIssuer>ISHARES TR</ns1:nameOfIssuer>
+                    <ns1:titleOfClass>ISHS 1-5YR INVS</ns1:titleOfClass>
+                    <ns1:cusip>464288646</ns1:cusip>
+                    <ns1:value>269030</ns1:value>
+                    <ns1:shrsOrPrnAmt>
+                        <ns1:sshPrnamt>5251</ns1:sshPrnamt>
+                        <ns1:sshPrnamtType>SH</ns1:sshPrnamtType>
+                    </ns1:shrsOrPrnAmt>
+
+                    <ns1:investmentDiscretion>SOLE</ns1:investmentDiscretion>
+
+                    <ns1:votingAuthority>
+                        <ns1:Sole>0</ns1:Sole>
+                        <ns1:Shared>0</ns1:Shared>
+                        <ns1:None>5251</ns1:None>
+                    </ns1:votingAuthority>
+                </ns1:infoTable>
+
+                <ns1:infoTable>
+                    <ns1:nameOfIssuer>ISHARES TR</ns1:nameOfIssuer>
+                    <ns1:titleOfClass>20 YR TR BD ETF</ns1:titleOfClass>
+                    <ns1:cusip>464287432</ns1:cusip>
+                    <ns1:value>481247</ns1:value>
+                    <ns1:shrsOrPrnAmt>
+                        <ns1:sshPrnamt>6187</ns1:sshPrnamt>
+                        <ns1:sshPrnamtType>SH</ns1:sshPrnamtType>
+                    </ns1:shrsOrPrnAmt>
+
+                    <ns1:investmentDiscretion>SOLE</ns1:investmentDiscretion>
+
+                    <ns1:votingAuthority>
+                        <ns1:Sole>0</ns1:Sole>
+                        <ns1:Shared>0</ns1:Shared>
+                        <ns1:None>6187</ns1:None>
+                    </ns1:votingAuthority>
+                </ns1:infoTable>
+
+                <ns1:infoTable>
+                    <ns1:nameOfIssuer>ISHARES TR</ns1:nameOfIssuer>
+                    <ns1:titleOfClass>A RATE CP BD ETF</ns1:titleOfClass>
+                    <ns1:cusip>46429B291</ns1:cusip>
+                    <ns1:value>14749971</ns1:value>
+                    <ns1:shrsOrPrnAmt>
+                        <ns1:sshPrnamt>327850</ns1:sshPrnamt>
+                        <ns1:sshPrnamtType>SH</ns1:sshPrnamtType>
+                    </ns1:shrsOrPrnAmt>
+
+                    <ns1:investmentDiscretion>SOLE</ns1:investmentDiscretion>
+
+                    <ns1:votingAuthority>
+                        <ns1:Sole>0</ns1:Sole>
+                        <ns1:Shared>0</ns1:Shared>
+                        <ns1:None>327850</ns1:None>
+                    </ns1:votingAuthority>
+                </ns1:infoTable>
+
+                <ns1:infoTable>
+                    <ns1:nameOfIssuer>ISHARES TR</ns1:nameOfIssuer>
+                    <ns1:titleOfClass>CORE S&amp;P500 ETF</ns1:titleOfClass>
+                    <ns1:cusip>464287200</ns1:cusip>
+                    <ns1:value>1139533</ns1:value>
+                    <ns1:shrsOrPrnAmt>
+                        <ns1:sshPrnamt>1488</ns1:sshPrnamt>
+                        <ns1:sshPrnamtType>SH</ns1:sshPrnamtType>
+                    </ns1:shrsOrPrnAmt>
+
+                    <ns1:investmentDiscretion>SOLE</ns1:investmentDiscretion>
+
+                    <ns1:votingAuthority>
+                        <ns1:Sole>0</ns1:Sole>
+                        <ns1:Shared>0</ns1:Shared>
+                        <ns1:None>1488</ns1:None>
+                    </ns1:votingAuthority>
+                </ns1:infoTable>
+
+                <ns1:infoTable>
+                    <ns1:nameOfIssuer>ISHARES TR</ns1:nameOfIssuer>
+                    <ns1:titleOfClass>CORE MSCI EAFE</ns1:titleOfClass>
+                    <ns1:cusip>46432F842</ns1:cusip>
+                    <ns1:value>1049705</ns1:value>
+                    <ns1:shrsOrPrnAmt>
+                        <ns1:sshPrnamt>10835</ns1:sshPrnamt>
+                        <ns1:sshPrnamtType>SH</ns1:sshPrnamtType>
+                    </ns1:shrsOrPrnAmt>
+
+                    <ns1:investmentDiscretion>SOLE</ns1:investmentDiscretion>
+
+                    <ns1:votingAuthority>
+                        <ns1:Sole>0</ns1:Sole>
+                        <ns1:Shared>0</ns1:Shared>
+                        <ns1:None>10835</ns1:None>
+                    </ns1:votingAuthority>
+                </ns1:infoTable>
+
+                <ns1:infoTable>
+                    <ns1:nameOfIssuer>ISHARES TR</ns1:nameOfIssuer>
+                    <ns1:titleOfClass>CORE DIV GRWTH</ns1:titleOfClass>
+                    <ns1:cusip>46434V621</ns1:cusip>
+                    <ns1:value>5355148</ns1:value>
+                    <ns1:shrsOrPrnAmt>
+                        <ns1:sshPrnamt>71034</ns1:sshPrnamt>
+                        <ns1:sshPrnamtType>SH</ns1:sshPrnamtType>
+                    </ns1:shrsOrPrnAmt>
+
+                    <ns1:investmentDiscretion>SOLE</ns1:investmentDiscretion>
+
+                    <ns1:votingAuthority>
+                        <ns1:Sole>0</ns1:Sole>
+                        <ns1:Shared>0</ns1:Shared>
+                        <ns1:None>71034</ns1:None>
+                    </ns1:votingAuthority>
+                </ns1:infoTable>
+
+                <ns1:infoTable>
+                    <ns1:nameOfIssuer>ISHARES TR</ns1:nameOfIssuer>
+                    <ns1:titleOfClass>RUS MID CAP ETF</ns1:titleOfClass>
+                    <ns1:cusip>464287499</ns1:cusip>
+                    <ns1:value>2350337</ns1:value>
+                    <ns1:shrsOrPrnAmt>
+                        <ns1:sshPrnamt>22026</ns1:sshPrnamt>
+                        <ns1:sshPrnamtType>SH</ns1:sshPrnamtType>
+                    </ns1:shrsOrPrnAmt>
+
+                    <ns1:investmentDiscretion>SOLE</ns1:investmentDiscretion>
+
+                    <ns1:votingAuthority>
+                        <ns1:Sole>0</ns1:Sole>
+                        <ns1:Shared>0</ns1:Shared>
+                        <ns1:None>22026</ns1:None>
+                    </ns1:votingAuthority>
+                </ns1:infoTable>
+
+                <ns1:infoTable>
+                    <ns1:nameOfIssuer>ISHARES TR</ns1:nameOfIssuer>
+                    <ns1:titleOfClass>RUSSELL 2000 ETF</ns1:titleOfClass>
+                    <ns1:cusip>464287655</ns1:cusip>
+                    <ns1:value>4808362</ns1:value>
+                    <ns1:shrsOrPrnAmt>
+                        <ns1:sshPrnamt>17303</ns1:sshPrnamt>
+                        <ns1:sshPrnamtType>SH</ns1:sshPrnamtType>
+                    </ns1:shrsOrPrnAmt>
+
+                    <ns1:investmentDiscretion>SOLE</ns1:investmentDiscretion>
+
+                    <ns1:votingAuthority>
+                        <ns1:Sole>0</ns1:Sole>
+                        <ns1:Shared>0</ns1:Shared>
+                        <ns1:None>17303</ns1:None>
+                    </ns1:votingAuthority>
+                </ns1:infoTable>
+
+                <ns1:infoTable>
+                    <ns1:nameOfIssuer>ISHARES TR</ns1:nameOfIssuer>
+                    <ns1:titleOfClass>S&amp;P 500 GRWT ETF</ns1:titleOfClass>
+                    <ns1:cusip>464287309</ns1:cusip>
+                    <ns1:value>10450079</ns1:value>
+                    <ns1:shrsOrPrnAmt>
+                        <ns1:sshPrnamt>73458</ns1:sshPrnamt>
+                        <ns1:sshPrnamtType>SH</ns1:sshPrnamtType>
+                    </ns1:shrsOrPrnAmt>
+
+                    <ns1:investmentDiscretion>SOLE</ns1:investmentDiscretion>
+
+                    <ns1:votingAuthority>
+                        <ns1:Sole>0</ns1:Sole>
+                        <ns1:Shared>0</ns1:Shared>
+                        <ns1:None>73458</ns1:None>
+                    </ns1:votingAuthority>
+                </ns1:infoTable>
+
+                <ns1:infoTable>
+                    <ns1:nameOfIssuer>ISHARES TR</ns1:nameOfIssuer>
+                    <ns1:titleOfClass>S&amp;P 500 VAL ETF</ns1:titleOfClass>
+                    <ns1:cusip>464287408</ns1:cusip>
+                    <ns1:value>9085620</ns1:value>
+                    <ns1:shrsOrPrnAmt>
+                        <ns1:sshPrnamt>39801</ns1:sshPrnamt>
+                        <ns1:sshPrnamtType>SH</ns1:sshPrnamtType>
+                    </ns1:shrsOrPrnAmt>
+
+                    <ns1:investmentDiscretion>SOLE</ns1:investmentDiscretion>
+
+                    <ns1:votingAuthority>
+                        <ns1:Sole>0</ns1:Sole>
+                        <ns1:Shared>0</ns1:Shared>
+                        <ns1:None>39801</ns1:None>
+                    </ns1:votingAuthority>
+                </ns1:infoTable>
+
+                <ns1:infoTable>
+                    <ns1:nameOfIssuer>JOHNSON &amp; JOHNSON</ns1:nameOfIssuer>
+                    <ns1:titleOfClass>COM</ns1:titleOfClass>
+                    <ns1:cusip>478160104</ns1:cusip>
+                    <ns1:value>623386</ns1:value>
+                    <ns1:shrsOrPrnAmt>
+                        <ns1:sshPrnamt>2355</ns1:sshPrnamt>
+                        <ns1:sshPrnamtType>SH</ns1:sshPrnamtType>
+                    </ns1:shrsOrPrnAmt>
+
+                    <ns1:investmentDiscretion>SOLE</ns1:investmentDiscretion>
+
+                    <ns1:votingAuthority>
+                        <ns1:Sole>0</ns1:Sole>
+                        <ns1:Shared>0</ns1:Shared>
+                        <ns1:None>2355</ns1:None>
+                    </ns1:votingAuthority>
+                </ns1:infoTable>
+
+                <ns1:infoTable>
+                    <ns1:nameOfIssuer>JPMORGAN CHASE &amp; CO</ns1:nameOfIssuer>
+                    <ns1:titleOfClass>COM</ns1:titleOfClass>
+                    <ns1:cusip>46625H100</ns1:cusip>
+                    <ns1:value>546723</ns1:value>
+                    <ns1:shrsOrPrnAmt>
+                        <ns1:sshPrnamt>1653</ns1:sshPrnamt>
+                        <ns1:sshPrnamtType>SH</ns1:sshPrnamtType>
+                    </ns1:shrsOrPrnAmt>
+
+                    <ns1:investmentDiscretion>SOLE</ns1:investmentDiscretion>
+
+                    <ns1:votingAuthority>
+                        <ns1:Sole>0</ns1:Sole>
+                        <ns1:Shared>0</ns1:Shared>
+                        <ns1:None>1653</ns1:None>
+                    </ns1:votingAuthority>
+                </ns1:infoTable>
+
+                <ns1:infoTable>
+                    <ns1:nameOfIssuer>KLA CORP</ns1:nameOfIssuer>
+                    <ns1:titleOfClass>COM NEW</ns1:titleOfClass>
+                    <ns1:cusip>482480100</ns1:cusip>
+                    <ns1:value>5177126</ns1:value>
+                    <ns1:shrsOrPrnAmt>
+                        <ns1:sshPrnamt>26559</ns1:sshPrnamt>
+                        <ns1:sshPrnamtType>SH</ns1:sshPrnamtType>
+                    </ns1:shrsOrPrnAmt>
+
+                    <ns1:investmentDiscretion>SOLE</ns1:investmentDiscretion>
+
+                    <ns1:votingAuthority>
+                        <ns1:Sole>0</ns1:Sole>
+                        <ns1:Shared>0</ns1:Shared>
+                        <ns1:None>26559</ns1:None>
+                    </ns1:votingAuthority>
+                </ns1:infoTable>
+
+                <ns1:infoTable>
+                    <ns1:nameOfIssuer>LOCKHEED MARTIN CORP</ns1:nameOfIssuer>
+                    <ns1:titleOfClass>COM</ns1:titleOfClass>
+                    <ns1:cusip>539830109</ns1:cusip>
+                    <ns1:value>531444</ns1:value>
+                    <ns1:shrsOrPrnAmt>
+                        <ns1:sshPrnamt>1044</ns1:sshPrnamt>
+                        <ns1:sshPrnamtType>SH</ns1:sshPrnamtType>
+                    </ns1:shrsOrPrnAmt>
+
+                    <ns1:investmentDiscretion>SOLE</ns1:investmentDiscretion>
+
+                    <ns1:votingAuthority>
+                        <ns1:Sole>0</ns1:Sole>
+                        <ns1:Shared>0</ns1:Shared>
+                        <ns1:None>1044</ns1:None>
+                    </ns1:votingAuthority>
+                </ns1:infoTable>
+
+                <ns1:infoTable>
+                    <ns1:nameOfIssuer>MASTERCARD INCORPORATED</ns1:nameOfIssuer>
+                    <ns1:titleOfClass>CL A</ns1:titleOfClass>
+                    <ns1:cusip>57636Q104</ns1:cusip>
+                    <ns1:value>213764</ns1:value>
+                    <ns1:shrsOrPrnAmt>
+                        <ns1:sshPrnamt>388</ns1:sshPrnamt>
+                        <ns1:sshPrnamtType>SH</ns1:sshPrnamtType>
+                    </ns1:shrsOrPrnAmt>
+
+                    <ns1:investmentDiscretion>SOLE</ns1:investmentDiscretion>
+
+                    <ns1:votingAuthority>
+                        <ns1:Sole>0</ns1:Sole>
+                        <ns1:Shared>0</ns1:Shared>
+                        <ns1:None>388</ns1:None>
+                    </ns1:votingAuthority>
+                </ns1:infoTable>
+
+                <ns1:infoTable>
+                    <ns1:nameOfIssuer>MCDONALDS CORP</ns1:nameOfIssuer>
+                    <ns1:titleOfClass>COM</ns1:titleOfClass>
+                    <ns1:cusip>580135101</ns1:cusip>
+                    <ns1:value>297469</ns1:value>
+                    <ns1:shrsOrPrnAmt>
+                        <ns1:sshPrnamt>1288</ns1:sshPrnamt>
+                        <ns1:sshPrnamtType>SH</ns1:sshPrnamtType>
+                    </ns1:shrsOrPrnAmt>
+
+                    <ns1:investmentDiscretion>SOLE</ns1:investmentDiscretion>
+
+                    <ns1:votingAuthority>
+                        <ns1:Sole>0</ns1:Sole>
+                        <ns1:Shared>0</ns1:Shared>
+                        <ns1:None>1288</ns1:None>
+                    </ns1:votingAuthority>
+                </ns1:infoTable>
+
+                <ns1:infoTable>
+                    <ns1:nameOfIssuer>MERCK &amp; CO INC</ns1:nameOfIssuer>
+                    <ns1:titleOfClass>COM</ns1:titleOfClass>
+                    <ns1:cusip>58933Y105</ns1:cusip>
+                    <ns1:value>237454</ns1:value>
+                    <ns1:shrsOrPrnAmt>
+                        <ns1:sshPrnamt>1634</ns1:sshPrnamt>
+                        <ns1:sshPrnamtType>SH</ns1:sshPrnamtType>
+                    </ns1:shrsOrPrnAmt>
+
+                    <ns1:investmentDiscretion>SOLE</ns1:investmentDiscretion>
+
+                    <ns1:votingAuthority>
+                        <ns1:Sole>0</ns1:Sole>
+                        <ns1:Shared>0</ns1:Shared>
+                        <ns1:None>1634</ns1:None>
+                    </ns1:votingAuthority>
+                </ns1:infoTable>
+
+                <ns1:infoTable>
+                    <ns1:nameOfIssuer>MICRON TECHNOLOGY INC</ns1:nameOfIssuer>
+                    <ns1:titleOfClass>COM</ns1:titleOfClass>
+                    <ns1:cusip>595112103</ns1:cusip>
+                    <ns1:value>3033502</ns1:value>
+                    <ns1:shrsOrPrnAmt>
+                        <ns1:sshPrnamt>2848</ns1:sshPrnamt>
+                        <ns1:sshPrnamtType>SH</ns1:sshPrnamtType>
+                    </ns1:shrsOrPrnAmt>
+
+                    <ns1:investmentDiscretion>SOLE</ns1:investmentDiscretion>
+
+                    <ns1:votingAuthority>
+                        <ns1:Sole>0</ns1:Sole>
+                        <ns1:Shared>0</ns1:Shared>
+                        <ns1:None>2848</ns1:None>
+                    </ns1:votingAuthority>
+                </ns1:infoTable>
+
+                <ns1:infoTable>
+                    <ns1:nameOfIssuer>MICROSOFT CORP</ns1:nameOfIssuer>
+                    <ns1:titleOfClass>COM</ns1:titleOfClass>
+                    <ns1:cusip>594918104</ns1:cusip>
+                    <ns1:value>2615998</ns1:value>
+                    <ns1:shrsOrPrnAmt>
+                        <ns1:sshPrnamt>5100</ns1:sshPrnamt>
+                        <ns1:sshPrnamtType>SH</ns1:sshPrnamtType>
+                    </ns1:shrsOrPrnAmt>
+
+                    <ns1:investmentDiscretion>SOLE</ns1:investmentDiscretion>
+
+                    <ns1:votingAuthority>
+                        <ns1:Sole>0</ns1:Sole>
+                        <ns1:Shared>0</ns1:Shared>
+                        <ns1:None>5100</ns1:None>
+                    </ns1:votingAuthority>
+                </ns1:infoTable>
+
+                <ns1:infoTable>
+                    <ns1:nameOfIssuer>NVIDIA CORPORATION</ns1:nameOfIssuer>
+                    <ns1:titleOfClass>COM</ns1:titleOfClass>
+                    <ns1:cusip>67066G104</ns1:cusip>
+                    <ns1:value>5793046</ns1:value>
+                    <ns1:shrsOrPrnAmt>
+                        <ns1:sshPrnamt>25366</ns1:sshPrnamt>
+                        <ns1:sshPrnamtType>SH</ns1:sshPrnamtType>
+                    </ns1:shrsOrPrnAmt>
+
+                    <ns1:investmentDiscretion>SOLE</ns1:investmentDiscretion>
+
+                    <ns1:votingAuthority>
+                        <ns1:Sole>0</ns1:Sole>
+                        <ns1:Shared>0</ns1:Shared>
+                        <ns1:None>25366</ns1:None>
+                    </ns1:votingAuthority>
+                </ns1:infoTable>
+
+                <ns1:infoTable>
+                    <ns1:nameOfIssuer>PALANTIR TECHNOLOGIES INC</ns1:nameOfIssuer>
+                    <ns1:titleOfClass>CL A</ns1:titleOfClass>
+                    <ns1:cusip>69608A108</ns1:cusip>
+                    <ns1:value>941427</ns1:value>
+                    <ns1:shrsOrPrnAmt>
+                        <ns1:sshPrnamt>5033</ns1:sshPrnamt>
+                        <ns1:sshPrnamtType>SH</ns1:sshPrnamtType>
+                    </ns1:shrsOrPrnAmt>
+
+                    <ns1:investmentDiscretion>SOLE</ns1:investmentDiscretion>
+
+                    <ns1:votingAuthority>
+                        <ns1:Sole>0</ns1:Sole>
+                        <ns1:Shared>0</ns1:Shared>
+                        <ns1:None>5033</ns1:None>
+                    </ns1:votingAuthority>
+                </ns1:infoTable>
+
+                <ns1:infoTable>
+                    <ns1:nameOfIssuer>PHILIP MORRIS INTL INC</ns1:nameOfIssuer>
+                    <ns1:titleOfClass>COM</ns1:titleOfClass>
+                    <ns1:cusip>718172109</ns1:cusip>
+                    <ns1:value>345308</ns1:value>
+                    <ns1:shrsOrPrnAmt>
+                        <ns1:sshPrnamt>1810</ns1:sshPrnamt>
+                        <ns1:sshPrnamtType>SH</ns1:sshPrnamtType>
+                    </ns1:shrsOrPrnAmt>
+
+                    <ns1:investmentDiscretion>SOLE</ns1:investmentDiscretion>
+
+                    <ns1:votingAuthority>
+                        <ns1:Sole>0</ns1:Sole>
+                        <ns1:Shared>0</ns1:Shared>
+                        <ns1:None>1810</ns1:None>
+                    </ns1:votingAuthority>
+                </ns1:infoTable>
+
+                <ns1:infoTable>
+                    <ns1:nameOfIssuer>PPL CORP</ns1:nameOfIssuer>
+                    <ns1:titleOfClass>COM</ns1:titleOfClass>
+                    <ns1:cusip>69351T106</ns1:cusip>
+                    <ns1:value>204394</ns1:value>
+                    <ns1:shrsOrPrnAmt>
+                        <ns1:sshPrnamt>6214</ns1:sshPrnamt>
+                        <ns1:sshPrnamtType>SH</ns1:sshPrnamtType>
+                    </ns1:shrsOrPrnAmt>
+
+                    <ns1:investmentDiscretion>SOLE</ns1:investmentDiscretion>
+
+                    <ns1:votingAuthority>
+                        <ns1:Sole>0</ns1:Sole>
+                        <ns1:Shared>0</ns1:Shared>
+                        <ns1:None>6214</ns1:None>
+                    </ns1:votingAuthority>
+                </ns1:infoTable>
+
+                <ns1:infoTable>
+                    <ns1:nameOfIssuer>PROCTER &amp; GAMBLE CO</ns1:nameOfIssuer>
+                    <ns1:titleOfClass>COM</ns1:titleOfClass>
+                    <ns1:cusip>742718109</ns1:cusip>
+                    <ns1:value>824842</ns1:value>
+                    <ns1:shrsOrPrnAmt>
+                        <ns1:sshPrnamt>5678</ns1:sshPrnamt>
+                        <ns1:sshPrnamtType>SH</ns1:sshPrnamtType>
+                    </ns1:shrsOrPrnAmt>
+
+                    <ns1:investmentDiscretion>SOLE</ns1:investmentDiscretion>
+
+                    <ns1:votingAuthority>
+                        <ns1:Sole>0</ns1:Sole>
+                        <ns1:Shared>0</ns1:Shared>
+                        <ns1:None>5678</ns1:None>
+                    </ns1:votingAuthority>
+                </ns1:infoTable>
+
+                <ns1:infoTable>
+                    <ns1:nameOfIssuer>REGENERON PHARMACEUTICALS</ns1:nameOfIssuer>
+                    <ns1:titleOfClass>COM</ns1:titleOfClass>
+                    <ns1:cusip>75886F107</ns1:cusip>
+                    <ns1:value>1307815</ns1:value>
+                    <ns1:shrsOrPrnAmt>
+                        <ns1:sshPrnamt>1725</ns1:sshPrnamt>
+                        <ns1:sshPrnamtType>SH</ns1:sshPrnamtType>
+                    </ns1:shrsOrPrnAmt>
+
+                    <ns1:investmentDiscretion>SOLE</ns1:investmentDiscretion>
+
+                    <ns1:votingAuthority>
+                        <ns1:Sole>0</ns1:Sole>
+                        <ns1:Shared>0</ns1:Shared>
+                        <ns1:None>1725</ns1:None>
+                    </ns1:votingAuthority>
+                </ns1:infoTable>
+
+                <ns1:infoTable>
+                    <ns1:nameOfIssuer>RTX CORPORATION</ns1:nameOfIssuer>
+                    <ns1:titleOfClass>COM</ns1:titleOfClass>
+                    <ns1:cusip>75513E101</ns1:cusip>
+                    <ns1:value>370166</ns1:value>
+                    <ns1:shrsOrPrnAmt>
+                        <ns1:sshPrnamt>1994</ns1:sshPrnamt>
+                        <ns1:sshPrnamtType>SH</ns1:sshPrnamtType>
+                    </ns1:shrsOrPrnAmt>
+
+                    <ns1:investmentDiscretion>SOLE</ns1:investmentDiscretion>
+
+                    <ns1:votingAuthority>
+                        <ns1:Sole>0</ns1:Sole>
+                        <ns1:Shared>0</ns1:Shared>
+                        <ns1:None>1994</ns1:None>
+                    </ns1:votingAuthority>
+                </ns1:infoTable>
+
+                <ns1:infoTable>
+                    <ns1:nameOfIssuer>SCHWAB STRATEGIC TR</ns1:nameOfIssuer>
+                    <ns1:titleOfClass>INTL EQTY ETF</ns1:titleOfClass>
+                    <ns1:cusip>808524805</ns1:cusip>
+                    <ns1:value>243893</ns1:value>
+                    <ns1:shrsOrPrnAmt>
+                        <ns1:sshPrnamt>8879</ns1:sshPrnamt>
+                        <ns1:sshPrnamtType>SH</ns1:sshPrnamtType>
+                    </ns1:shrsOrPrnAmt>
+
+                    <ns1:investmentDiscretion>SOLE</ns1:investmentDiscretion>
+
+                    <ns1:votingAuthority>
+                        <ns1:Sole>0</ns1:Sole>
+                        <ns1:Shared>0</ns1:Shared>
+                        <ns1:None>8879</ns1:None>
+                    </ns1:votingAuthority>
+                </ns1:infoTable>
+
+                <ns1:infoTable>
+                    <ns1:nameOfIssuer>STATE STR SPDR S&amp;P 500 ETF T</ns1:nameOfIssuer>
+                    <ns1:titleOfClass>TR UNIT</ns1:titleOfClass>
+                    <ns1:cusip>78462F103</ns1:cusip>
+                    <ns1:value>426144</ns1:value>
+                    <ns1:shrsOrPrnAmt>
+                        <ns1:sshPrnamt>559</ns1:sshPrnamt>
+                        <ns1:sshPrnamtType>SH</ns1:sshPrnamtType>
+                    </ns1:shrsOrPrnAmt>
+
+                    <ns1:investmentDiscretion>SOLE</ns1:investmentDiscretion>
+
+                    <ns1:votingAuthority>
+                        <ns1:Sole>0</ns1:Sole>
+                        <ns1:Shared>0</ns1:Shared>
+                        <ns1:None>559</ns1:None>
+                    </ns1:votingAuthority>
+                </ns1:infoTable>
+
+                <ns1:infoTable>
+                    <ns1:nameOfIssuer>SPDR SERIES TRUST</ns1:nameOfIssuer>
+                    <ns1:titleOfClass>ST STR SP600GRWO</ns1:titleOfClass>
+                    <ns1:cusip>78464A201</ns1:cusip>
+                    <ns1:value>223569</ns1:value>
+                    <ns1:shrsOrPrnAmt>
+                        <ns1:sshPrnamt>2090</ns1:sshPrnamt>
+                        <ns1:sshPrnamtType>SH</ns1:sshPrnamtType>
+                    </ns1:shrsOrPrnAmt>
+
+                    <ns1:investmentDiscretion>SOLE</ns1:investmentDiscretion>
+
+                    <ns1:votingAuthority>
+                        <ns1:Sole>0</ns1:Sole>
+                        <ns1:Shared>0</ns1:Shared>
+                        <ns1:None>2090</ns1:None>
+                    </ns1:votingAuthority>
+                </ns1:infoTable>
+
+                <ns1:infoTable>
+                    <ns1:nameOfIssuer>SPDR SERIES TRUST</ns1:nameOfIssuer>
+                    <ns1:titleOfClass>ST STR SP600SM C</ns1:titleOfClass>
+                    <ns1:cusip>78464A300</ns1:cusip>
+                    <ns1:value>252402</ns1:value>
+                    <ns1:shrsOrPrnAmt>
+                        <ns1:sshPrnamt>2471</ns1:sshPrnamt>
+                        <ns1:sshPrnamtType>SH</ns1:sshPrnamtType>
+                    </ns1:shrsOrPrnAmt>
+
+                    <ns1:investmentDiscretion>SOLE</ns1:investmentDiscretion>
+
+                    <ns1:votingAuthority>
+                        <ns1:Sole>0</ns1:Sole>
+                        <ns1:Shared>0</ns1:Shared>
+                        <ns1:None>2471</ns1:None>
+                    </ns1:votingAuthority>
+                </ns1:infoTable>
+
+                <ns1:infoTable>
+                    <ns1:nameOfIssuer>SPDR SERIES TRUST</ns1:nameOfIssuer>
+                    <ns1:titleOfClass>ST LONG BD ETF</ns1:titleOfClass>
+                    <ns1:cusip>78464A367</ns1:cusip>
+                    <ns1:value>1520912</ns1:value>
+                    <ns1:shrsOrPrnAmt>
+                        <ns1:sshPrnamt>74628</ns1:sshPrnamt>
+                        <ns1:sshPrnamtType>SH</ns1:sshPrnamtType>
+                    </ns1:shrsOrPrnAmt>
+
+                    <ns1:investmentDiscretion>SOLE</ns1:investmentDiscretion>
+
+                    <ns1:votingAuthority>
+                        <ns1:Sole>0</ns1:Sole>
+                        <ns1:Shared>0</ns1:Shared>
+                        <ns1:None>74628</ns1:None>
+                    </ns1:votingAuthority>
+                </ns1:infoTable>
+
+                <ns1:infoTable>
+                    <ns1:nameOfIssuer>SPDR SERIES TRUST</ns1:nameOfIssuer>
+                    <ns1:titleOfClass>ST SHOR CORP ETF</ns1:titleOfClass>
+                    <ns1:cusip>78464A474</ns1:cusip>
+                    <ns1:value>664458</ns1:value>
+                    <ns1:shrsOrPrnAmt>
+                        <ns1:sshPrnamt>22455</ns1:sshPrnamt>
+                        <ns1:sshPrnamtType>SH</ns1:sshPrnamtType>
+                    </ns1:shrsOrPrnAmt>
+
+                    <ns1:investmentDiscretion>SOLE</ns1:investmentDiscretion>
+
+                    <ns1:votingAuthority>
+                        <ns1:Sole>0</ns1:Sole>
+                        <ns1:Shared>0</ns1:Shared>
+                        <ns1:None>22455</ns1:None>
+                    </ns1:votingAuthority>
+                </ns1:infoTable>
+
+                <ns1:infoTable>
+                    <ns1:nameOfIssuer>SPDR SERIES TRUST</ns1:nameOfIssuer>
+                    <ns1:titleOfClass>ST STR P500VAL</ns1:titleOfClass>
+                    <ns1:cusip>78464A508</ns1:cusip>
+                    <ns1:value>1878467</ns1:value>
+                    <ns1:shrsOrPrnAmt>
+                        <ns1:sshPrnamt>30729</ns1:sshPrnamt>
+                        <ns1:sshPrnamtType>SH</ns1:sshPrnamtType>
+                    </ns1:shrsOrPrnAmt>
+
+                    <ns1:investmentDiscretion>SOLE</ns1:investmentDiscretion>
+
+                    <ns1:votingAuthority>
+                        <ns1:Sole>0</ns1:Sole>
+                        <ns1:Shared>0</ns1:Shared>
+                        <ns1:None>30729</ns1:None>
+                    </ns1:votingAuthority>
+                </ns1:infoTable>
+
+                <ns1:infoTable>
+                    <ns1:nameOfIssuer>SPDR SERIES TRUST</ns1:nameOfIssuer>
+                    <ns1:titleOfClass>ST STR SP DIV</ns1:titleOfClass>
+                    <ns1:cusip>78464A763</ns1:cusip>
+                    <ns1:value>1534682</ns1:value>
+                    <ns1:shrsOrPrnAmt>
+                        <ns1:sshPrnamt>10477</ns1:sshPrnamt>
+                        <ns1:sshPrnamtType>SH</ns1:sshPrnamtType>
+                    </ns1:shrsOrPrnAmt>
+
+                    <ns1:investmentDiscretion>SOLE</ns1:investmentDiscretion>
+
+                    <ns1:votingAuthority>
+                        <ns1:Sole>0</ns1:Sole>
+                        <ns1:Shared>0</ns1:Shared>
+                        <ns1:None>10477</ns1:None>
+                    </ns1:votingAuthority>
+                </ns1:infoTable>
+
+                <ns1:infoTable>
+                    <ns1:nameOfIssuer>SPDR SERIES TRUST</ns1:nameOfIssuer>
+                    <ns1:titleOfClass>ST STR SP400GRW</ns1:titleOfClass>
+                    <ns1:cusip>78464A821</ns1:cusip>
+                    <ns1:value>222126</ns1:value>
+                    <ns1:shrsOrPrnAmt>
+                        <ns1:sshPrnamt>2125</ns1:sshPrnamt>
+                        <ns1:sshPrnamtType>SH</ns1:sshPrnamtType>
+                    </ns1:shrsOrPrnAmt>
+
+                    <ns1:investmentDiscretion>SOLE</ns1:investmentDiscretion>
+
+                    <ns1:votingAuthority>
+                        <ns1:Sole>0</ns1:Sole>
+                        <ns1:Shared>0</ns1:Shared>
+                        <ns1:None>2125</ns1:None>
+                    </ns1:votingAuthority>
+                </ns1:infoTable>
+
+                <ns1:infoTable>
+                    <ns1:nameOfIssuer>SPDR SERIES TRUST</ns1:nameOfIssuer>
+                    <ns1:titleOfClass>ST STR P400MID</ns1:titleOfClass>
+                    <ns1:cusip>78464A847</ns1:cusip>
+                    <ns1:value>205368</ns1:value>
+                    <ns1:shrsOrPrnAmt>
+                        <ns1:sshPrnamt>3258</ns1:sshPrnamt>
+                        <ns1:sshPrnamtType>SH</ns1:sshPrnamtType>
+                    </ns1:shrsOrPrnAmt>
+
+                    <ns1:investmentDiscretion>SOLE</ns1:investmentDiscretion>
+
+                    <ns1:votingAuthority>
+                        <ns1:Sole>0</ns1:Sole>
+                        <ns1:Shared>0</ns1:Shared>
+                        <ns1:None>3258</ns1:None>
+                    </ns1:votingAuthority>
+                </ns1:infoTable>
+
+                <ns1:infoTable>
+                    <ns1:nameOfIssuer>SSGA ACTIVE ETF TR</ns1:nameOfIssuer>
+                    <ns1:titleOfClass>ST STR UL BD ETF</ns1:titleOfClass>
+                    <ns1:cusip>78467V707</ns1:cusip>
+                    <ns1:value>377840</ns1:value>
+                    <ns1:shrsOrPrnAmt>
+                        <ns1:sshPrnamt>9389</ns1:sshPrnamt>
+                        <ns1:sshPrnamtType>SH</ns1:sshPrnamtType>
+                    </ns1:shrsOrPrnAmt>
+
+                    <ns1:investmentDiscretion>SOLE</ns1:investmentDiscretion>
+
+                    <ns1:votingAuthority>
+                        <ns1:Sole>0</ns1:Sole>
+                        <ns1:Shared>0</ns1:Shared>
+                        <ns1:None>9389</ns1:None>
+                    </ns1:votingAuthority>
+                </ns1:infoTable>
+
+                <ns1:infoTable>
+                    <ns1:nameOfIssuer>SPDR SERIES TRUST</ns1:nameOfIssuer>
+                    <ns1:titleOfClass>ST TERM HIGH ETF</ns1:titleOfClass>
+                    <ns1:cusip>78468R408</ns1:cusip>
+                    <ns1:value>202508</ns1:value>
+                    <ns1:shrsOrPrnAmt>
+                        <ns1:sshPrnamt>8351</ns1:sshPrnamt>
+                        <ns1:sshPrnamtType>SH</ns1:sshPrnamtType>
+                    </ns1:shrsOrPrnAmt>
+
+                    <ns1:investmentDiscretion>SOLE</ns1:investmentDiscretion>
+
+                    <ns1:votingAuthority>
+                        <ns1:Sole>0</ns1:Sole>
+                        <ns1:Shared>0</ns1:Shared>
+                        <ns1:None>8351</ns1:None>
+                    </ns1:votingAuthority>
+                </ns1:infoTable>
+
+                <ns1:infoTable>
+                    <ns1:nameOfIssuer>SPDR SERIES TRUST</ns1:nameOfIssuer>
+                    <ns1:titleOfClass>ST STR SP500DIV</ns1:titleOfClass>
+                    <ns1:cusip>78468R788</ns1:cusip>
+                    <ns1:value>1622551</ns1:value>
+                    <ns1:shrsOrPrnAmt>
+                        <ns1:sshPrnamt>35763</ns1:sshPrnamt>
+                        <ns1:sshPrnamtType>SH</ns1:sshPrnamtType>
+                    </ns1:shrsOrPrnAmt>
+
+                    <ns1:investmentDiscretion>SOLE</ns1:investmentDiscretion>
+
+                    <ns1:votingAuthority>
+                        <ns1:Sole>0</ns1:Sole>
+                        <ns1:Shared>0</ns1:Shared>
+                        <ns1:None>35763</ns1:None>
+                    </ns1:votingAuthority>
+                </ns1:infoTable>
+
+                <ns1:infoTable>
+                    <ns1:nameOfIssuer>SPDR SERIES TRUST</ns1:nameOfIssuer>
+                    <ns1:titleOfClass>ST STR SP600 SML</ns1:titleOfClass>
+                    <ns1:cusip>78468R853</ns1:cusip>
+                    <ns1:value>845444</ns1:value>
+                    <ns1:shrsOrPrnAmt>
+                        <ns1:sshPrnamt>15994</ns1:sshPrnamt>
+                        <ns1:sshPrnamtType>SH</ns1:sshPrnamtType>
+                    </ns1:shrsOrPrnAmt>
+
+                    <ns1:investmentDiscretion>SOLE</ns1:investmentDiscretion>
+
+                    <ns1:votingAuthority>
+                        <ns1:Sole>0</ns1:Sole>
+                        <ns1:Shared>0</ns1:Shared>
+                        <ns1:None>15994</ns1:None>
+                    </ns1:votingAuthority>
+                </ns1:infoTable>
+
+                <ns1:infoTable>
+                    <ns1:nameOfIssuer>SELECT SECTOR SPDR TR</ns1:nameOfIssuer>
+                    <ns1:titleOfClass>ST STR TECHN ETF</ns1:titleOfClass>
+                    <ns1:cusip>81369Y803</ns1:cusip>
+                    <ns1:value>230212</ns1:value>
+                    <ns1:shrsOrPrnAmt>
+                        <ns1:sshPrnamt>1176</ns1:sshPrnamt>
+                        <ns1:sshPrnamtType>SH</ns1:sshPrnamtType>
+                    </ns1:shrsOrPrnAmt>
+
+                    <ns1:investmentDiscretion>SOLE</ns1:investmentDiscretion>
+
+                    <ns1:votingAuthority>
+                        <ns1:Sole>0</ns1:Sole>
+                        <ns1:Shared>0</ns1:Shared>
+                        <ns1:None>1176</ns1:None>
+                    </ns1:votingAuthority>
+                </ns1:infoTable>
+
+                <ns1:infoTable>
+                    <ns1:nameOfIssuer>TAIWAN SEMICONDUCTOR MANUFAC</ns1:nameOfIssuer>
+                    <ns1:titleOfClass>SPONSORED ADS</ns1:titleOfClass>
+                    <ns1:cusip>874039100</ns1:cusip>
+                    <ns1:value>327417</ns1:value>
+                    <ns1:shrsOrPrnAmt>
+                        <ns1:sshPrnamt>718</ns1:sshPrnamt>
+                        <ns1:sshPrnamtType>SH</ns1:sshPrnamtType>
+                    </ns1:shrsOrPrnAmt>
+
+                    <ns1:investmentDiscretion>SOLE</ns1:investmentDiscretion>
+
+                    <ns1:votingAuthority>
+                        <ns1:Sole>0</ns1:Sole>
+                        <ns1:Shared>0</ns1:Shared>
+                        <ns1:None>718</ns1:None>
+                    </ns1:votingAuthority>
+                </ns1:infoTable>
+
+                <ns1:infoTable>
+                    <ns1:nameOfIssuer>UNION PAC CORP</ns1:nameOfIssuer>
+                    <ns1:titleOfClass>COM</ns1:titleOfClass>
+                    <ns1:cusip>907818108</ns1:cusip>
+                    <ns1:value>203955</ns1:value>
+                    <ns1:shrsOrPrnAmt>
+                        <ns1:sshPrnamt>749</ns1:sshPrnamt>
+                        <ns1:sshPrnamtType>SH</ns1:sshPrnamtType>
+                    </ns1:shrsOrPrnAmt>
+
+                    <ns1:investmentDiscretion>SOLE</ns1:investmentDiscretion>
+
+                    <ns1:votingAuthority>
+                        <ns1:Sole>0</ns1:Sole>
+                        <ns1:Shared>0</ns1:Shared>
+                        <ns1:None>749</ns1:None>
+                    </ns1:votingAuthority>
+                </ns1:infoTable>
+
+                <ns1:infoTable>
+                    <ns1:nameOfIssuer>VANGUARD SPECIALIZED FUNDS</ns1:nameOfIssuer>
+                    <ns1:titleOfClass>DIV APP ETF</ns1:titleOfClass>
+                    <ns1:cusip>921908844</ns1:cusip>
+                    <ns1:value>1767574</ns1:value>
+                    <ns1:shrsOrPrnAmt>
+                        <ns1:sshPrnamt>7576</ns1:sshPrnamt>
+                        <ns1:sshPrnamtType>SH</ns1:sshPrnamtType>
+                    </ns1:shrsOrPrnAmt>
+
+                    <ns1:investmentDiscretion>SOLE</ns1:investmentDiscretion>
+
+                    <ns1:votingAuthority>
+                        <ns1:Sole>0</ns1:Sole>
+                        <ns1:Shared>0</ns1:Shared>
+                        <ns1:None>7576</ns1:None>
+                    </ns1:votingAuthority>
+                </ns1:infoTable>
+
+                <ns1:infoTable>
+                    <ns1:nameOfIssuer>VANGUARD TAX-MANAGED FDS</ns1:nameOfIssuer>
+                    <ns1:titleOfClass>VAN FTSE DEV MKT</ns1:titleOfClass>
+                    <ns1:cusip>921943858</ns1:cusip>
+                    <ns1:value>301118</ns1:value>
+                    <ns1:shrsOrPrnAmt>
+                        <ns1:sshPrnamt>4265</ns1:sshPrnamt>
+                        <ns1:sshPrnamtType>SH</ns1:sshPrnamtType>
+                    </ns1:shrsOrPrnAmt>
+
+                    <ns1:investmentDiscretion>SOLE</ns1:investmentDiscretion>
+
+                    <ns1:votingAuthority>
+                        <ns1:Sole>0</ns1:Sole>
+                        <ns1:Shared>0</ns1:Shared>
+                        <ns1:None>4265</ns1:None>
+                    </ns1:votingAuthority>
+                </ns1:infoTable>
+
+                <ns1:infoTable>
+                    <ns1:nameOfIssuer>VANGUARD INTL EQUITY INDEX F</ns1:nameOfIssuer>
+                    <ns1:titleOfClass>ALLWRLD EX US</ns1:titleOfClass>
+                    <ns1:cusip>922042775</ns1:cusip>
+                    <ns1:value>617974</ns1:value>
+                    <ns1:shrsOrPrnAmt>
+                        <ns1:sshPrnamt>7448</ns1:sshPrnamt>
+                        <ns1:sshPrnamtType>SH</ns1:sshPrnamtType>
+                    </ns1:shrsOrPrnAmt>
+
+                    <ns1:investmentDiscretion>SOLE</ns1:investmentDiscretion>
+
+                    <ns1:votingAuthority>
+                        <ns1:Sole>0</ns1:Sole>
+                        <ns1:Shared>0</ns1:Shared>
+                        <ns1:None>7448</ns1:None>
+                    </ns1:votingAuthority>
+                </ns1:infoTable>
+
+                <ns1:infoTable>
+                    <ns1:nameOfIssuer>VANGUARD WHITEHALL FDS</ns1:nameOfIssuer>
+                    <ns1:titleOfClass>HIGH DIV YLD</ns1:titleOfClass>
+                    <ns1:cusip>921946406</ns1:cusip>
+                    <ns1:value>11492386</ns1:value>
+                    <ns1:shrsOrPrnAmt>
+                        <ns1:sshPrnamt>74049</ns1:sshPrnamt>
+                        <ns1:sshPrnamtType>SH</ns1:sshPrnamtType>
+                    </ns1:shrsOrPrnAmt>
+
+                    <ns1:investmentDiscretion>SOLE</ns1:investmentDiscretion>
+
+                    <ns1:votingAuthority>
+                        <ns1:Sole>0</ns1:Sole>
+                        <ns1:Shared>0</ns1:Shared>
+                        <ns1:None>74049</ns1:None>
+                    </ns1:votingAuthority>
+                </ns1:infoTable>
+
+                <ns1:infoTable>
+                    <ns1:nameOfIssuer>VANGUARD WORLD FD</ns1:nameOfIssuer>
+                    <ns1:titleOfClass>INDUSTRIAL ETF</ns1:titleOfClass>
+                    <ns1:cusip>92204A603</ns1:cusip>
+                    <ns1:value>431847</ns1:value>
+                    <ns1:shrsOrPrnAmt>
+                        <ns1:sshPrnamt>1347</ns1:sshPrnamt>
+                        <ns1:sshPrnamtType>SH</ns1:sshPrnamtType>
+                    </ns1:shrsOrPrnAmt>
+
+                    <ns1:investmentDiscretion>SOLE</ns1:investmentDiscretion>
+
+                    <ns1:votingAuthority>
+                        <ns1:Sole>0</ns1:Sole>
+                        <ns1:Shared>0</ns1:Shared>
+                        <ns1:None>1347</ns1:None>
+                    </ns1:votingAuthority>
+                </ns1:infoTable>
+
+                <ns1:infoTable>
+                    <ns1:nameOfIssuer>VANGUARD WORLD FD</ns1:nameOfIssuer>
+                    <ns1:titleOfClass>INF TECH ETF</ns1:titleOfClass>
+                    <ns1:cusip>92204A702</ns1:cusip>
+                    <ns1:value>1709554</ns1:value>
+                    <ns1:shrsOrPrnAmt>
+                        <ns1:sshPrnamt>13604</ns1:sshPrnamt>
+                        <ns1:sshPrnamtType>SH</ns1:sshPrnamtType>
+                    </ns1:shrsOrPrnAmt>
+
+                    <ns1:investmentDiscretion>SOLE</ns1:investmentDiscretion>
+
+                    <ns1:votingAuthority>
+                        <ns1:Sole>0</ns1:Sole>
+                        <ns1:Shared>0</ns1:Shared>
+                        <ns1:None>13604</ns1:None>
+                    </ns1:votingAuthority>
+                </ns1:infoTable>
+
+                <ns1:infoTable>
+                    <ns1:nameOfIssuer>VANGUARD SCOTTSDALE FDS</ns1:nameOfIssuer>
+                    <ns1:titleOfClass>INT-TERM CORP</ns1:titleOfClass>
+                    <ns1:cusip>92206C870</ns1:cusip>
+                    <ns1:value>380328</ns1:value>
+                    <ns1:shrsOrPrnAmt>
+                        <ns1:sshPrnamt>4857</ns1:sshPrnamt>
+                        <ns1:sshPrnamtType>SH</ns1:sshPrnamtType>
+                    </ns1:shrsOrPrnAmt>
+
+                    <ns1:investmentDiscretion>SOLE</ns1:investmentDiscretion>
+
+                    <ns1:votingAuthority>
+                        <ns1:Sole>0</ns1:Sole>
+                        <ns1:Shared>0</ns1:Shared>
+                        <ns1:None>4857</ns1:None>
+                    </ns1:votingAuthority>
+                </ns1:infoTable>
+
+                <ns1:infoTable>
+                    <ns1:nameOfIssuer>VANGUARD WORLD FD</ns1:nameOfIssuer>
+                    <ns1:titleOfClass>MRNGSTR MEGA CAP</ns1:titleOfClass>
+                    <ns1:cusip>921910816</ns1:cusip>
+                    <ns1:value>17389222</ns1:value>
+                    <ns1:shrsOrPrnAmt>
+                        <ns1:sshPrnamt>187687</ns1:sshPrnamt>
+                        <ns1:sshPrnamtType>SH</ns1:sshPrnamtType>
+                    </ns1:shrsOrPrnAmt>
+
+                    <ns1:investmentDiscretion>SOLE</ns1:investmentDiscretion>
+
+                    <ns1:votingAuthority>
+                        <ns1:Sole>0</ns1:Sole>
+                        <ns1:Shared>0</ns1:Shared>
+                        <ns1:None>187687</ns1:None>
+                    </ns1:votingAuthority>
+                </ns1:infoTable>
+
+                <ns1:infoTable>
+                    <ns1:nameOfIssuer>VANGUARD WORLD FD</ns1:nameOfIssuer>
+                    <ns1:titleOfClass>MRNGSTR VAL ETF</ns1:titleOfClass>
+                    <ns1:cusip>921910840</ns1:cusip>
+                    <ns1:value>9154972</ns1:value>
+                    <ns1:shrsOrPrnAmt>
+                        <ns1:sshPrnamt>56832</ns1:sshPrnamt>
+                        <ns1:sshPrnamtType>SH</ns1:sshPrnamtType>
+                    </ns1:shrsOrPrnAmt>
+
+                    <ns1:investmentDiscretion>SOLE</ns1:investmentDiscretion>
+
+                    <ns1:votingAuthority>
+                        <ns1:Sole>0</ns1:Sole>
+                        <ns1:Shared>0</ns1:Shared>
+                        <ns1:None>56832</ns1:None>
+                    </ns1:votingAuthority>
+                </ns1:infoTable>
+
+                <ns1:infoTable>
+                    <ns1:nameOfIssuer>VANGUARD INDEX FDS</ns1:nameOfIssuer>
+                    <ns1:titleOfClass>MRNGSTR SM CP GR</ns1:titleOfClass>
+                    <ns1:cusip>922908595</ns1:cusip>
+                    <ns1:value>227620</ns1:value>
+                    <ns1:shrsOrPrnAmt>
+                        <ns1:sshPrnamt>674</ns1:sshPrnamt>
+                        <ns1:sshPrnamtType>SH</ns1:sshPrnamtType>
+                    </ns1:shrsOrPrnAmt>
+
+                    <ns1:investmentDiscretion>SOLE</ns1:investmentDiscretion>
+
+                    <ns1:votingAuthority>
+                        <ns1:Sole>0</ns1:Sole>
+                        <ns1:Shared>0</ns1:Shared>
+                        <ns1:None>674</ns1:None>
+                    </ns1:votingAuthority>
+                </ns1:infoTable>
+
+                <ns1:infoTable>
+                    <ns1:nameOfIssuer>VANGUARD INDEX FDS</ns1:nameOfIssuer>
+                    <ns1:titleOfClass>MRNGSTR MID CAP</ns1:titleOfClass>
+                    <ns1:cusip>922908629</ns1:cusip>
+                    <ns1:value>1436817</ns1:value>
+                    <ns1:shrsOrPrnAmt>
+                        <ns1:sshPrnamt>18322</ns1:sshPrnamt>
+                        <ns1:sshPrnamtType>SH</ns1:sshPrnamtType>
+                    </ns1:shrsOrPrnAmt>
+
+                    <ns1:investmentDiscretion>SOLE</ns1:investmentDiscretion>
+
+                    <ns1:votingAuthority>
+                        <ns1:Sole>0</ns1:Sole>
+                        <ns1:Shared>0</ns1:Shared>
+                        <ns1:None>18322</ns1:None>
+                    </ns1:votingAuthority>
+                </ns1:infoTable>
+
+                <ns1:infoTable>
+                    <ns1:nameOfIssuer>VANGUARD INDEX FDS</ns1:nameOfIssuer>
+                    <ns1:titleOfClass>MRNGSTR GRWT ETF</ns1:titleOfClass>
+                    <ns1:cusip>922908736</ns1:cusip>
+                    <ns1:value>537716</ns1:value>
+                    <ns1:shrsOrPrnAmt>
+                        <ns1:sshPrnamt>5967</ns1:sshPrnamt>
+                        <ns1:sshPrnamtType>SH</ns1:sshPrnamtType>
+                    </ns1:shrsOrPrnAmt>
+
+                    <ns1:investmentDiscretion>SOLE</ns1:investmentDiscretion>
+
+                    <ns1:votingAuthority>
+                        <ns1:Sole>0</ns1:Sole>
+                        <ns1:Shared>0</ns1:Shared>
+                        <ns1:None>5967</ns1:None>
+                    </ns1:votingAuthority>
+                </ns1:infoTable>
+
+                <ns1:infoTable>
+                    <ns1:nameOfIssuer>VANGUARD INDEX FDS</ns1:nameOfIssuer>
+                    <ns1:titleOfClass>MRNGSTR VAL ETF</ns1:titleOfClass>
+                    <ns1:cusip>922908744</ns1:cusip>
+                    <ns1:value>11183819</ns1:value>
+                    <ns1:shrsOrPrnAmt>
+                        <ns1:sshPrnamt>51758</ns1:sshPrnamt>
+                        <ns1:sshPrnamtType>SH</ns1:sshPrnamtType>
+                    </ns1:shrsOrPrnAmt>
+
+                    <ns1:investmentDiscretion>SOLE</ns1:investmentDiscretion>
+
+                    <ns1:votingAuthority>
+                        <ns1:Sole>0</ns1:Sole>
+                        <ns1:Shared>0</ns1:Shared>
+                        <ns1:None>51758</ns1:None>
+                    </ns1:votingAuthority>
+                </ns1:infoTable>
+
+                <ns1:infoTable>
+                    <ns1:nameOfIssuer>VANGUARD INDEX FDS</ns1:nameOfIssuer>
+                    <ns1:titleOfClass>MRNGSTR SML CAP</ns1:titleOfClass>
+                    <ns1:cusip>922908751</ns1:cusip>
+                    <ns1:value>1396982</ns1:value>
+                    <ns1:shrsOrPrnAmt>
+                        <ns1:sshPrnamt>4910</ns1:sshPrnamt>
+                        <ns1:sshPrnamtType>SH</ns1:sshPrnamtType>
+                    </ns1:shrsOrPrnAmt>
+
+                    <ns1:investmentDiscretion>SOLE</ns1:investmentDiscretion>
+
+                    <ns1:votingAuthority>
+                        <ns1:Sole>0</ns1:Sole>
+                        <ns1:Shared>0</ns1:Shared>
+                        <ns1:None>4910</ns1:None>
+                    </ns1:votingAuthority>
+                </ns1:infoTable>
+
+                <ns1:infoTable>
+                    <ns1:nameOfIssuer>VANGUARD SCOTTSDALE FDS</ns1:nameOfIssuer>
+                    <ns1:titleOfClass>VNG RUS2000IDX</ns1:titleOfClass>
+                    <ns1:cusip>92206C664</ns1:cusip>
+                    <ns1:value>702774</ns1:value>
+                    <ns1:shrsOrPrnAmt>
+                        <ns1:sshPrnamt>6261</ns1:sshPrnamt>
+                        <ns1:sshPrnamtType>SH</ns1:sshPrnamtType>
+                    </ns1:shrsOrPrnAmt>
+
+                    <ns1:investmentDiscretion>SOLE</ns1:investmentDiscretion>
+
+                    <ns1:votingAuthority>
+                        <ns1:Sole>0</ns1:Sole>
+                        <ns1:Shared>0</ns1:Shared>
+                        <ns1:None>6261</ns1:None>
+                    </ns1:votingAuthority>
+                </ns1:infoTable>
+
+                <ns1:infoTable>
+                    <ns1:nameOfIssuer>VANGUARD INDEX FDS</ns1:nameOfIssuer>
+                    <ns1:titleOfClass>S&amp;P 500 ETF SHS</ns1:titleOfClass>
+                    <ns1:cusip>922908363</ns1:cusip>
+                    <ns1:value>1273555</ns1:value>
+                    <ns1:shrsOrPrnAmt>
+                        <ns1:sshPrnamt>1817</ns1:sshPrnamt>
+                        <ns1:sshPrnamtType>SH</ns1:sshPrnamtType>
+                    </ns1:shrsOrPrnAmt>
+
+                    <ns1:investmentDiscretion>SOLE</ns1:investmentDiscretion>
+
+                    <ns1:votingAuthority>
+                        <ns1:Sole>0</ns1:Sole>
+                        <ns1:Shared>0</ns1:Shared>
+                        <ns1:None>1817</ns1:None>
+                    </ns1:votingAuthority>
+                </ns1:infoTable>
+
+                <ns1:infoTable>
+                    <ns1:nameOfIssuer>VANGUARD SCOTTSDALE FDS</ns1:nameOfIssuer>
+                    <ns1:titleOfClass>SHRT TRM CORP BD</ns1:titleOfClass>
+                    <ns1:cusip>92206C409</ns1:cusip>
+                    <ns1:value>1822808</ns1:value>
+                    <ns1:shrsOrPrnAmt>
+                        <ns1:sshPrnamt>23596</ns1:sshPrnamt>
+                        <ns1:sshPrnamtType>SH</ns1:sshPrnamtType>
+                    </ns1:shrsOrPrnAmt>
+
+                    <ns1:investmentDiscretion>SOLE</ns1:investmentDiscretion>
+
+                    <ns1:votingAuthority>
+                        <ns1:Sole>0</ns1:Sole>
+                        <ns1:Shared>0</ns1:Shared>
+                        <ns1:None>23596</ns1:None>
+                    </ns1:votingAuthority>
+                </ns1:infoTable>
+
+                <ns1:infoTable>
+                    <ns1:nameOfIssuer>VANGUARD STAR FDS</ns1:nameOfIssuer>
+                    <ns1:titleOfClass>VG TL INTL STK F</ns1:titleOfClass>
+                    <ns1:cusip>921909768</ns1:cusip>
+                    <ns1:value>227378</ns1:value>
+                    <ns1:shrsOrPrnAmt>
+                        <ns1:sshPrnamt>2676</ns1:sshPrnamt>
+                        <ns1:sshPrnamtType>SH</ns1:sshPrnamtType>
+                    </ns1:shrsOrPrnAmt>
+
+                    <ns1:investmentDiscretion>SOLE</ns1:investmentDiscretion>
+
+                    <ns1:votingAuthority>
+                        <ns1:Sole>0</ns1:Sole>
+                        <ns1:Shared>0</ns1:Shared>
+                        <ns1:None>2676</ns1:None>
+                    </ns1:votingAuthority>
+                </ns1:infoTable>
+
+                <ns1:infoTable>
+                    <ns1:nameOfIssuer>VISA INC</ns1:nameOfIssuer>
+                    <ns1:titleOfClass>COM CL A</ns1:titleOfClass>
+                    <ns1:cusip>92826C839</ns1:cusip>
+                    <ns1:value>227503</ns1:value>
+                    <ns1:shrsOrPrnAmt>
+                        <ns1:sshPrnamt>633</ns1:sshPrnamt>
+                        <ns1:sshPrnamtType>SH</ns1:sshPrnamtType>
+                    </ns1:shrsOrPrnAmt>
+
+                    <ns1:investmentDiscretion>SOLE</ns1:investmentDiscretion>
+
+                    <ns1:votingAuthority>
+                        <ns1:Sole>0</ns1:Sole>
+                        <ns1:Shared>0</ns1:Shared>
+                        <ns1:None>633</ns1:None>
+                    </ns1:votingAuthority>
+                </ns1:infoTable>
+
+                <ns1:infoTable>
+                    <ns1:nameOfIssuer>TIDAL TRUST III</ns1:nameOfIssuer>
+                    <ns1:titleOfClass>VIST ARTI IN ETF</ns1:titleOfClass>
+                    <ns1:cusip>45259A845</ns1:cusip>
+                    <ns1:value>1202313</ns1:value>
+                    <ns1:shrsOrPrnAmt>
+                        <ns1:sshPrnamt>16091</ns1:sshPrnamt>
+                        <ns1:sshPrnamtType>SH</ns1:sshPrnamtType>
+                    </ns1:shrsOrPrnAmt>
+
+                    <ns1:investmentDiscretion>SOLE</ns1:investmentDiscretion>
+
+                    <ns1:votingAuthority>
+                        <ns1:Sole>0</ns1:Sole>
+                        <ns1:Shared>0</ns1:Shared>
+                        <ns1:None>16091</ns1:None>
+                    </ns1:votingAuthority>
+                </ns1:infoTable>
+
+                <ns1:infoTable>
+                    <ns1:nameOfIssuer>WALMART INC</ns1:nameOfIssuer>
+                    <ns1:titleOfClass>COM</ns1:titleOfClass>
+                    <ns1:cusip>931142103</ns1:cusip>
+                    <ns1:value>380329</ns1:value>
+                    <ns1:shrsOrPrnAmt>
+                        <ns1:sshPrnamt>3660</ns1:sshPrnamt>
+                        <ns1:sshPrnamtType>SH</ns1:sshPrnamtType>
+                    </ns1:shrsOrPrnAmt>
+
+                    <ns1:investmentDiscretion>SOLE</ns1:investmentDiscretion>
+
+                    <ns1:votingAuthority>
+                        <ns1:Sole>0</ns1:Sole>
+                        <ns1:Shared>0</ns1:Shared>
+                        <ns1:None>3660</ns1:None>
+                    </ns1:votingAuthority>
+                </ns1:infoTable>
+            </ns1:informationTable>

@@ -1,0 +1,15 @@
+{
+  "accession": "0001404574-26-000027",
+  "cik": "0001404574",
+  "form": "13F-HR",
+  "period": "09-30-2026",
+  "filed": "2026-11-16",
+  "retrievedAt": "2026-12-09T04:49:38Z",
+  "source": "https://www.sec.gov/Archives/edgar/data/1404574/000140457426000027/0001404574-26-000027-index.htm",
+  "cases": [
+    "option",
+    "bond",
+    "split-cusip"
+  ],
+  "notes": "151 information table rows. Cover page file: primary_doc.xml. Information table file: infotable.xml."
+}

@@ -1,0 +1,18 @@
+{
+  "filing": {
+    "accession": "0000902664-26-004555",
+    "cik": "0002111176",
+    "name": "53 House SA",
+    "form": "13F-NT",
+    "period": "2026-09-30",
+    "filed": "2026-11-16",
+    "isAmendment": false,
+    "amendmentType": null,
+    "reportType": "13F NOTICE",
+    "otherManagers": [
+      "53 HOUSE LLP"
+    ],
+    "signatureDate": "2026-11-16"
+  },
+  "positions": []
+}

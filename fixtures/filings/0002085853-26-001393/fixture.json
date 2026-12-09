@@ -1,0 +1,13 @@
+{
+  "accession": "0002085853-26-001393",
+  "cik": "0002039313",
+  "form": "13F-HR",
+  "period": "09-30-2026",
+  "filed": "2026-11-16",
+  "retrievedAt": "2026-12-09T04:49:38Z",
+  "source": "https://www.sec.gov/Archives/edgar/data/2039313/000208585326001393/0002085853-26-001393-index.htm",
+  "cases": [
+    "normal"
+  ],
+  "notes": "145 information table rows. Cover page file: primary_doc.xml. Information table file: infotable.xml."
+}

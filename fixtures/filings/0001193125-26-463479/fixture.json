@@ -1,0 +1,15 @@
+{
+  "accession": "0001193125-26-463479",
+  "cik": "0001393818",
+  "form": "13F-HR/A",
+  "period": "06-30-2026",
+  "filed": "2026-11-16",
+  "retrievedAt": "2026-12-09T04:49:38Z",
+  "source": "https://www.sec.gov/Archives/edgar/data/1393818/000119312526463479/0001193125-26-463479-index.htm",
+  "cases": [
+    "new-holdings",
+    "option",
+    "split-cusip"
+  ],
+  "notes": "5 information table rows. Cover page file: primary_doc.xml. Information table file: 60572.xml."
+}

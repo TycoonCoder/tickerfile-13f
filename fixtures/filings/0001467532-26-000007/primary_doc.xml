@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<edgarSubmission xmlns="http://www.sec.gov/edgar/thirteenffiler" xmlns:com="http://www.sec.gov/edgar/common">
+  <schemaVersion>X0202</schemaVersion>
+  <headerData>
+    <submissionType>13F-NT</submissionType>
+    <filerInfo>
+      <liveTestFlag>LIVE</liveTestFlag>
+      <flags>
+        <confirmingCopyFlag>false</confirmingCopyFlag>
+        <returnCopyFlag>false</returnCopyFlag>
+        <overrideInternetFlag>false</overrideInternetFlag>
+      </flags>
+      <filer>
+        <credentials>
+          <cik>0001467532</cik>
+          <ccc>XXXXXXXX</ccc>
+        </credentials>
+      </filer>
+      <periodOfReport>09-30-2026</periodOfReport>
+    </filerInfo>
+  </headerData>
+  <formData>
+    <coverPage>
+      <reportCalendarOrQuarter>09-30-2026</reportCalendarOrQuarter>
+      <filingManager>
+        <name>Invesco Investments (Bermuda) Ltd.</name>
+        <address>
+          <com:street1>CANON'S COURT</com:street1>
+          <com:street2>22 VICTORIA STREET</com:street2>
+          <com:city>HAMILTON</com:city>
+          <com:stateOrCountry>D0</com:stateOrCountry>
+          <com:zipCode>HM 12</com:zipCode>
+        </address>
+      </filingManager>
+      <reportType>13F NOTICE</reportType>
+      <form13FFileNumber>028-27301</form13FFileNumber>
+      <otherManagersInfo>
+        <otherManager>
+          <form13FFileNumber>028-11246</form13FFileNumber>
+          <crdNumber>000000000</crdNumber>
+          <name>Invesco Ltd.</name>
+        </otherManager>
+      </otherManagersInfo>
+      <provideInfoForInstruction>N</provideInfoForInstruction>
+    </coverPage>
+    <signatureBlock>
+      <name>Smith Rebecca</name>
+      <title>Vice President &amp; Assistant Secretary</title>
+      <phone>14044792826</phone>
+      <signature>Rebecca Smith</signature>
+      <city>Atlanta</city>
+      <stateOrCountry>GA</stateOrCountry>
+      <signatureDate>11-12-2026</signatureDate>
+    </signatureBlock>
+  </formData>
+</edgarSubmission>

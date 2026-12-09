@@ -1,9 +1,7 @@
 # Collect the Phase 0 fixture filings from EDGAR.
 #
-# This runs on a GitHub runner because the SEC refuses requests from many cloud
-# ranges. The pipeline itself polls from a runner for the same reason (plan
-# section 6.3). It is a one-off tool, not a schedule: it runs on a manual
-# dispatch, or when `scripts/fetch_fixtures.py` changes.
+# It runs on a manual dispatch only. It can also run from a developer machine;
+# the User-Agent and the rate limit are the same either way.
 #
 # It downloads the filings and commits the raw XML. It does not write golden
 # output; a person reviews that.
@@ -16,10 +14,6 @@ on:
         description: "How many filings to collect"
         required: false
         default: "20"
-  push:
-    paths:
-      - scripts/fetch_fixtures.py
-      - .github/workflows/fixtures.yml
 
 concurrency:
   group: fixtures

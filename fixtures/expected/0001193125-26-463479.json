@@ -1,0 +1,72 @@
+{
+  "filing": {
+    "accession": "0001193125-26-463479",
+    "cik": "0001393818",
+    "name": "Blackstone Inc.",
+    "form": "13F-HR/A",
+    "period": "2026-06-30",
+    "filed": "2026-11-16",
+    "isAmendment": true,
+    "amendmentType": "NEW HOLDINGS",
+    "reportType": "13F HOLDINGS REPORT",
+    "otherManagers": [],
+    "signatureDate": "2026-11-16"
+  },
+  "positions": [
+    {
+      "cusip": "25401T603",
+      "issuer": "DIGITALBRIDGE GROUP INC",
+      "title": "CL A NEW",
+      "value": 51285000,
+      "shares": 3250000,
+      "shareType": "SH",
+      "putCall": null,
+      "discretion": "OTR",
+      "otherManager": "1"
+    },
+    {
+      "cusip": "934423104",
+      "issuer": "WARNER BROS DISCOVERY INC",
+      "title": "COM SER A",
+      "value": 13330000,
+      "shares": 500000,
+      "shareType": "SH",
+      "putCall": "Call",
+      "discretion": "OTR",
+      "otherManager": "1"
+    },
+    {
+      "cusip": "934423104",
+      "issuer": "WARNER BROS DISCOVERY INC",
+      "title": "COM SER A",
+      "value": 57985500,
+      "shares": 2175000,
+      "shareType": "SH",
+      "putCall": null,
+      "discretion": "OTR",
+      "otherManager": "1"
+    },
+    {
+      "cusip": "03770N101",
+      "issuer": "APOGEE THERAPEUTICS INC",
+      "title": "COM",
+      "value": 33182500,
+      "shares": 250000,
+      "shareType": "SH",
+      "putCall": null,
+      "discretion": "OTR",
+      "otherManager": "1"
+    },
+    {
+      "cusip": "77543R102",
+      "issuer": "ROKU INC",
+      "title": "COM CL A",
+      "value": 41442000,
+      "shares": 300000,
+      "shareType": "SH",
+      "putCall": null,
+      "discretion": "OTR",
+      "otherManager": "1"
+    }
+  ]
+}

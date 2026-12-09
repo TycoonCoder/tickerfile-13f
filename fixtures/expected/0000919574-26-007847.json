@@ -1,0 +1,18 @@
+{
+  "filing": {
+    "accession": "0000919574-26-007847",
+    "cik": "0001844084",
+    "name": "140 Summer Partners Master Fund LP",
+    "form": "13F-NT",
+    "period": "2026-09-30",
+    "filed": "2026-11-16",
+    "isAmendment": false,
+    "amendmentType": null,
+    "reportType": "13F NOTICE",
+    "otherManagers": [
+      "140 Summer Partners LP"
+    ],
+    "signatureDate": "2026-11-13"
+  },
+  "positions": []
+}

@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<edgarSubmission xsi:schemaLocation="http://www.sec.gov/edgar/thirteenffiler eis_13F_Filer.xsd" xmlns="http://www.sec.gov/edgar/thirteenffiler" xmlns:ns1="http://www.sec.gov/edgar/common" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <schemaVersion>X0202</schemaVersion>
+  <headerData>
+    <submissionType>13F-NT</submissionType>
+    <filerInfo>
+      <liveTestFlag>LIVE</liveTestFlag>
+      <flags>
+        <confirmingCopyFlag>false</confirmingCopyFlag>
+        <overrideInternetFlag>false</overrideInternetFlag>
+      </flags>
+      <filer>
+        <credentials>
+          <cik>0001844084</cik>
+          <ccc>XXXXXXXX</ccc>
+        </credentials>
+      </filer>
+      <periodOfReport>09-30-2026</periodOfReport>
+    </filerInfo>
+  </headerData>
+  <formData>
+    <coverPage>
+      <reportCalendarOrQuarter>09-30-2026</reportCalendarOrQuarter>
+      <isAmendment>false</isAmendment>
+      <filingManager>
+        <name>140 Summer Partners Master Fund LP</name>
+        <address>
+          <ns1:street1>c/o Ogier Global (Cayman) Limited</ns1:street1>
+          <ns1:street2>89 Nexus Way. Camana Bay</ns1:street2>
+          <ns1:city>Grand Cayman</ns1:city>
+          <ns1:stateOrCountry>E9</ns1:stateOrCountry>
+          <ns1:zipCode>KY1-8009</ns1:zipCode>
+        </address>
+      </filingManager>
+      <reportType>13F NOTICE</reportType>
+      <form13FFileNumber>028-20800</form13FFileNumber>
+      <otherManagersInfo>
+        <otherManager>
+          <cik>0001820788</cik>
+          <form13FFileNumber>028-20799</form13FFileNumber>
+          <crdNumber>000308929</crdNumber>
+          <secFileNumber>801-118703</secFileNumber>
+          <name>140 Summer Partners LP</name>
+        </otherManager>
+      </otherManagersInfo>
+      <provideInfoForInstruction>N</provideInfoForInstruction>
+    </coverPage>
+    <signatureBlock>
+      <name>Kevin Arps</name>
+      <title>Chief Financial Officer</title>
+      <phone>212-804-9767</phone>
+      <signature>/s/ Kevin Arps</signature>
+      <city>New York</city>
+      <stateOrCountry>NY</stateOrCountry>
+      <signatureDate>11-13-2026</signatureDate>
+    </signatureBlock>
+    <summaryPage>
+      <otherIncludedManagersCount/>
+      <tableEntryTotal/>
+      <tableValueTotal/>
+    </summaryPage>
+  </formData>
+</edgarSubmission>

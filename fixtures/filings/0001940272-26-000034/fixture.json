@@ -1,0 +1,13 @@
+{
+  "accession": "0001940272-26-000034",
+  "cik": "0001940272",
+  "form": "13F-HR/A",
+  "period": "09-30-2026",
+  "filed": "2026-11-16",
+  "retrievedAt": "2026-12-09T04:49:38Z",
+  "source": "https://www.sec.gov/Archives/edgar/data/1940272/000194027226000034/0001940272-26-000034-index.htm",
+  "cases": [
+    "new-holdings"
+  ],
+  "notes": "6 information table rows. Cover page file: primary_doc.xml. Information table file: adar1amend.xml."
+}

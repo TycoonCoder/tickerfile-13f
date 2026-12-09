@@ -31,19 +31,49 @@ fixtures/
 6. Every fixture comes from a public SEC filing. The URL is in `fixture.json`.
    The data is a US government record. See ../DATA-LICENSE.md.
 
-## Required cases
+## The Phase 0 set
 
-Plan section 13.2. The Phase 0 set covers the first seven:
+20 real filings, downloaded 2026-12-09 with the User-Agent
+`TickerFile 13F hello@tickerfile.com`. Every one is in `expected/` as golden output.
 
-| Case | Fixture |
+| Accession | Form | Filer | Rows | Cases |
+|---|---|---|---|---|
+| `0001467532-26-000007` | 13F-NT | Invesco Investments (Bermuda) Ltd. | 0 | notice |
+| `0001940272-26-000034` | 13F-HR/A | ADAR1 Capital Management, LLC | 6 | new-holdings |
+| `0002057637-26-000006` | 13F-HR/A | AMERIFLEX GROUP, INC. | 1386 | restatement, split-cusip |
+| `0001193125-26-463479` | 13F-HR/A | Blackstone Inc. | 5 | new-holdings, option, split-cusip |
+| `0001404574-26-000027` | 13F-HR | 683 Capital Management, LLC | 151 | option, bond, split-cusip |
+| `0001214659-26-014210` | 13F-HR | &PARTNERS | 2656 | normal |
+| `0001376474-26-000734` | 13F-HR | 1015 Capital Partners, LLC | 97 | normal |
+| `0001540531-26-000007` | 13F-HR | 12 West Capital Management LP | 20 | normal |
+| `0001172661-26-005361` | 13F-HR | 1607 Capital Partners, LLC | 149 | normal |
+| `0000919574-26-008093` | 13F-HR | 59 North Capital Management, LP | 20 | normal |
+| `0002085853-26-001393` | 13F-HR | 5T Wealth, LLC | 145 | normal |
+| `0001420506-26-002728` | 13F-HR | ABOUND FINANCIAL, LLC | 294 | normal |
+| `0000919574-26-007847` | 13F-NT | 140 Summer Partners Master Fund LP | 0 | notice |
+| `0001104659-26-127551` | 13F-NT | 1922 Investments GP LLC | 0 | notice |
+| `0001104659-26-127543` | 13F-NT | 1922 Investments Holdings Partners LP | 0 | notice |
+| `0001104659-26-127559` | 13F-NT | 1922 Mirror Trust | 0 | notice |
+| `0000902664-26-004555` | 13F-NT | 53 House SA | 0 | notice |
+| `0001951757-26-001981` | 13F-HR/A | CAPSTONE WEALTH MANAGEMENT GROUP, LLC | 97 | restatement |
+| `0001193125-26-463763` | 13F-HR/A | Cisco Systems, Inc. | 1 | new-holdings |
+| `0000902664-26-004569` | 13F-HR | 11 Capital Partners LP | 16 | normal |
+
+Case tags: bond, new-holdings, normal, notice, option, restatement, split-cusip.
+
+The information table files are named `infotable.xml`, `informationtable.xml`,
+`Form13F_InfoTable.xml`, `60572.xml`, `12West_q32026.xml`, `adar1amend.xml`,
+`F_13F_Capstone_Q32026.xml` and `TAG_13f_2026-Q3-v2.xml`. A reader that looked
+for `infotable.xml` would find 8 of the 14 tables.
+
+## Phase 1 cases still to add
+
+| Case | Status |
 |---|---|
-| A normal 13F-HR with 5 positions | `filings/` |
-| Two rows for one CUSIP (discretion split) | `filings/` |
-| A put and a call | `filings/` |
-| A bond with `PRN` | `filings/` |
-| A restatement amendment | `filings/` |
-| A new-holdings amendment | `filings/` |
-| A 13F-NT | `filings/` |
-| Malformed XML | `malformed/` |
-| Unmapped CUSIP, share classes, split, combination, >200 positions | Phase 1 |
-| One golden copy fixture per shape | Phase 1 |
+| An unmapped CUSIP | Phase 1 |
+| Two share classes of one company | Phase 1 |
+| A 4:1 split across two quarters | Phase 1 |
+| A combination report | Phase 1 |
+| A fund with more than 200 positions | Phase 1 |
+| A pre-2023 filing in thousands | Phase 1 |
+| One golden copy fixture per interpretation shape | `copy/`, Phase 1 |

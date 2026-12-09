@@ -1,0 +1,14 @@
+{
+  "accession": "0002057637-26-000006",
+  "cik": "0002057637",
+  "form": "13F-HR/A",
+  "period": "09-30-2026",
+  "filed": "2026-11-16",
+  "retrievedAt": "2026-12-09T04:49:38Z",
+  "source": "https://www.sec.gov/Archives/edgar/data/2057637/000205763726000006/0002057637-26-000006-index.htm",
+  "cases": [
+    "restatement",
+    "split-cusip"
+  ],
+  "notes": "1386 information table rows. Cover page file: primary_doc.xml. Information table file: TAG_13f_2026-Q3-v2.xml."
+}

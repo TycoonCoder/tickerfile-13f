@@ -1,0 +1,18 @@
+{
+  "filing": {
+    "accession": "0001104659-26-127551",
+    "cik": "0001584304",
+    "name": "1922 Investments GP LLC",
+    "form": "13F-NT",
+    "period": "2026-09-30",
+    "filed": "2026-11-16",
+    "isAmendment": false,
+    "amendmentType": null,
+    "reportType": "13F NOTICE",
+    "otherManagers": [
+      "1922 Investment Co LLC"
+    ],
+    "signatureDate": "2026-11-16"
+  },
+  "positions": []
+}

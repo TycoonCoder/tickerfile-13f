@@ -1,0 +1,18 @@
+{
+  "filing": {
+    "accession": "0001467532-26-000007",
+    "cik": "0001467532",
+    "name": "Invesco Investments (Bermuda) Ltd.",
+    "form": "13F-NT",
+    "period": "2026-09-30",
+    "filed": "2026-11-12",
+    "isAmendment": false,
+    "amendmentType": null,
+    "reportType": "13F NOTICE",
+    "otherManagers": [
+      "Invesco Ltd."
+    ],
+    "signatureDate": "2026-11-12"
+  },
+  "positions": []
+}

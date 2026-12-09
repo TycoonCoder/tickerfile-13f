@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<edgarSubmission xmlns="http://www.sec.gov/edgar/thirteenffiler" xmlns:nms2="http://www.sec.gov/edgar/common" xmlns:nms3="http://www.sec.gov/edgar/statecodes" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <schemaVersion>X0202</schemaVersion>
+  <headerData>
+    <submissionType>13F-HR</submissionType>
+    <filerInfo>
+      <liveTestFlag>LIVE</liveTestFlag>
+      <filer>
+        <credentials>
+          <cik>0002133991</cik>
+          <ccc>XXXXXXXX</ccc>
+        </credentials>
+      </filer>
+      <periodOfReport>09-30-2026</periodOfReport>
+    </filerInfo>
+  </headerData>
+  <formData>
+    <coverPage>
+      <reportCalendarOrQuarter>09-30-2026</reportCalendarOrQuarter>
+      <filingManager>
+        <name>1015 Capital Partners, LLC</name>
+        <address>
+          <nms2:street1>101 TRINLEY STREET</nms2:street1>
+          <nms2:city>POTTSTOWN</nms2:city>
+          <nms2:stateOrCountry>PA</nms2:stateOrCountry>
+          <nms2:zipCode>19465</nms2:zipCode>
+        </address>
+      </filingManager>
+      <reportType>13F HOLDINGS REPORT</reportType>
+      <form13FFileNumber>028-26883</form13FFileNumber>
+      <crdNumber>000328453</crdNumber>
+      <secFileNumber>801-129791</secFileNumber>
+      <provideInfoForInstruction>N</provideInfoForInstruction>
+    </coverPage>
+    <signatureBlock>
+      <name>Kelly Christopher</name>
+      <title>Chief Compliance Officer</title>
+      <phone>913-239-0100</phone>
+      <signature>/s/ Kelly Christopher</signature>
+      <city>Overland Park</city>
+      <stateOrCountry>KS</stateOrCountry>
+      <signatureDate>11-05-2026</signatureDate>
+    </signatureBlock>
+    <summaryPage>
+      <otherIncludedManagersCount>0</otherIncludedManagersCount>
+      <tableEntryTotal>97</tableEntryTotal>
+      <tableValueTotal>118888443</tableValueTotal>
+    </summaryPage>
+  </formData>
+</edgarSubmission>
