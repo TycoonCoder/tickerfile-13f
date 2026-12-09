@@ -102,3 +102,25 @@ python3 scripts/compare_zip.py --zip /tmp/13f/2026q2.zip --period 2026-06-30
 ```
 
 `compare_zip.py` exits 1 when a filer shows a gap, so it can gate a workflow.
+
+## Light deploy
+
+Date: 9 December 2026. Site commit `f8ace2b` for the full deploy, `ff54bda` for
+the light one. Site repo: `TycoonCoder/tickerfile-frontend`.
+
+| Step | Evidence |
+|---|---|
+| Full build and deploy | Worker version `3b3d6c36-0cd0-43ef-9079-77522b0a7eaf` |
+| Cache `.open-next` | 13 MB archive of the build. `worker.js` sha256 `cb45ad8f51b0…` |
+| Change one holdings file | `meta.json` `generatedAt` 05:02:00Z → 05:32:00Z |
+| Light deploy | `worker.js` sha256 unchanged. `CACHE_VERSION` `1796793875466` unchanged. Purged `/holdings` only. Worker version `395666a6-dfa9-4843-9563-984b94004576`. 8 seconds end to end. |
+| The file changed | `/holdings/meta.json` body sha256 `5dba956c…` → `71ba29a0…`. ETag `cfb9c49f…` → `227a6245…`. |
+| The HTML cache did not | `/` was `cf-cache-status: HIT` with ETag `ovzw0odc61c6r` and body sha256 `e427117e…` before and after. `age` rose from 6 s to 59 s. |
+
+The `age` header is the proof of the last line. A new cache namespace makes the
+next request a MISS with `age: 0`, because the key contains the version. Here the
+key stayed the same, so the cached page kept aging across the deploy.
+
+The light deploy must not run `scripts/patch-cdn-cache.js`. That script writes a
+new `CACHE_VERSION` on every run, and a new version makes every cached HTML page
+cold at once.
