@@ -104,6 +104,15 @@ def pick(rows: list[dict]) -> dict | None:
     }
 
 
+def sane_ticker(cusip: str, entry) -> bool:
+    """Is a stored ticker good enough to keep when OpenFIGI has no answer?"""
+    ticker = ticker_of(entry) or ""
+    if not re.fullmatch(r"[A-Z][A-Z0-9.\-]{0,9}", ticker) or ticker == cusip.upper():
+        return False
+    exchange = entry.get("exchange")
+    return not exchange or exchange in US_EXCHANGES
+
+
 def call(cusips: list[str]) -> list[dict]:
     body = json.dumps([{"idType": "ID_CUSIP", "idValue": c} for c in cusips]).encode()
     req = request.Request(API, data=body, method="POST", headers={
@@ -149,13 +158,19 @@ def main(argv: list[str] | None = None) -> int:
                         help="retry CUSIPs that are in the map with no ticker")
     parser.add_argument("--refresh", action="store_true",
                         help="re-map every wanted CUSIP, including ones with a ticker")
+    parser.add_argument("--done", default="",
+                        help="file of CUSIPs already refreshed; a long refresh resumes from it")
     args = parser.parse_args(argv)
 
     path = Path(args.map)
     mapping = load_map(path)
     wanted_rows = wanted(args.db, args.period)
+    done_path = Path(args.done) if args.done else None
+    already: set[str] = set()
+    if done_path and done_path.exists():
+        already = {str(c).upper() for c in json.loads(done_path.read_text(encoding="utf-8"))}
     if args.refresh:
-        pending = wanted_rows
+        pending = [(c, v) for c, v in wanted_rows if c not in already]
     else:
         pending = [(c, v) for c, v in wanted_rows
                    if c not in mapping or (args.retry_null and not ticker_of(mapping[c]))]
@@ -167,6 +182,8 @@ def main(argv: list[str] | None = None) -> int:
 
     started = time.time()
     done = 0
+    kept = 0
+    kept_cusips: list[str] = []
     for start in range(0, len(pending), BATCH):
         if args.minutes and (time.time() - started) / 60 >= args.minutes:
             print("time budget reached", flush=True)
@@ -175,10 +192,22 @@ def main(argv: list[str] | None = None) -> int:
         answer = call([c for c, _ in chunk])
         for (cusip, _value), item in zip(chunk, answer):
             entry = pick(item.get("data") or [])
+            # A refresh must not lose a ticker to an empty answer: keep the old
+            # entry and count it, so a wrong ticker is reported, not hidden.
+            if entry is None and sane_ticker(cusip, mapping.get(cusip.upper())):
+                entry = mapping[cusip.upper()]
+                kept += 1
+                if len(kept_cusips) < 100:
+                    kept_cusips.append(cusip)
             mapping[cusip.upper()] = entry
+            already.add(cusip.upper())
         done += len(chunk)
         if done % 100 == 0 or len(chunk) < BATCH:
             save_map(path, mapping)
+            if done_path:
+                temp = done_path.with_suffix(".tmp")
+                temp.write_text(json.dumps(sorted(already)) + "\n", encoding="utf-8")
+                temp.replace(done_path)
             elapsed = (time.time() - started) / 60
             rate = done / elapsed if elapsed else 0
             print(f"  {done:,}/{len(pending):,}  {rate:.0f} a minute  "
@@ -187,8 +216,15 @@ def main(argv: list[str] | None = None) -> int:
         time.sleep(SECONDS_BETWEEN)
 
     save_map(path, mapping)
+    if done_path:
+        done_path.write_text(json.dumps(sorted(already)) + "\n", encoding="utf-8")
     mapped = sum(1 for c, _ in pending if mapping.get(c))
     print(f"done: {mapped:,} of {len(pending):,} mapped, {len(mapping):,} in the file", flush=True)
+    if kept:
+        print(f"kept {kept:,} old tickers: the refresh had no answer for them", flush=True)
+        print("  " + " ".join(kept_cusips), flush=True)
+    if done_path:
+        print(f"{len(already):,} CUSIPs recorded in {done_path}", flush=True)
     return 0
 
 
