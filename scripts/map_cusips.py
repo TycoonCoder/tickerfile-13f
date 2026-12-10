@@ -22,7 +22,11 @@ import time
 from pathlib import Path
 from urllib import error, request
 
-from scripts.cusip_map import normalize
+if __package__ in (None, ""):
+    # Allow `python3 scripts/map_cusips.py` as well as `python3 -m scripts.map_cusips`.
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+from scripts.cusip_map import normalize, ticker_of
 
 API = "https://api.openfigi.com/v3/mapping"
 USER_AGENT = "TickerFile 13F hello@tickerfile.com"
@@ -36,7 +40,7 @@ US_EXCHANGES = {"UN", "UA", "UB", "UC", "UD", "UF", "UG", "UJ", "UL", "UM",
 # OpenFIGI security types that are a listed company or a listed fund share.
 GOOD_TYPES = {
     "Common Stock", "ADR", "REIT", "ETD", "Equity", "Depositary Receipt",
-    "Open-End Fund", "Closed-End Fund", "ETF", "Mutual Fund", "Preference",
+    "Open-End Fund", "Closed-End Fund", "ETF", "ETP", "Mutual Fund", "Preference",
     "Preferred Stock", "Unit", "Warrant", "Right", "Partnership Shares",
     "Limited Partnership", "Income Deposit Security", "Structured Product",
 }
@@ -59,18 +63,29 @@ def pick(rows: list[dict]) -> dict | None:
     """Choose one listing from the OpenFIGI answer for one CUSIP."""
     best = None
     for row in rows:
-        ticker = (row.get("ticker") or "").strip().upper()
+        # OpenFIGI writes a share class as BRK/B; the site uses BRK.B.
+        ticker = (row.get("ticker") or "").strip().upper().replace("/", ".")
         if not re.fullmatch(r"[A-Z][A-Z0-9.\-]{0,9}", ticker):
             continue
+        # A currency line (IVVGBP) has the same US code as the primary listing
+        # (IVV). The primary listing's description is the plain ticker.
+        description = (row.get("securityDescription") or "").strip().upper().replace("/", ".")
         if row.get("marketSector") not in {"Equity", None}:
+            continue
+        if row.get("exchCode") not in US_EXCHANGES:
             continue
         if row.get("securityType") and row["securityType"] not in GOOD_TYPES:
             continue
         score = 0
         if row.get("exchCode") in US_EXCHANGES:
             score += 4
+            if description == ticker:
+                score += 4
         if row.get("securityType") == "Common Stock":
             score += 2
+        if row.get("figi") and row.get("figi") == row.get("compositeFIGI"):
+            # The composite US listing, not a currency or foreign line of it.
+            score += 3
         if row.get("compositeFIGI") and row.get("shareClassFIGI"):
             score += 1
         if best is None or score > best[0]:
@@ -78,8 +93,9 @@ def pick(rows: list[dict]) -> dict | None:
     if best is None or best[0] < 4:
         return None
     row = best[1]
+    ticker = (row.get("ticker") or "").strip().upper().replace("/", ".")
     return {
-        "ticker": row["ticker"].strip().upper(),
+        "ticker": ticker,
         "name": (row.get("name") or "").strip(),
         "shareClassFigi": row.get("shareClassFIGI"),
         "compositeFigi": row.get("compositeFIGI"),
@@ -129,11 +145,20 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--map", default="cusip-map.json")
     parser.add_argument("--limit", type=int, default=0, help="stop after this many CUSIPs")
     parser.add_argument("--minutes", type=float, default=0, help="stop after this many minutes")
+    parser.add_argument("--retry-null", action="store_true",
+                        help="retry CUSIPs that are in the map with no ticker")
+    parser.add_argument("--refresh", action="store_true",
+                        help="re-map every wanted CUSIP, including ones with a ticker")
     args = parser.parse_args(argv)
 
     path = Path(args.map)
     mapping = load_map(path)
-    pending = [(c, v) for c, v in wanted(args.db, args.period) if c not in mapping]
+    wanted_rows = wanted(args.db, args.period)
+    if args.refresh:
+        pending = wanted_rows
+    else:
+        pending = [(c, v) for c, v in wanted_rows
+                   if c not in mapping or (args.retry_null and not ticker_of(mapping[c]))]
     if args.limit:
         pending = pending[: args.limit]
     print(f"{len(mapping):,} mapped, {len(pending):,} to do", flush=True)
