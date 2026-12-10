@@ -18,6 +18,7 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 from scripts import copy as copy_rules
+from scripts.cusip_map import normalize
 from scripts.normalize import load_splits, status
 from scripts.shard import fnv1a32
 
@@ -144,8 +145,8 @@ def build(conn, map_path: Path, out: Path, *, generated_at: str | None = None,
     deadline = deadline_for(period)
     pstatus = period_status(period, today)
 
-    mapping = {cusip.upper(): entry for cusip, entry
-               in (json.loads(map_path.read_text(encoding="utf-8")) if map_path.exists() else {}).items()}
+    raw = json.loads(map_path.read_text(encoding="utf-8")) if map_path.exists() else {}
+    mapping = normalize(raw)
     securities: dict[str, dict] = {}
     for cusip, entry in mapping.items():
         ticker = (entry or {}).get("ticker")

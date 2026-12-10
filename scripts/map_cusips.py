@@ -22,6 +22,8 @@ import time
 from pathlib import Path
 from urllib import error, request
 
+from scripts.cusip_map import normalize
+
 API = "https://api.openfigi.com/v3/mapping"
 USER_AGENT = "TickerFile 13F hello@tickerfile.com"
 BATCH = 10
@@ -42,14 +44,14 @@ GOOD_TYPES = {
 
 def load_map(path: Path) -> dict:
     if path.exists():
-        return json.loads(path.read_text(encoding="utf-8"))
+        return normalize(json.loads(path.read_text(encoding="utf-8")))
     return {}
 
 
 def save_map(path: Path, data: dict) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     temp = path.with_suffix(".tmp")
-    temp.write_text(json.dumps(data, indent=0, sort_keys=True) + "\n", encoding="utf-8")
+    temp.write_text(json.dumps(normalize(data), indent=0, sort_keys=True) + "\n", encoding="utf-8")
     temp.replace(path)
 
 
@@ -117,7 +119,7 @@ def wanted(db_path: str, period: str) -> list[tuple[str, int]]:
         (period,),
     ).fetchall()
     conn.close()
-    return [(cusip, value) for cusip, value in rows]
+    return [(cusip.upper(), value) for cusip, value in rows]
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -148,7 +150,7 @@ def main(argv: list[str] | None = None) -> int:
         answer = call([c for c, _ in chunk])
         for (cusip, _value), item in zip(chunk, answer):
             entry = pick(item.get("data") or [])
-            mapping[cusip] = entry
+            mapping[cusip.upper()] = entry
         done += len(chunk)
         if done % 100 == 0 or len(chunk) < BATCH:
             save_map(path, mapping)
