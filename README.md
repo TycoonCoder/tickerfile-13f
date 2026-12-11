@@ -46,6 +46,10 @@ and on a manual dispatch. It:
 5. rebuilds `out/holdings` and validates it against the schema and invariants;
 6. commits `out/`, `cusip-map.json` and `seen/last-check.json`.
 
+The site's `deploy-holdings` workflow waits for this run, copies
+`out/holdings` into `public/holdings`, deploys the site and records this data
+commit. It starts at 05:00 UTC.
+
 A filing already in the database is skipped, so a repeated run downloads only
 new filings. The run starts at the earlier of two floors: the day after the
 newest period in the database, and three days before the saved check. That way
@@ -63,7 +67,8 @@ filings, the CUSIP mapping and one build. A warm run takes about 15 minutes.
 Run it by hand from the Actions tab. The dispatch form takes an optional start
 date; leave it empty to use the safe window above.
 
-This repo does not deploy the site. The site copies the tree from `out/holdings`.
+This repo does not deploy the site. The site's `deploy-holdings` workflow
+copies the tree from `out/holdings` and deploys it after this daily run.
 
 ## Design limits
 
@@ -74,9 +79,10 @@ This repo does not deploy the site. The site copies the tree from `out/holdings`
 
 ## Hosted copy
 
-TickerFile hosts the output at https://tickerfile.com/holdings. The site repo copies a pinned data commit and records it in `public/holdings/source.json`.
-
-To publish a new tree, copy `out/holdings/` over the site's `public/holdings/`, then run the site's normal deploy.
+TickerFile hosts the output at https://tickerfile.com/holdings. The site's
+`deploy-holdings` workflow copies the latest `out/holdings` into
+`public/holdings`, records the data commit in `public/holdings/source.json`,
+and deploys it. No manual copy is needed.
 
 ## Licenses
 
