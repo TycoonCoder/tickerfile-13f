@@ -17,19 +17,19 @@ The pipeline. Plan section 12.1 fixes the file names.
 | `copy.py` | done: what-changed bullets and interpretation | 8 |
 | `quality.py` | done: schema and invariants before publish | 13.1 |
 | `state.py` | done: last successful check | 6.3 |
-| `tests/` | 93 tests. Grows with each phase. | 12.4 |
+| `tests/` | 95 tests. Grows with each phase. | 12.4 |
 
 ## Run a daily update by hand
 
 ```bash
 # First time only: 12 quarterly data sets, then the database.
 python3 scripts/bootstrap.py --recent 12 --workdir /tmp/13f
-python3 scripts/pipeline.py --zips /tmp/13f --db /tmp/13f/13f.sqlite \
-  --out out/holdings --map cusip-map.json
+python3 scripts/pipeline.py --zips /tmp/13f --db /tmp/13f/13f.sqlite --skip-build
 
 # Every run: new filings, new tickers, rebuilt tree.
 python3 scripts/poll.py --db /tmp/13f/13f.sqlite --summary /tmp/poll.json
-python3 scripts/map_cusips.py --db /tmp/13f/13f.sqlite --period 2026-09-30 --minutes 25
+LATEST=$(python3 -c "import json;print(json.load(open('/tmp/poll.json'))['latest'])")
+python3 scripts/map_cusips.py --db /tmp/13f/13f.sqlite --period "$LATEST" --minutes 25
 python3 scripts/build_outputs.py --db /tmp/13f/13f.sqlite --out out/holdings \
   --map cusip-map.json --last-check "$(date -u +%FT%TZ)"
 python3 -m scripts.quality out/holdings

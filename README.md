@@ -46,14 +46,22 @@ and on a manual dispatch. It:
 5. rebuilds `out/holdings` and validates it against the schema and invariants;
 6. commits `out/`, `cusip-map.json` and `seen/last-check.json`.
 
-A filing already in the database is skipped, so a second run costs one index
-request. `seen/last-check.json` moves forward only after a valid build, and the
-next run starts three days before it to catch a late index row.
+A filing already in the database is skipped, so a repeated run downloads only
+new filings. The run starts at the earlier of two floors: the day after the
+newest period in the database, and three days before the saved check. That way
+a lost cache or an interrupted first catch-up never skips a filing. The cost is
+index rows, not downloads.
 
-The run needs about 2 GB of cache and 4 GB of runner disk. No secret is needed.
+If any filing fails to download or parse, `poll.py` exits 1. The job stops
+before the build, does not commit, and does not move the saved check. The next
+run retries the same window.
 
-Run it by hand from the Actions tab. The dispatch form takes a start date and a
-limit on the number of new filings, which is useful for a test run.
+The run needs about 2 GB of cache and 5 GB of runner disk. No secret is needed.
+A cold run takes about two hours: 12 data sets, roughly 12,000 first-time
+filings, the CUSIP mapping and one build. A warm run takes about 15 minutes.
+
+Run it by hand from the Actions tab. The dispatch form takes an optional start
+date; leave it empty to use the safe window above.
 
 This repo does not deploy the site. The site copies the tree from `out/holdings`.
 

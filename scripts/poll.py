@@ -122,13 +122,10 @@ def index_rows(body: bytes, since: str) -> list[dict]:
     return rows
 
 
-def full_index(year: int, quarter: int, since: str, getter=fetch.get) -> list[dict]:
-    """The filing rows from one quarter's full index, or an empty list."""
+def get_index(year: int, quarter: int, getter=fetch.get) -> tuple[bytes, int]:
+    """The body and status of one quarter's full index."""
     url = FULL_INDEX.format(year=year, quarter=quarter)
-    body, status = getter(url, allow_404=True)
-    if status != 200 or not body:
-        return []
-    return index_rows(body, since)
+    return getter(url, allow_404=True)
 
 
 def latest_periods(conn, count: int = DETAIL_PERIODS) -> list[str]:
@@ -151,10 +148,15 @@ def db_start(conn) -> str:
 def resolve_since(conn, explicit: str | None, state_path: str | Path) -> str:
     """Where to start.
 
-    An explicit date wins. Otherwise the saved check time is used, but only
-    when the database has caught up to the quarter that check belongs to. A
-    cold cache with an old database starts from the day after the newest
-    period, not from a check date it cannot support.
+    An explicit date wins. Otherwise the earlier of two safe floors:
+
+      * the day after the newest period in the database, so a cold cache never
+        skips the filings that followed the quarter it holds;
+      * three days before the saved check, so a failed run is retried.
+
+    Taking the earlier one costs only index rows: an accession already in the
+    database is skipped before any download. That is the price of never
+    skipping a filing after an interrupted catch-up.
     """
     if explicit:
         return explicit
@@ -163,14 +165,10 @@ def resolve_since(conn, explicit: str | None, state_path: str | Path) -> str:
     if not saved:
         return start
     try:
-        covered = quarter_end(date.fromisoformat(saved)).isoformat()
         candidate = state.overlaps(saved)
     except ValueError:
         return start
-    newest = conn.execute("SELECT max(period) FROM stock_period").fetchone()[0]
-    if newest and newest >= covered:
-        return candidate
-    return start
+    return min(start, candidate)
 
 
 def refresh_effective(conn, cik: str, period: str) -> set[str]:
@@ -232,9 +230,17 @@ def run(conn, *, since: str, until: str, limit: int = 0, getter=fetch.get,
     written_periods: set[str] = set()
 
     for year, quarter in quarters_between(date.fromisoformat(since), date.fromisoformat(until)):
-        rows = full_index(year, quarter, since, getter)
+        body, status = get_index(year, quarter, getter)
+        rows = index_rows(body, since) if status == 200 and body else []
+        # A quarter with no filings yet is normal on its first day. A large
+        # index that yields no 13F rows is a format change, and a silent zero
+        # would look like "no new filings" every day. Fail instead.
+        if status == 200 and body and not rows and len(body) > 1_000_000:
+            raise SystemExit(f"{year} QTR{quarter}: the index has no 13F rows; format changed?")
         stats["index_rows"] += len(rows)
         log(f"index {year} QTR{quarter}: {len(rows):,} filings since {since}")
+        if limit and stats["new"] >= limit:
+            break
         for row in rows:
             if row["accession"] in known:
                 stats["known"] += 1
@@ -328,6 +334,12 @@ def main(argv: list[str] | None = None) -> int:
         target = Path(args.summary)
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(json.dumps(result, indent=1) + "\n", encoding="utf-8")
+    if result["failed"]:
+        # A missing filing makes the quarter's totals wrong. The caller must
+        # not build, publish or move the saved check forward. The next run
+        # starts at the same floor and retries the same accessions.
+        print(f"{len(result['failed'])} filing(s) failed; the tree was not built", file=sys.stderr)
+        return 1
     return 0
 
 

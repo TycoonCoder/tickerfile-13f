@@ -19,10 +19,6 @@ on:
         description: "Start date (YYYY-MM-DD). Empty uses the saved check."
         required: false
         default: ""
-      limit:
-        description: "Stop after this many new filings (0 = all)."
-        required: false
-        default: "0"
 
 concurrency:
   group: daily
@@ -66,17 +62,17 @@ jobs:
             exit 0
           fi
           python scripts/bootstrap.py --recent 12 --workdir tmp/13f
-          python scripts/pipeline.py --zips tmp/13f --db "$DB" --out out/holdings \
-            --map cusip-map.json --commit "$GITHUB_SHA"
+          # Ingest only. The poll below maps new CUSIPs and builds the tree once.
+          python scripts/pipeline.py --zips tmp/13f --db "$DB" --skip-build
 
       - name: Poll EDGAR
+        # A failed filing makes the quarter's totals wrong, so poll.py exits 1
+        # and the steps below do not run: no build, no commit, no moved check.
         env:
           SINCE: ${{ github.event.inputs.since || '' }}
-          LIMIT: ${{ github.event.inputs.limit || '0' }}
         run: |
           set -euo pipefail
-          args=(--db "$DB" --state seen/last-check.json --summary tmp/13f/poll.json
-                --limit "$LIMIT")
+          args=(--db "$DB" --state seen/last-check.json --summary tmp/13f/poll.json)
           if [ -n "$SINCE" ]; then args+=(--since "$SINCE"); fi
           python scripts/poll.py "${args[@]}"
 
@@ -111,7 +107,8 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add out cusip-map.json seen
+          # -A so a file the builder removed (an old shard) is removed here too.
+          git add -A out cusip-map.json seen
           if git diff --cached --quiet; then
             echo "nothing to commit"
             exit 0

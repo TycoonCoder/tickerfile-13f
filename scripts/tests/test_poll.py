@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from scripts import normalize, poll, state  # noqa: E402
+from scripts import fetch, normalize, poll, state  # noqa: E402
 from scripts.bootstrap import recent_quarter_ends, window_for  # noqa: E402
 
 
@@ -162,14 +162,27 @@ class DbTest(unittest.TestCase):
             ("2026-06-30",)).fetchall()
         self.assertEqual(rows, [("A",), ("B",)])
 
-    def test_since_uses_the_saved_check_when_the_database_covers_it(self):
+    def test_since_is_the_newest_period_when_the_check_is_later(self):
+        # The database has Q3. A saved check in December must not hide the
+        # Q3 filings that were never imported: start the day after Q3.
         path = Path(self.folder.name) / "last-check.json"
         self.conn.execute(
             "INSERT INTO stock_period VALUES (?,?,?,?,?,?)",
             ("2026-09-30", "75734B100", "REDDIT INC", 10, 100, 1000))
         self.conn.commit()
         state.write_last_check({"lastCheck": "2026-12-10"}, path)
-        self.assertEqual(poll.resolve_since(self.conn, None, path), "2026-12-07")
+        self.assertEqual(poll.resolve_since(self.conn, None, path), "2026-10-01")
+
+    def test_since_is_the_saved_check_when_it_is_older(self):
+        # A failed run left the check behind the database. The overlap date is
+        # earlier, so the retry starts there.
+        path = Path(self.folder.name) / "last-check.json"
+        self.conn.execute(
+            "INSERT INTO stock_period VALUES (?,?,?,?,?,?)",
+            ("2026-09-30", "75734B100", "REDDIT INC", 10, 100, 1000))
+        self.conn.commit()
+        state.write_last_check({"lastCheck": "2026-09-25"}, path)
+        self.assertEqual(poll.resolve_since(self.conn, None, path), "2026-09-22")
 
     def test_since_falls_back_to_the_database_when_the_cache_is_cold(self):
         path = Path(self.folder.name) / "last-check.json"
@@ -181,6 +194,25 @@ class DbTest(unittest.TestCase):
     def test_explicit_since_wins(self):
         self.assertEqual(poll.resolve_since(self.conn, "2026-01-05", "seen/none.json"),
                          "2026-01-05")
+
+    def test_a_failed_filing_is_recorded_and_not_written(self):
+        from unittest.mock import patch
+        body = (index_line("13F-HR", "BROKEN FUND", "107136", "2026-11-16",
+                           "edgar/data/107136/0001214659-26-014210.txt") + "\n")
+
+        def getter(url, allow_404=False):
+            return body.encode("latin-1"), 200
+
+        with patch("scripts.poll.fetch.fetch_filing",
+                   side_effect=fetch.FetchFailed("boom")):
+            result = poll.run(self.conn, since="2026-11-16", until="2026-11-17",
+                              getter=getter, log=lambda *_: None)
+
+        self.assertEqual(result["new"], 0)
+        self.assertEqual(len(result["failed"]), 1)
+        self.assertEqual(result["failed"][0]["accession"], "0001214659-26-014210")
+        self.assertEqual(
+            self.conn.execute("SELECT count(*) FROM filings").fetchone()[0], 0)
 
 
 class StateTest(unittest.TestCase):

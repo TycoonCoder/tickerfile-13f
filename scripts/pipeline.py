@@ -57,14 +57,23 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Build the public holdings tree.")
     parser.add_argument("--zips", default="/tmp/13f", help="folder of period ZIPs")
     parser.add_argument("--db", default="/tmp/13f/13f.sqlite")
-    parser.add_argument("--out", required=True, help="output folder, e.g. out/holdings")
+    parser.add_argument("--out", help="output folder, e.g. out/holdings; required unless --skip-build")
     parser.add_argument("--map", default="cusip-map.json")
     parser.add_argument("--commit", default="0000000")
     parser.add_argument("--skip-ingest", action="store_true")
+    parser.add_argument("--skip-build", action="store_true",
+                        help="ingest only; the daily poll builds the tree after mapping")
     args = parser.parse_args(argv)
 
     if not args.skip_ingest:
-        ingest_all(Path(args.db), Path(args.zips))
+        periods = ingest_all(Path(args.db), Path(args.zips))
+    else:
+        periods = []
+    if args.skip_build:
+        print(json.dumps({"periods": periods, "built": False}, indent=1))
+        return 0
+    if not args.out:
+        parser.error("--out is required unless --skip-build")
 
     conn = normalize.connect(args.db)
     result = build_outputs.build(

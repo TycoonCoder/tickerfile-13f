@@ -26,9 +26,10 @@ USER_AGENT = f"{PROJECT} {CONTACT}"
 
 ARCHIVE = "https://www.sec.gov/Archives/edgar/data"
 
-# 5 requests a second. The SEC limit is 10; the pipeline has no reason to go
-# near it, and a gentler pace keeps a long backfill from being throttled.
-MIN_INTERVAL = 0.2
+# 8 requests a second. The SEC limit is 10, so this stays under it with
+# headroom, and the first catch-up (about 35,000 requests) finishes in about
+# 75 minutes instead of two hours.
+MIN_INTERVAL = 0.125
 
 # A cover page is a few KB. The largest information tables are a few MB, and a
 # document past this size is not a 13F table. The cap keeps one bad index entry
