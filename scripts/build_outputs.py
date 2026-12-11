@@ -11,16 +11,22 @@ reads.
 
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
 import re
+import sys
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
-from scripts import copy as copy_rules
-from scripts.cusip_map import normalize
-from scripts.normalize import load_splits, status
-from scripts.shard import fnv1a32
+if __package__ in (None, ""):
+    # Allow `python3 scripts/build_outputs.py` as well as `python3 -m scripts.build_outputs`.
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+from scripts import copy as copy_rules  # noqa: E402
+from scripts.cusip_map import normalize  # noqa: E402
+from scripts.normalize import connect, load_splits, status  # noqa: E402
+from scripts.shard import fnv1a32  # noqa: E402
 
 SHARDS = 512
 HOLDER_TOP = 50
@@ -223,6 +229,10 @@ def build(conn, map_path: Path, out: Path, *, generated_at: str | None = None,
     # read at about 20 KB instead of one 7 MB file.
     page_shards: dict[str, dict] = {}
     for row in stocks_index[:HOLDERS_PAGES]:
+        # A page needs at least five holders: the site does not index a page
+        # below that, and early in a new quarter a stock can have one or two.
+        if row["holders"] < 5:
+            continue
         ticker = row["ticker"]
         name = f"stocks/pages-{fnv1a32(ticker) % SHARDS:03d}.json"
         page_shards.setdefault(name, {})[ticker] = full_entries[ticker]
@@ -594,3 +604,29 @@ def _tree_digest(out: Path) -> str:
         digest.update(str(path.relative_to(out)).encode())
         digest.update(path.read_bytes())
     return digest.hexdigest()
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Write the holdings tree from the database.")
+    parser.add_argument("--db", required=True)
+    parser.add_argument("--out", required=True, help="output folder, e.g. out/holdings")
+    parser.add_argument("--map", default="cusip-map.json")
+    parser.add_argument("--commit", default="0000000")
+    parser.add_argument("--repo", default="TycoonCoder/tickerfile-13f")
+    parser.add_argument("--last-check", default=None)
+    parser.add_argument("--today", default=None, help="YYYY-MM-DD, for a reproducible rebuild")
+    args = parser.parse_args(argv)
+
+    if not Path(args.db).exists():
+        raise SystemExit(f"no database at {args.db}: run the ZIP backfill and the poll first")
+    conn = connect(args.db)
+    result = build(
+        conn, Path(args.map), Path(args.out), source_commit=args.commit,
+        repo=args.repo, last_check=args.last_check, today=args.today)
+    conn.close()
+    print(json.dumps(result, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -2,7 +2,7 @@
 
 Open pipeline that turns SEC Form 13F filings into static JSON for TickerFile.
 
-Status: Phase 0 (proof). The output schema, the fixtures, the parser, the streaming ZIP import and the shard function exist and are tested. The pipeline stages that build the output tree are skeletons. The spec is [docs/13F_HOLDINGS_PLAN.md](docs/13F_HOLDINGS_PLAN.md). The Phase 0 numbers are in [docs/phase0-report.md](docs/phase0-report.md).
+The pipeline builds the tree from the SEC quarterly data sets, then keeps it current with a daily EDGAR poll. The spec is [docs/13F_HOLDINGS_PLAN.md](docs/13F_HOLDINGS_PLAN.md). The Phase 0 numbers are in [docs/phase0-report.md](docs/phase0-report.md).
 
 ## Layout
 
@@ -12,7 +12,7 @@ schema/examples/       one specimen per schema, validated by a test
 fixtures/              hand-checked filings, golden output, malformed input
 docs/methodology.md    the rules the pipeline follows
 scripts/               the pipeline (see scripts/README.md for status)
-.github/workflows/     tests on push. Nothing else runs yet.
+.github/workflows/     tests on push, and the daily EDGAR poll
 ```
 
 ## Run the tests
@@ -24,14 +24,38 @@ python3 -m venv .venv
 node --test scripts/tests/shard.test.ts
 ```
 
-## What it will do
+## What it does
 
-- Download the SEC 13F quarterly data sets and backfill 12 quarters (Dec 2023 to Sep 2026).
-- Poll EDGAR for new filings every 10 minutes on weekdays.
-- Rebuild a SQLite database in CI once a day. SQLite stays in CI. It is not served.
-- Publish the static JSON in `out/`, on the `data` branch. The site copies it into `public/holdings/`.
-- Write "what changed" bullets and one short interpretation from a fixed rule table. No LLM, no guessing.
-- Deploy the site automatically: a light asset deploy every hour, a full deploy every day.
+- Downloads the SEC 13F quarterly data sets and backfills 12 quarters.
+- Polls EDGAR once a day for new and amended filings (`daily.yml`).
+- Rebuilds a SQLite database in CI. SQLite stays in CI. It is not served.
+- Publishes the static JSON in `out/`. The site copies it into `public/holdings/`.
+- Writes "what changed" bullets and one short interpretation from a fixed rule table. No LLM, no guessing.
+
+## Daily update
+
+[`.github/workflows/daily.yml`](.github/workflows/daily.yml) runs at 04:10 UTC,
+and on a manual dispatch. It:
+
+1. restores the database from the Actions cache; a cold cache downloads the 12
+   newest quarterly data sets (about 1.2 GB) and builds the database from them;
+2. reads EDGAR's full index for every quarter since the last check;
+3. fetches each new 13F filing, applies the amendment chain, and re-aggregates
+   the period;
+4. maps new CUSIPs to tickers with OpenFIGI;
+5. rebuilds `out/holdings` and validates it against the schema and invariants;
+6. commits `out/`, `cusip-map.json` and `seen/last-check.json`.
+
+A filing already in the database is skipped, so a second run costs one index
+request. `seen/last-check.json` moves forward only after a valid build, and the
+next run starts three days before it to catch a late index row.
+
+The run needs about 2 GB of cache and 4 GB of runner disk. No secret is needed.
+
+Run it by hand from the Actions tab. The dispatch form takes a start date and a
+limit on the number of new filings, which is useful for a test run.
+
+This repo does not deploy the site. The site copies the tree from `out/holdings`.
 
 ## Design limits
 
@@ -42,7 +66,9 @@ node --test scripts/tests/shard.test.ts
 
 ## Hosted copy
 
-TickerFile will host the output at https://tickerfile.com/holdings. The site repo copies a pinned data commit and records it in `public/holdings/source.json`.
+TickerFile hosts the output at https://tickerfile.com/holdings. The site repo copies a pinned data commit and records it in `public/holdings/source.json`.
+
+To publish a new tree, copy `out/holdings/` over the site's `public/holdings/`, then run the site's normal deploy.
 
 ## Licenses
 

@@ -24,6 +24,7 @@ import os
 import re
 import sys
 import zipfile
+from datetime import date, timedelta
 from pathlib import Path
 from urllib import error, request
 
@@ -108,32 +109,107 @@ def iter_rows(zip_path: str | Path, table: str):
                 yield row
 
 
+class NotPublished(Exception):
+    """The SEC has not posted this window yet. The caller may skip it."""
+
+
 def download_quarter(window: str, dest: str | Path) -> Path:
     """Download one data set ZIP and return its path. Skips a file already there."""
     target = Path(dest)
     if target.exists() and target.stat().st_size > 0:
         return target
     target.parent.mkdir(parents=True, exist_ok=True)
+    partial = target.with_suffix(target.suffix + ".part")
     last_error = None
+    missing = True
     for prefix in DATASET_PREFIXES:
         url = f"{prefix}/{window}_form13f.zip"
         req = request.Request(url, headers={"User-Agent": USER_AGENT})
         try:
             with request.urlopen(req, timeout=300) as response:
-                with target.open("wb") as handle:
+                with partial.open("wb") as handle:
                     while True:
                         chunk = response.read(1 << 20)
                         if not chunk:
                             break
                         handle.write(chunk)
+            partial.replace(target)
             return target
         except error.HTTPError as exc:
             last_error = f"{exc.code} for {url}"
+            if exc.code not in {403, 404}:
+                missing = False
             continue
         except error.URLError as exc:
+            missing = False
             last_error = f"{exc.reason} for {url}"
             continue
+    partial.unlink(missing_ok=True)
+    if missing:
+        raise NotPublished(window)
     raise RuntimeError(f"could not download {window}: {last_error}")
+
+
+def window_for(period: str) -> str:
+    """The data set window name for a period, e.g. 2026-06-30 -> 01jun2026-31aug2026.
+
+    A window runs from the first day of the period's month to the last day two
+    months later. A 31 December period is covered by 01dec-28feb (or 29feb).
+    """
+    year, month, _ = (int(part) for part in period.split("-"))
+    names = ("jan", "feb", "mar", "apr", "may", "jun",
+             "jul", "aug", "sep", "oct", "nov", "dec")
+    # Zero-based month of the first day after the window: three months on.
+    end_index = month - 1 + 3
+    end_year = year + end_index // 12
+    end_month = end_index % 12 + 1
+    end = date(end_year, end_month, 1) - timedelta(days=1)
+    return f"01{names[month - 1]}{year}-{end.day:02d}{names[end.month - 1]}{end.year}"
+
+
+QUARTER_ENDS = ((12, 31), (9, 30), (6, 30), (3, 31))
+
+
+def recent_quarter_ends(today: date, count: int) -> list[date]:
+    """The most recent quarter ends before today, newest first."""
+    out = []
+    year = today.year
+    while len(out) < count:
+        for month, last in QUARTER_ENDS:
+            day = date(year, month, last)
+            if day < today:
+                out.append(day)
+        year -= 1
+    return out[:count]
+
+
+def download_recent(count: int, workdir: str | Path, *,
+                    today: date | None = None, log=print) -> list[str]:
+    """Download the newest published windows, named by period, newest first.
+
+    The newest window can be weeks behind the calendar: the SEC posts a window
+    after the quarter's filing deadline, so one or two of the newest periods
+    are usually not there yet. Those are skipped, not guessed.
+    """
+    work = Path(workdir)
+    work.mkdir(parents=True, exist_ok=True)
+    today = today or date.today()
+    kept: list[str] = []
+    for period_day in recent_quarter_ends(today, count + 2):
+        if len(kept) == count:
+            break
+        period = period_day.isoformat()
+        target = work / f"{period}.zip"
+        try:
+            download_quarter(window_for(period), target)
+        except NotPublished:
+            log(f"{period}: window not published yet, skip")
+            continue
+        kept.append(period)
+        log(f"{period}: {target.stat().st_size / 1_000_000:.0f} MB")
+    if not kept:
+        raise SystemExit("no data set ZIPs downloaded")
+    return kept
 
 
 def _empty_totals() -> dict:
@@ -285,11 +361,22 @@ def import_period(zip_path: str | Path, period: str) -> dict:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Import one 13F data set window.")
-    parser.add_argument("--zip", required=True, help="path to the data set ZIP")
-    parser.add_argument("--period", required=True, help="YYYY-MM-DD")
+    parser.add_argument("--zip", help="path to the data set ZIP")
+    parser.add_argument("--period", help="YYYY-MM-DD")
+    parser.add_argument("--recent", type=int, default=0,
+                        help="download the newest published windows instead of importing one")
+    parser.add_argument("--workdir", default="/tmp/13f",
+                        help="where --recent keeps the ZIPs")
     parser.add_argument("--out", help="write the per-filer summary as JSON")
     parser.add_argument("--top", type=int, default=10, help="how many funds to print")
     args = parser.parse_args(argv)
+
+    if args.recent:
+        periods = download_recent(args.recent, args.workdir)
+        print(json.dumps({"periods": periods}, indent=1))
+        return 0
+    if not args.zip or not args.period:
+        parser.error("--zip and --period are required without --recent")
 
     result = import_period(args.zip, args.period)
 

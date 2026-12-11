@@ -9,9 +9,14 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 from pathlib import Path
 
-from scripts import build_outputs, normalize
+if __package__ in (None, ""):
+    # Allow `python3 scripts/pipeline.py` as well as `python3 -m scripts.pipeline`.
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+from scripts import build_outputs, normalize  # noqa: E402
 
 DETAIL_PERIODS = 2
 
