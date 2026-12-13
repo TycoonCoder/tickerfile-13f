@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import json
 import os
+import random
 import time
 from urllib import error, request
 
@@ -55,8 +56,12 @@ def _pace() -> None:
     _last_request = time.monotonic()
 
 
-def get(url: str, *, tries: int = 4, allow_404: bool = False) -> tuple[bytes, int]:
-    """GET a URL with the project User-Agent. Returns (body, status)."""
+def get(url: str, *, tries: int = 6, allow_404: bool = False) -> tuple[bytes, int]:
+    """GET a URL with the project User-Agent. Returns (body, status).
+
+    EDGAR answers 502/504 under load. Six tries with a capped, jittered backoff
+    ride out a slow minute without failing a filing for the day.
+    """
     for attempt in range(tries):
         _pace()
         req = request.Request(
@@ -80,14 +85,14 @@ def get(url: str, *, tries: int = 4, allow_404: bool = False) -> tuple[bytes, in
             if exc.code in {403, 404} and allow_404:
                 return body, exc.code
             if exc.code in {429, 500, 502, 503, 504} and attempt + 1 < tries:
-                time.sleep(2 ** attempt * 2)
+                time.sleep(min(2 ** attempt * 2, 30) + random.uniform(0, 1))
                 continue
             if exc.code in {403, 404}:
                 raise NotPublished(f"{exc.code} for {url}") from exc
             raise FetchFailed(f"{exc.code} for {url}") from exc
         except error.URLError as exc:
             if attempt + 1 < tries:
-                time.sleep(2 ** attempt)
+                time.sleep(min(2 ** attempt * 2, 30) + random.uniform(0, 1))
                 continue
             raise FetchFailed(f"network error for {url}: {exc.reason}") from exc
     raise FetchFailed(f"gave up on {url}")

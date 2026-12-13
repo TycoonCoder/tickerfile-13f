@@ -66,15 +66,32 @@ jobs:
           python scripts/pipeline.py --zips tmp/13f --db "$DB" --skip-build
 
       - name: Poll EDGAR
-        # A failed filing makes the quarter's totals wrong, so poll.py exits 1
-        # and the steps below do not run: no build, no commit, no moved check.
+        # One bad filing must not stop the daily update. --allow-partial keeps
+        # the run alive, the failures land in seen/quarantine.json, and the
+        # saved check stays put so the next run retries them.
         env:
           SINCE: ${{ github.event.inputs.since || '' }}
         run: |
           set -euo pipefail
-          args=(--db "$DB" --state seen/last-check.json --summary tmp/13f/poll.json)
+          args=(--db "$DB" --state seen/last-check.json --summary tmp/13f/poll.json --allow-partial)
           if [ -n "$SINCE" ]; then args+=(--since "$SINCE"); fi
           python scripts/poll.py "${args[@]}"
+
+      - name: Record failed filings
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          summary = json.loads(Path("tmp/13f/poll.json").read_text(encoding="utf-8"))
+          failed = summary.get("failed", [])
+          target = Path("seen/quarantine.json")
+          if failed:
+              target.write_text(json.dumps({"failed": failed}, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+              print(f"{len(failed)} filing(s) quarantined in {target}")
+          elif target.exists():
+              target.unlink()
+              print("quarantine cleared")
+          PY
 
       - name: Map new CUSIPs
         run: |
@@ -97,7 +114,14 @@ jobs:
         run: python -m scripts.quality out/holdings
 
       - name: Record the check
+        # Only a run with no failed filing may move the check forward. A
+        # partial run leaves it in place so the next run retries the gap.
         run: |
+          FAILED=$(python -c "import json;print(len(json.load(open('tmp/13f/poll.json'))['failed']))")
+          if [ "$FAILED" -gt 0 ]; then
+            echo "::warning::$FAILED filing(s) failed; the check stays at its old date."
+            exit 0
+          fi
           NEW=$(python -c "import json;print(json.load(open('tmp/13f/poll.json'))['new'])")
           python scripts/state.py --path seen/last-check.json \
             --date "$(date -u +%F)" --accessions "$NEW"

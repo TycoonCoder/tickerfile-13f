@@ -44,7 +44,21 @@ _WHITESPACE = re.compile(r"\s+")
 # The 13F cover page schema uses MM-DD-YYYY. The output uses ISO 8601, so every
 # date is converted here and a caller never sees the filing's format.
 _ISO_DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
-_US_DATE = re.compile(r"^(\d{2})-(\d{2})-(\d{4})$")
+# Filers write the month and day with one or two digits ("11-2-2026"). The SEC
+# schema shows two, but it does not enforce it, so accept both here.
+_US_DATE = re.compile(r"^(\d{1,2})-(\d{1,2})-(\d{4})$")
+
+# Some filing agents leave a space at the end of a namespace URI, which lxml
+# rejects as "not a valid URI". The document is otherwise well formed, so a
+# retry trims the space instead of throwing the filing away.
+_XMLNS = re.compile(rb'(xmlns(?::[A-Za-z_][\w.-]*)?\s*=\s*)(["\'])([^"\']*)(\2)')
+
+
+def _trim_namespace_uris(xml: bytes) -> bytes:
+    def trim(match: re.Match) -> bytes:
+        return match.group(1) + match.group(2) + match.group(3).strip() + match.group(2)
+
+    return _XMLNS.sub(trim, xml)
 
 
 def _root(xml: bytes) -> etree._Element:
@@ -54,6 +68,13 @@ def _root(xml: bytes) -> etree._Element:
     try:
         return etree.fromstring(xml, parser)
     except etree.XMLSyntaxError as exc:
+        if "is not a valid URI" in str(exc):
+            repaired = _trim_namespace_uris(xml)
+            if repaired != xml:
+                try:
+                    return etree.fromstring(repaired, parser)
+                except etree.XMLSyntaxError:
+                    pass
         raise ParseError(f"not well-formed XML: {exc}") from exc
 
 
@@ -111,7 +132,7 @@ def _date(text: str | None, field: str, *, required: bool = True) -> str | None:
     match = _US_DATE.match(text)
     if match:
         month, day, year = match.groups()
-        return f"{year}-{month}-{day}"
+        return f"{year}-{int(month):02d}-{int(day):02d}"
     raise ParseError(f"{field} is not a date: {text!r}")
 
 
@@ -282,15 +303,13 @@ def parse_information_table(xml: bytes) -> list[dict]:
         raise ParseError(f"not an information table: root is {_localname(root)!r}")
 
     rows = []
+    placeholders = 0
     for row in _children(root, "infoTable"):
         cusip = _child_text(row, "cusip")
         if cusip is None:
             raise ParseError("information table row has no cusip")
 
         issuer = _child_text(row, "nameOfIssuer")
-        if issuer is None:
-            raise ParseError(f"row {cusip} has no nameOfIssuer")
-
         amount = _child(row, "shrsOrPrnAmt")
         if amount is None:
             raise ParseError(f"row {cusip} has no shrsOrPrnAmt")
@@ -303,6 +322,16 @@ def parse_information_table(xml: bytes) -> list[dict]:
         value = _integer(_child_text(row, "value"), f"row {cusip} value")
         if value < 0 or shares < 0:
             raise ParseError(f"row {cusip} has a negative value or share count")
+
+        # Some filers emit one empty row (zero CUSIP, no name, zero value and
+        # shares) when the fund held nothing. It is not a holding, so skip it.
+        # A table made only of these rows is an empty table, not an error.
+        if cusip == "000000000" and issuer is None and value == 0 and shares == 0:
+            placeholders += 1
+            continue
+
+        if issuer is None:
+            raise ParseError(f"row {cusip} has no nameOfIssuer")
 
         put_call = _child_text(row, "putCall")
         if put_call is not None:
@@ -324,7 +353,7 @@ def parse_information_table(xml: bytes) -> list[dict]:
             }
         )
 
-    if not rows:
+    if not rows and not placeholders:
         raise ParseError("information table has no rows")
 
     return rows

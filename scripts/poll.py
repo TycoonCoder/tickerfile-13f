@@ -319,6 +319,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--state", default=state.DEFAULT_PATH)
     parser.add_argument("--limit", type=int, default=0, help="stop after this many new filings")
     parser.add_argument("--summary", help="write the run result as JSON")
+    parser.add_argument(
+        "--allow-partial",
+        action="store_true",
+        help="exit 0 when some filings failed; the caller builds from the rest",
+    )
     args = parser.parse_args(argv)
 
     path = Path(args.db)
@@ -335,11 +340,15 @@ def main(argv: list[str] | None = None) -> int:
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(json.dumps(result, indent=1) + "\n", encoding="utf-8")
     if result["failed"]:
-        # A missing filing makes the quarter's totals wrong. The caller must
-        # not build, publish or move the saved check forward. The next run
-        # starts at the same floor and retries the same accessions.
-        print(f"{len(result['failed'])} filing(s) failed; the tree was not built", file=sys.stderr)
-        return 1
+        # A missing filing makes the quarter's totals wrong, so the default is
+        # still to stop. The daily job passes --allow-partial: it builds from
+        # the filings that parsed, writes the failures to seen/quarantine.json,
+        # and keeps the saved check in place so the next run retries them.
+        print(f"{len(result['failed'])} filing(s) failed", file=sys.stderr)
+        if not args.allow_partial:
+            print("the tree was not built", file=sys.stderr)
+            return 1
+        print("building from the filings that parsed", file=sys.stderr)
     return 0
 
 

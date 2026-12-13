@@ -215,6 +215,42 @@ class DbTest(unittest.TestCase):
             self.conn.execute("SELECT count(*) FROM filings").fetchone()[0], 0)
 
 
+class AllowPartialTest(unittest.TestCase):
+    """One bad filing must not stop the daily tree."""
+
+    def setUp(self):
+        self.folder = tempfile.TemporaryDirectory()
+        self.db = Path(self.folder.name) / "13f.sqlite"
+        conn = normalize.open_db(self.db)
+        conn.execute(
+            "INSERT INTO stock_period VALUES (?,?,?,?,?,?)",
+            ("2026-09-30", "75734B100", "REDDIT INC", 10, 100, 1000))
+        conn.commit()
+        conn.close()
+        self.summary = Path(self.folder.name) / "poll.json"
+        self.failed = {
+            "new": 0,
+            "failed": [{"accession": "A", "cik": "1", "error": "boom"}],
+            "latest": "2026-09-30",
+        }
+
+    def tearDown(self):
+        self.folder.cleanup()
+
+    def _main(self, *extra):
+        from unittest.mock import patch
+        argv = ["--db", str(self.db), "--summary", str(self.summary), *extra]
+        with patch("scripts.poll.run", return_value=self.failed):
+            return poll.main(argv)
+
+    def test_default_stops_on_a_failed_filing(self):
+        self.assertEqual(self._main(), 1)
+
+    def test_allow_partial_lets_the_build_run(self):
+        self.assertEqual(self._main("--allow-partial"), 0)
+        self.assertEqual(json.loads(self.summary.read_text())["failed"][0]["accession"], "A")
+
+
 class StateTest(unittest.TestCase):
     def test_roundtrip_and_overlap(self):
         with tempfile.TemporaryDirectory() as folder:

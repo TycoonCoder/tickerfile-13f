@@ -247,6 +247,75 @@ class Quarantine(unittest.TestCase):
         )
 
 
+class DateFormats(unittest.TestCase):
+    """Filers write one-digit months and days. The SEC schema shows two."""
+
+    COVER = b"""<edgarSubmission>
+  <headerData>
+    <submissionType>13F-HR</submissionType>
+    <filerInfo><filer><credentials><cik>1643792</cik></credentials></filer></filerInfo>
+  </headerData>
+  <formData>
+    <coverPage>
+      <reportCalendarOrQuarter>09-30-2026</reportCalendarOrQuarter>
+      <filingManager><name>TEST FUND</name></filingManager>
+      <signatureBlock><signatureDate>11-2-2026</signatureDate></signatureBlock>
+    </coverPage>
+  </formData>
+</edgarSubmission>"""
+
+    def test_one_digit_month_and_day(self):
+        filing = parse_cover_page(self.COVER)
+        self.assertEqual(filing["period"], "2026-09-30")
+        self.assertEqual(filing["signatureDate"], "2026-11-02")
+
+    def test_two_digits_still_parse(self):
+        filing = parse_cover_page(self.COVER.replace(b"11-2-2026", b"11-20-2026"))
+        self.assertEqual(filing["signatureDate"], "2026-11-20")
+
+
+class TableDefects(unittest.TestCase):
+    """Two defects in real filings: a bad namespace URI and an empty row."""
+
+    INVALID_URI = b"""<?xml version="1.0"?>
+<informationTable xmlns="http://www.sec.gov/edgar/document/thirteenf/informationtable"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance ">
+  <infoTable>
+    <nameOfIssuer>3M CO</nameOfIssuer><titleOfClass>COM</titleOfClass>
+    <cusip>88579Y101</cusip><value>1430896</value>
+    <shrsOrPrnAmt><sshPrnamt>8717</sshPrnamt><sshPrnamtType>SH</sshPrnamtType></shrsOrPrnAmt>
+  </infoTable>
+</informationTable>"""
+
+    PLACEHOLDER = b"""<informationTable>
+  <infoTable>
+    <nameOfIssuer> </nameOfIssuer><titleOfClass>COM</titleOfClass>
+    <cusip>000000000</cusip><value>0</value>
+    <shrsOrPrnAmt><sshPrnamt>0</sshPrnamt><sshPrnamtType>SH</sshPrnamtType></shrsOrPrnAmt>
+  </infoTable>
+</informationTable>"""
+
+    def test_a_trailing_space_in_a_namespace_uri_is_repaired(self):
+        self.assertTrue(is_information_table(self.INVALID_URI))
+        rows = parse_information_table(self.INVALID_URI)
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["cusip"], "88579Y101")
+
+    def test_an_empty_filing_is_an_empty_table(self):
+        self.assertEqual(parse_information_table(self.PLACEHOLDER), [])
+
+    def test_a_placeholder_row_is_not_a_holding(self):
+        table = self.PLACEHOLDER.replace(
+            b"</informationTable>",
+            b"<infoTable><nameOfIssuer>ACME CORP</nameOfIssuer>"
+            b"<cusip>000000001</cusip><value>1000</value>"
+            b"<shrsOrPrnAmt><sshPrnamt>10</sshPrnamt></shrsOrPrnAmt></infoTable>"
+            b"</informationTable>",
+        )
+        rows = parse_information_table(table)
+        self.assertEqual([row["cusip"] for row in rows], ["000000001"])
+
+
 class CommentsAndInstructions(unittest.TestCase):
     """Filers leave comments and processing instructions in the XML.
 
