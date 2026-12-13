@@ -85,6 +85,7 @@ jobs:
           summary = json.loads(Path("tmp/13f/poll.json").read_text(encoding="utf-8"))
           failed = summary.get("failed", [])
           target = Path("seen/quarantine.json")
+          target.parent.mkdir(parents=True, exist_ok=True)
           if failed:
               target.write_text(json.dumps({"failed": failed}, indent=1, sort_keys=True) + "\n", encoding="utf-8")
               print(f"{len(failed)} filing(s) quarantined in {target}")
@@ -131,6 +132,9 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # A partial run writes no check, so seen/ may not exist yet. git add
+          # fails on a missing pathspec; create the folder first.
+          mkdir -p seen
           # -A so a file the builder removed (an old shard) is removed here too.
           git add -A out cusip-map.json seen
           if git diff --cached --quiet; then
