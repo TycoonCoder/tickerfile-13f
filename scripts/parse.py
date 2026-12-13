@@ -58,7 +58,15 @@ def _root(xml: bytes) -> etree._Element:
 
 
 def _localname(node: etree._Element) -> str:
-    return etree.QName(node).localname
+    """The local name of an element, or "" for a comment or processing instruction.
+
+    A filing tool may leave comments in the XML. lxml gives those nodes a
+    callable tag, so etree.QName rejects them. They never match an element.
+    """
+    tag = node.tag
+    if not isinstance(tag, str):
+        return ""
+    return etree.QName(tag).localname
 
 
 def _children(node: etree._Element, name: str) -> list[etree._Element]:

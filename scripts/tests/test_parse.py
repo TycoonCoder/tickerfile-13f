@@ -247,5 +247,40 @@ class Quarantine(unittest.TestCase):
         )
 
 
+class CommentsAndInstructions(unittest.TestCase):
+    """Filers leave comments and processing instructions in the XML.
+
+    lxml gives those nodes a callable tag, so etree.QName rejects them. They
+    are not rows and must be skipped.
+    """
+
+    XML = b"""<?xml version="1.0" encoding="UTF-8"?>
+<!-- A filing agent may leave comments around the rows. -->
+<informationTable>
+  <!-- and inside the table -->
+  <infoTable>
+    <nameOfIssuer>ACME CORP</nameOfIssuer>
+    <titleOfClass>COM</titleOfClass>
+    <cusip>000000000</cusip>
+    <value>1000</value>
+    <shrsOrPrnAmt>
+      <!-- a nested note -->
+      <sshPrnamt>10</sshPrnamt>
+      <sshPrnamtType>SH</sshPrnamtType>
+    </shrsOrPrnAmt>
+    <?filing-agent note?>
+  </infoTable>
+</informationTable>
+"""
+
+    def test_comments_and_instructions_are_skipped(self):
+        self.assertTrue(is_information_table(self.XML))
+        rows = parse_information_table(self.XML)
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["cusip"], "000000000")
+        self.assertEqual(rows[0]["value"], 1000)
+        self.assertEqual(rows[0]["shares"], 10)
+
+
 if __name__ == "__main__":
     unittest.main()
