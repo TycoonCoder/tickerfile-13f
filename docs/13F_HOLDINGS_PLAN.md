@@ -1,6 +1,6 @@
 # 13F Institutional Holdings — Product and Data Plan
 
-Status: proposal. Nothing is built yet.
+Status: retired. The site removed holdings in December 2026 and the daily schedule is off. This plan is kept as history.
 Date: 9 December 2026. Replaces the 8 December draft.
 
 ---
@@ -817,6 +817,8 @@ tickerfile/tickerfile     (site, private)
 - Do not publish the site's private report text or any user data in this repo.
 
 ### 11.3 Site integration
+
+> TickerFile removed its holdings pages in December 2026 and deleted the deploy workflow. This section describes the old integration and stays as history.
 
 `sync-holdings.yml` runs on `repository_dispatch` (type `holdings`), on `workflow_dispatch`, and hourly as a fallback. Steps:
 

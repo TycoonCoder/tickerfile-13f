@@ -1,4 +1,5 @@
-# Daily update: poll EDGAR for new 13F filings and rebuild the holdings tree.
+# Manual update: poll EDGAR for new 13F filings and rebuild the holdings tree.
+# The daily schedule is off. 13F holdings were removed from the site.
 #
 # The job restores a cached SQLite database. On a cold cache it downloads the
 # 12 newest quarterly data sets and builds the database from them, which takes

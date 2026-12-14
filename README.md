@@ -1,8 +1,8 @@
 # tickerfile-13f
 
-Open pipeline that turns SEC Form 13F filings into static JSON for TickerFile.
+Open pipeline that turns SEC Form 13F filings into static JSON. TickerFile used this data for its holdings pages. The site removed those pages in December 2026, so the daily schedule is off. A run is manual only.
 
-The pipeline builds the tree from the SEC quarterly data sets, then keeps it current with a daily EDGAR poll. The spec is [docs/13F_HOLDINGS_PLAN.md](docs/13F_HOLDINGS_PLAN.md). The Phase 0 numbers are in [docs/phase0-report.md](docs/phase0-report.md).
+The pipeline builds the tree from the SEC quarterly data sets and can refresh it with an EDGAR poll. The spec is [docs/13F_HOLDINGS_PLAN.md](docs/13F_HOLDINGS_PLAN.md). The Phase 0 numbers are in [docs/phase0-report.md](docs/phase0-report.md).
 
 ## Layout
 
@@ -12,7 +12,7 @@ schema/examples/       one specimen per schema, validated by a test
 fixtures/              hand-checked filings, golden output, malformed input
 docs/methodology.md    the rules the pipeline follows
 scripts/               the pipeline (see scripts/README.md for status)
-.github/workflows/     tests on push, and the daily EDGAR poll
+.github/workflows/     tests on push, and the manual EDGAR poll
 ```
 
 ## Run the tests
@@ -27,15 +27,15 @@ node --test scripts/tests/shard.test.ts
 ## What it does
 
 - Downloads the SEC 13F quarterly data sets and backfills 12 quarters.
-- Polls EDGAR once a day for new and amended filings (`daily.yml`).
+- Polls EDGAR for new and amended filings on a manual run (`daily.yml`).
 - Rebuilds a SQLite database in CI. SQLite stays in CI. It is not served.
-- Publishes the static JSON in `out/`. The site copies it into `public/holdings/`.
+- Writes the static JSON to `out/`. Nothing publishes it to the site now.
 - Writes "what changed" bullets and one short interpretation from a fixed rule table. No LLM, no guessing.
 
-## Daily update
+## Manual update
 
-[`.github/workflows/daily.yml`](.github/workflows/daily.yml) runs at 04:10 UTC,
-and on a manual dispatch. It:
+[`.github/workflows/daily.yml`](.github/workflows/daily.yml) runs only on a
+manual dispatch from the Actions tab. The daily schedule is off. It:
 
 1. restores the database from the Actions cache; a cold cache downloads the 12
    newest quarterly data sets (about 1.2 GB) and builds the database from them;
@@ -46,9 +46,7 @@ and on a manual dispatch. It:
 5. rebuilds `out/holdings` and validates it against the schema and invariants;
 6. commits `out/`, `cusip-map.json` and `seen/last-check.json`.
 
-The site's `deploy-holdings` workflow waits for this run, copies
-`out/holdings` into `public/holdings`, deploys the site and records this data
-commit. It starts at 05:00 UTC.
+The site's `deploy-holdings` workflow is deleted. Nothing deploys this tree.
 
 A filing already in the database is skipped, so a repeated run downloads only
 new filings. The run starts at the earlier of two floors: the day after the
@@ -67,22 +65,20 @@ filings, the CUSIP mapping and one build. A warm run takes about 15 minutes.
 Run it by hand from the Actions tab. The dispatch form takes an optional start
 date; leave it empty to use the safe window above.
 
-This repo does not deploy the site. The site's `deploy-holdings` workflow
-copies the tree from `out/holdings` and deploys it after this daily run.
+This repo does not deploy the site, and no workflow deploys the tree.
 
 ## Design limits
 
-- No database, KV, R2 or queue is read at request time. Holdings cost zero Worker requests and zero database reads.
+- No database, KV, R2 or queue is read at request time.
 - No paid market data.
 - No OpenFIGI API key. CUSIP to ticker mapping uses the keyless endpoint and a committed cache.
 - The output is static. A CDN serves it.
 
 ## Hosted copy
 
-TickerFile hosts the output at https://tickerfile.com/holdings. The site's
-`deploy-holdings` workflow copies the latest `out/holdings` into
-`public/holdings`, records the data commit in `public/holdings/source.json`,
-and deploys it. No manual copy is needed.
+TickerFile no longer hosts this tree. The site removed its holdings pages in
+December 2026, and the deploy workflow is gone. The JSON in `out/` is still
+here for anyone who wants it.
 
 ## Licenses
 
