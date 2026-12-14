@@ -10,9 +10,7 @@
 name: daily
 
 on:
-  schedule:
-    # 04:10 UTC. EDGAR is quiet then; the deadline-day filings are in.
-    - cron: "10 4 * * *"
+  # The daily schedule is off. 13F holdings were removed from the site.
   workflow_dispatch:
     inputs:
       since:
